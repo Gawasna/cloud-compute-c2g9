@@ -18,8 +18,8 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] bg-[#F6F8FB] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white border border-[#E6EBF2] rounded-[10px] p-8 shadow-sm text-center space-y-5">
+    <div className="min-h-[60vh] bg-[#F0F4F5] flex items-center justify-center p-6">
+      <div className="max-w-md w-full bg-white border border-[#CDD9DC] rounded-[10px] p-8 shadow-sm text-center space-y-5">
         <div
           className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] mx-auto flex items-center justify-center"
           aria-hidden="true"
@@ -40,15 +40,15 @@ export default function ErrorBoundary({
           </svg>
         </div>
         <div className="space-y-2">
-          <h2 className="text-lg font-semibold text-[#1E293B]">
+          <h2 className="text-lg font-semibold text-[#13262A]">
             Không thể tải dữ liệu trang
           </h2>
-          <p className="text-sm text-[#475569] leading-relaxed">
+          <p className="text-sm text-[#3B5258] leading-relaxed">
             Đã xảy ra lỗi trong quá trình hiển thị giao diện.
           </p>
         </div>
         {error.digest && (
-          <p className="text-xs font-mono tabular-nums text-[#475569] bg-[#F8FAFC] border border-[#E6EBF2] px-3 py-2 rounded-lg break-all">
+          <p className="text-xs font-mono tabular-nums text-[#3B5258] bg-[#E8EFF1] border border-[#CDD9DC] px-3 py-2 rounded-lg break-all">
             Mã định danh: {error.digest}
           </p>
         )}
@@ -56,7 +56,7 @@ export default function ErrorBoundary({
           <button
             type="button"
             onClick={() => reset()}
-            className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/40 cursor-pointer"
+            className="px-5 py-2.5 bg-[#0F6A73] hover:bg-[#0B5259] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 cursor-pointer"
           >
             Tải lại phần này
           </button>

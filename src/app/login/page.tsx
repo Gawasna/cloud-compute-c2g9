@@ -8,9 +8,32 @@ import {
   EyeIcon,
   EyeOffIcon,
   ArrowRightIcon,
-  CheckCircle2Icon,
 } from '@/components/ui/Icons';
 import { I18nProvider, useI18n, LanguageSwitcher } from '@/lib/i18n';
+
+const LEDGER_PREVIEW_ROWS = [
+  {
+    sku: 'SKU-EL-0041',
+    itemVi: 'Bộ chuyển mạch Ethernet 24P',
+    itemEn: '24P Ethernet Switch',
+    qty: '42',
+    status: 'in_stock' as const,
+  },
+  {
+    sku: 'SKU-OF-0118',
+    itemVi: 'Hộp mực in laser đen A4',
+    itemEn: 'Black Laser Toner Cartridge',
+    qty: '8',
+    status: 'low_stock' as const,
+  },
+  {
+    sku: 'SKU-HW-0087',
+    itemVi: 'Cảm biến nhiệt độ công nghiệp',
+    itemEn: 'Industrial Thermal Sensor',
+    qty: '0',
+    status: 'out_of_stock' as const,
+  },
+];
 
 function LoginForm() {
   const router = useRouter();
@@ -67,32 +90,32 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative min-h-screen bg-[#F6F8FB] grid grid-cols-1 lg:grid-cols-[minmax(400px,1fr)_minmax(380px,0.95fr)]">
-      <div className="absolute top-5 right-6 z-10">
-        <LanguageSwitcher />
-      </div>
+    <main className="min-h-screen bg-[#F7FAFA] grid grid-cols-1 lg:grid-cols-[minmax(440px,1fr)_minmax(460px,1.05fr)]">
+      <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-14">
+        <div className="absolute top-5 right-6 z-10">
+          <LanguageSwitcher />
+        </div>
 
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <section className="w-full max-w-[440px] bg-white border border-[#E6EBF2] rounded-[10px] p-8 shadow-sm">
-          <div className="flex items-center gap-3 mb-7">
+        <section className="max-w-[420px] w-full mx-auto">
+          <div className="flex items-center gap-3 mb-9">
             <span
-              className="w-10 h-10 rounded-[10px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] inline-flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-[8px] bg-[#114B54] text-[#F4F8F9] inline-flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
-              <BoxesIcon size={22} />
+              <BoxesIcon size={20} />
             </span>
-            <span className="text-[22px] font-bold tracking-[-0.03em] text-[#1E293B]">
-              Cloud<span className="text-[#2563EB]">Stock</span>
+            <span className="text-[22px] font-bold tracking-[-0.03em] text-[#13262A]">
+              Cloud<span className="text-[#0F6A73]">Stock</span>
             </span>
           </div>
 
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2563EB] mb-2">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5E747A] mb-2">
             {t.login.eyebrow}
           </div>
-          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#1E293B] leading-tight mb-2">
+          <h1 className="text-[34px] font-bold tracking-tight text-[#13262A] leading-[1.15] mb-2.5">
             {t.login.title}
           </h1>
-          <p className="text-sm text-[#64748B] leading-relaxed mb-6">
+          <p className="text-sm text-[#5E747A] leading-relaxed mb-7">
             {t.login.welcome}
           </p>
 
@@ -100,7 +123,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="cloud-email"
-                className="block text-[13px] font-medium text-[#475569] mb-1.5"
+                className="block text-[13px] font-medium text-[#3B5258] mb-1.5"
               >
                 {t.login.email}
               </label>
@@ -112,14 +135,14 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-11 px-3.5 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#1E293B] placeholder:text-[#94A3B8] transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#2563EB] focus:ring-[3px] focus:ring-[#60A5FA]/30"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#CDD9DC] bg-white text-sm text-[#13262A] placeholder:text-[#5E747A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#0F6A73] focus:ring-[3px] focus:ring-[#148590]/25"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cloud-password"
-                className="block text-[13px] font-medium text-[#475569] mb-1.5"
+                className="block text-[13px] font-medium text-[#3B5258] mb-1.5"
               >
                 {t.login.password}
               </label>
@@ -133,13 +156,13 @@ function LoginForm() {
                   required
                   minLength={1}
                   placeholder={t.login.passwordPlaceholder}
-                  className="w-full h-11 pl-3.5 pr-11 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#1E293B] placeholder:text-[#94A3B8] transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#2563EB] focus:ring-[3px] focus:ring-[#60A5FA]/30"
+                  className="w-full h-11 pl-3.5 pr-11 rounded-lg border border-[#CDD9DC] bg-white text-sm text-[#13262A] placeholder:text-[#5E747A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#0F6A73] focus:ring-[3px] focus:ring-[#148590]/25"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? t.login.hideAria : t.login.showAria}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[#64748B] hover:text-[#1E293B] hover:bg-[#F8FAFC] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/50 cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[#5E747A] hover:text-[#13262A] hover:bg-[#E8EFF1] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 cursor-pointer"
                 >
                   {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
                 </button>
@@ -156,7 +179,7 @@ function LoginForm() {
             )}
 
             <button
-              className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F6A73] hover:bg-[#0B5259] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               type="submit"
               disabled={busy || checking}
             >
@@ -173,56 +196,120 @@ function LoginForm() {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#E6EBF2] text-xs text-[#64748B] leading-relaxed">
+          <div className="mt-7 pt-5 border-t border-[#CDD9DC] text-xs text-[#5E747A] leading-relaxed">
             {t.login.needAccount}
           </div>
         </section>
       </div>
 
       <aside
-        className="hidden lg:flex flex-col justify-center px-12 xl:px-16 py-12 bg-[#F1F6FD] border-l border-[#DBEAFE]"
+        className="hidden lg:flex flex-col justify-center px-12 xl:px-16 py-12 bg-[#114B54] text-[#F4F8F9]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.06) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
           backgroundSize: '32px 32px',
         }}
       >
-        <div
-          className="w-14 h-14 rounded-xl bg-white border border-[#DBEAFE] text-[#2563EB] inline-flex items-center justify-center shadow-[0_1px_2px_rgba(37,99,235,0.08)] mb-6"
-          aria-hidden="true"
-        >
-          <BoxesIcon size={30} />
-        </div>
-        <h2 className="text-[30px] font-bold tracking-[-0.03em] text-[#1E293B] leading-[1.2] mb-4">
-          {locale === 'vi' ? (
-            <>
-              Kiểm soát tồn kho chặt chẽ.
-              <br />
-              Mọi lúc, mọi nơi.
-            </>
-          ) : (
-            <>
-              Control your inventory.
-              <br />
-              Anytime, anywhere.
-            </>
-          )}
-        </h2>
-        <p className="text-[15px] text-[#475569] leading-relaxed max-w-[460px] mb-8">
-          {t.login.asideDesc}
-        </p>
-        <div className="flex flex-col gap-3 max-w-[460px]">
-          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
-            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
-            <span>{t.login.feature1}</span>
+        <div className="max-w-[500px] w-full">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#B8D6DA] mb-5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
+            <span>{locale === 'vi' ? 'Nền tảng vận hành kho' : 'Inventory Operations Ledger'}</span>
           </div>
-          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
-            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
-            <span>{t.login.feature2}</span>
+
+          <h2 className="text-[38px] xl:text-[44px] leading-[1.12] font-bold tracking-tight text-[#F4F8F9] mb-4">
+            {locale === 'vi' ? (
+              <>
+                Kiểm soát tồn kho.
+                <br />
+                Chính xác từng SKU.
+              </>
+            ) : (
+              <>
+                Control your stock.
+                <br />
+                Precision at every SKU.
+              </>
+            )}
+          </h2>
+          <p className="text-[15px] text-[#B8D6DA] leading-relaxed max-w-md mb-8">
+            {t.login.asideDesc}
+          </p>
+
+          <div className="bg-[#185E69]/85 border border-[#2A7682] rounded-[10px] p-5 text-[#F4F8F9]">
+            <div className="flex items-center justify-between mb-3.5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#B8D6DA]">
+                {locale === 'vi' ? 'Trích xuất sổ cái' : 'Ledger Snapshot'}
+              </span>
+              <span className="text-[11px] font-mono tabular-nums text-[#B8D6DA]">
+                {locale === 'vi' ? '3 mã mẫu' : '3 SKUs'}
+              </span>
+            </div>
+
+            <div className="divide-y divide-[#2A7682]/80">
+              {LEDGER_PREVIEW_ROWS.map((row) => {
+                const statusMeta =
+                  row.status === 'in_stock'
+                    ? {
+                        label: locale === 'vi' ? 'Còn hàng' : 'In Stock',
+                        dot: 'bg-[#34D399]',
+                        pill: 'bg-[#10B981]/15 border-[#34D399]/35 text-[#A7F3D0]',
+                      }
+                    : row.status === 'low_stock'
+                    ? {
+                        label: locale === 'vi' ? 'Sắp hết' : 'Low Stock',
+                        dot: 'bg-[#FBBF24]',
+                        pill: 'bg-[#F59E0B]/15 border-[#FBBF24]/35 text-[#FDE68A]',
+                      }
+                    : {
+                        label: locale === 'vi' ? 'Hết hàng' : 'Out of Stock',
+                        dot: 'bg-[#F87171]',
+                        pill: 'bg-[#EF4444]/15 border-[#F87171]/35 text-[#FECACA]',
+                      };
+
+                return (
+                  <div
+                    key={row.sku}
+                    className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-mono tabular-nums font-semibold text-[#F4F8F9]">
+                        {row.sku}
+                      </div>
+                      <div className="text-[12px] text-[#B8D6DA] truncate">
+                        {locale === 'vi' ? row.itemVi : row.itemEn}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="text-[14px] font-mono tabular-nums font-semibold text-[#F4F8F9]">
+                        {row.qty}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-medium ${statusMeta.pill}`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`}
+                          aria-hidden="true"
+                        />
+                        {statusMeta.label}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
-            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
-            <span>{t.login.feature3}</span>
+
+          <div className="flex flex-wrap gap-2 mt-5">
+            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
+              {t.login.feature1}
+            </span>
+            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
+              {t.login.feature2}
+            </span>
+            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
+              {t.login.feature3}
+            </span>
           </div>
         </div>
       </aside>
