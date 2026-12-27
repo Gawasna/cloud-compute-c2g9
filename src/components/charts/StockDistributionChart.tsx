@@ -49,14 +49,13 @@ const renderActiveShape = (props: unknown) => {
       <Sector
         cx={cx}
         cy={cy}
-        innerRadius={Number(innerRadius) - 2}
-        outerRadius={Number(outerRadius) + 4}
+        innerRadius={Number(innerRadius) - 1.5}
+        outerRadius={Number(outerRadius) + 3.5}
         startAngle={startAngle}
         endAngle={endAngle}
         fill={fill}
         style={{
-          filter: 'drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.15))',
-          transition: 'all 0.2s ease',
+          transition: 'opacity 150ms ease',
         }}
       />
     </g>
@@ -76,24 +75,24 @@ export default function StockDistributionChart({
   const { t, locale, formatNumber } = useI18n();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const total = totalProducts ?? (inStockCount + lowStockCount + outOfStockCount);
+  const total = totalProducts ?? inStockCount + lowStockCount + outOfStockCount;
   const resolvedCenterLabel = centerLabel ?? (locale === 'vi' ? 'sản phẩm' : 'items');
 
   const data = [
     {
-      name: 'In Stock',
+      name: t?.common?.inStock || 'In Stock',
       value: inStockCount,
       color: CHART_COLORS.inStock,
       percent: total > 0 ? inStockCount / total : 0,
     },
     {
-      name: 'Low Stock',
+      name: t?.common?.lowStock || 'Low Stock',
       value: lowStockCount,
       color: CHART_COLORS.lowStock,
       percent: total > 0 ? lowStockCount / total : 0,
     },
     {
-      name: 'Out of Stock',
+      name: t?.common?.outOfStock || 'Out of Stock',
       value: outOfStockCount,
       color: CHART_COLORS.outOfStock,
       percent: total > 0 ? outOfStockCount / total : 0,
@@ -102,23 +101,14 @@ export default function StockDistributionChart({
 
   const isEmpty = total === 0;
   const displayData = isEmpty
-    ? [{ name: 'No Data', value: 1, color: '#e2e8f0', percent: 0 }]
+    ? [{ name: 'No Data', value: 1, color: THEME_COLORS.border, percent: 0 }]
     : data.filter((item) => item.value > 0);
 
   if (!isClient) {
     return (
       <div
-        style={{
-          height: `${height + (showLegend ? 40 : 0)}px`,
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#fafbff',
-          borderRadius: '12px',
-          color: THEME_COLORS.textMuted,
-          fontSize: '13px',
-        }}
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        style={{ height: `${height + (showLegend ? 40 : 0)}px` }}
       >
         <span>Loading stock distribution...</span>
       </div>
@@ -126,28 +116,15 @@ export default function StockDistributionChart({
   }
 
   return (
-    <div
-      style={{
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-      }}
-    >
+    <div className="flex w-full flex-col items-center">
       <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: `${height}px`,
-          maxWidth: '220px',
-        }}
+        className="relative w-full max-w-[220px]"
+        style={{ height: `${height}px` }}
       >
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             {!isEmpty && (
-              <Tooltip
-                content={<CustomChartTooltip valueSuffix="items" />}
-              />
+              <Tooltip content={<CustomChartTooltip valueSuffix="items" />} />
             )}
             <Pie
               data={displayData}
@@ -155,10 +132,10 @@ export default function StockDistributionChart({
               cy="50%"
               innerRadius="65%"
               outerRadius="85%"
-              paddingAngle={isEmpty ? 0 : 3}
+              paddingAngle={isEmpty ? 0 : 2.5}
               dataKey="value"
               activeShape={renderActiveShape}
-              animationDuration={800}
+              animationDuration={600}
             >
               {displayData.map((entry, index) => {
                 const isHovered = hoveredIndex === index;
@@ -167,13 +144,13 @@ export default function StockDistributionChart({
                   <Cell
                     key={`cell-${index}`}
                     fill={entry.color}
-                    stroke="#ffffff"
+                    stroke={THEME_COLORS.surface}
                     strokeWidth={2}
-                    opacity={isDimmed ? 0.45 : 1}
+                    opacity={isDimmed ? 0.4 : 1}
                     style={{
                       cursor: isEmpty ? 'default' : 'pointer',
                       outline: 'none',
-                      transition: 'opacity 0.2s ease',
+                      transition: 'opacity 150ms ease',
                     }}
                   />
                 );
@@ -182,148 +159,41 @@ export default function StockDistributionChart({
           </PieChart>
         </ResponsiveContainer>
 
-        {/* Center Donut Label */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            pointerEvents: 'none',
-          }}
-        >
-          <span
-            style={{
-              fontSize: '20px',
-              fontWeight: 800,
-              color: THEME_COLORS.textPrimary,
-              lineHeight: 1.1,
-              letterSpacing: '-0.5px',
-            }}
-          >
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="font-mono text-[22px] font-bold leading-none tracking-tight text-[#1E293B] tabular-nums">
             {formatNumber ? formatNumber(total) : total.toLocaleString('en-US')}
           </span>
-          <span
-            style={{
-              fontSize: '11px',
-              color: THEME_COLORS.textSecondary,
-              fontWeight: 500,
-              marginTop: '2px',
-            }}
-          >
+          <span className="mt-1 text-[11px] font-medium text-[#64748B]">
             {resolvedCenterLabel}
           </span>
         </div>
       </div>
 
       {showLegend && (
-        <div
-          className="chart-donut-legend"
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '16px',
-            marginTop: '12px',
-            width: '100%',
-          }}
-        >
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              opacity: hoveredIndex !== null && hoveredIndex !== 0 ? 0.5 : 1,
-              transition: 'opacity 0.2s ease',
-            }}
-            onMouseEnter={() => setHoveredIndex(0)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            <i
-              className="dot"
-              style={{
-                backgroundColor: CHART_COLORS.inStock,
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                display: 'inline-block',
-                margin: 0,
-                flexShrink: 0,
-              }}
-            />
-            <span style={{ fontSize: '12px', fontWeight: 500, color: THEME_COLORS.textSecondary }}>
-              {t?.common?.inStock || 'In Stock'}
-            </span>
-            <strong style={{ fontSize: '12px', fontWeight: 700, color: THEME_COLORS.textPrimary }}>
-              {formatNumber ? formatNumber(inStockCount) : inStockCount.toLocaleString('en-US')}
-            </strong>
-          </div>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              opacity: hoveredIndex !== null && hoveredIndex !== 1 ? 0.5 : 1,
-              transition: 'opacity 0.2s ease',
-            }}
-            onMouseEnter={() => setHoveredIndex(1)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            <i
-              className="dot"
-              style={{
-                backgroundColor: CHART_COLORS.lowStock,
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                display: 'inline-block',
-                margin: 0,
-                flexShrink: 0,
-              }}
-            />
-            <span style={{ fontSize: '12px', fontWeight: 500, color: THEME_COLORS.textSecondary }}>
-              {t?.common?.lowStock || 'Low Stock'}
-            </span>
-            <strong style={{ fontSize: '12px', fontWeight: 700, color: THEME_COLORS.textPrimary }}>
-              {formatNumber ? formatNumber(lowStockCount) : lowStockCount.toLocaleString('en-US')}
-            </strong>
-          </div>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              cursor: 'pointer',
-              opacity: hoveredIndex !== null && hoveredIndex !== 2 ? 0.5 : 1,
-              transition: 'opacity 0.2s ease',
-            }}
-            onMouseEnter={() => setHoveredIndex(2)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            <i
-              className="dot"
-              style={{
-                backgroundColor: CHART_COLORS.outOfStock,
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                display: 'inline-block',
-                margin: 0,
-                flexShrink: 0,
-              }}
-            />
-            <span style={{ fontSize: '12px', fontWeight: 500, color: THEME_COLORS.textSecondary }}>
-              {t?.common?.outOfStock || 'Out of Stock'}
-            </span>
-            <strong style={{ fontSize: '12px', fontWeight: 700, color: THEME_COLORS.textPrimary }}>
-              {formatNumber ? formatNumber(outOfStockCount) : outOfStockCount.toLocaleString('en-US')}
-            </strong>
-          </div>
+        <div className="chart-donut-legend mt-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#E6EBF2] pt-3">
+          {data.map((item, idx) => (
+            <button
+              key={item.name}
+              type="button"
+              onMouseEnter={() => setHoveredIndex(idx)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              onFocus={() => setHoveredIndex(idx)}
+              onBlur={() => setHoveredIndex(null)}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] px-1 py-0.5 text-[12px] transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                hoveredIndex !== null && hoveredIndex !== idx ? 'opacity-45' : 'opacity-100'
+              }`}
+            >
+              <span
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ backgroundColor: item.color }}
+                aria-hidden="true"
+              />
+              <span className="font-medium text-[#475569]">{item.name}</span>
+              <strong className="font-mono font-semibold text-[#1E293B] tabular-nums">
+                {formatNumber ? formatNumber(item.value) : item.value.toLocaleString('en-US')}
+              </strong>
+            </button>
+          ))}
         </div>
       )}
     </div>
