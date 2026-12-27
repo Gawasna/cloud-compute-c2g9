@@ -154,107 +154,47 @@ export default function SwaggerPage() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8f9fc", color: "#1e293b", fontFamily: "system-ui, -apple-system, sans-serif" }}>
+    <div className="min-h-screen bg-[#F6F8FB] text-[#1E293B]">
       {/* CloudStock Header Bar */}
-      <header
-        style={{
-          background: "#ffffff",
-          borderBottom: "1px solid #e2e8f0",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-          position: "sticky",
-          top: 0,
-          zIndex: 40,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1440px",
-            margin: "0 auto",
-            padding: "12px 24px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "12px",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                background: "linear-gradient(140deg, #6366f1, #8b5cf6)",
-                color: "#ffffff",
-                borderRadius: "10px",
-                width: "40px",
-                height: "40px",
-                display: "grid",
-                placeItems: "center",
-                fontWeight: 800,
-                fontSize: "18px",
-                boxShadow: "0 4px 12px rgba(99,102,241,0.25)",
-              }}
-            >
+      <header className="sticky top-0 z-40 bg-white border-b border-[#E6EBF2]">
+        <div className="max-w-[1440px] mx-auto px-6 py-3 flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] grid place-items-center font-bold text-sm font-mono tracking-tight shrink-0">
               CS
             </div>
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <h1 style={{ margin: 0, fontSize: "18px", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.5px" }}>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="m-0 text-[18px] font-bold text-[#1E293B] tracking-tight">
                   CloudStock API Reference
                 </h1>
-                <span
-                  style={{
-                    background: "#ecfdf5",
-                    color: "#059669",
-                    border: "1px solid #a7f3d0",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    padding: "2px 8px",
-                    borderRadius: "6px",
-                  }}
-                >
+                <span className="bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5] text-[11px] font-semibold font-mono px-2 py-0.5 rounded-[6px]">
                   OAS 3.0.3
                 </span>
               </div>
-              <p style={{ margin: 0, fontSize: "12px", color: "#64748b" }}>
-                Enterprise Inventory Management REST API & Telemetry Multiplexing
+              <p className="m-0 text-[12px] text-[#64748B]">
+                Enterprise Inventory Management REST API &amp; Telemetry Multiplexing
               </p>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <div className="flex items-center gap-2.5 flex-wrap">
             <a
               href="/swagger/openapi.json"
               target="_blank"
               rel="noreferrer"
-              style={{
-                fontSize: "12px",
-                fontWeight: 600,
-                color: "#4f46e5",
-                background: "#eef2ff",
-                border: "1px solid #c7d2fe",
-                padding: "8px 14px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-              }}
+              className="inline-flex items-center gap-1.5 text-[12px] font-medium font-mono text-[#1E293B] bg-white border border-[#E6EBF2] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] px-3.5 py-2 rounded-[8px] no-underline transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40"
             >
               /swagger/openapi.json
             </a>
 
             <button
+              type="button"
               onClick={() => setShowTelemetryDrawer(!showTelemetryDrawer)}
-              style={{
-                fontSize: "12px",
-                fontWeight: 600,
-                color: showTelemetryDrawer ? "#ffffff" : "#334155",
-                background: showTelemetryDrawer ? "#4f46e5" : "#f1f5f9",
-                border: "1px solid #cbd5e1",
-                padding: "8px 14px",
-                borderRadius: "8px",
-                cursor: "pointer",
-                transition: "all 0.15s ease",
-              }}
+              className={`text-[12px] font-semibold px-3.5 py-2 rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                showTelemetryDrawer
+                  ? "bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8] hover:border-[#1D4ED8]"
+                  : "bg-white text-[#1E293B] border-[#E6EBF2] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]"
+              }`}
             >
               {showTelemetryDrawer ? "Close Diagnostics" : "Quick Telemetry Diagnostics"}
             </button>
@@ -263,51 +203,44 @@ export default function SwaggerPage() {
 
         {/* Quick Telemetry Trigger Diagnostics Panel */}
         {showTelemetryDrawer && (
-          <div
-            style={{
-              background: "#0f172a",
-              color: "#f8fafc",
-              borderTop: "1px solid #1e293b",
-              borderBottom: "1px solid #1e293b",
-              padding: "20px 24px",
-            }}
-          >
-            <div style={{ maxWidth: "1440px", margin: "0 auto", display: "grid", gap: "16px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }}>
+          <div className="bg-[#F8FAFC] border-t border-b border-[#E6EBF2] px-6 py-5 text-[#1E293B]">
+            <div className="max-w-[1440px] mx-auto grid gap-4">
+              <div className="flex justify-between items-start sm:items-center flex-wrap gap-3">
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "#ffffff" }}>
-                    Telemetry Multiplexing Error Trigger (/api/debug/telemetry)
+                  <h3 className="m-0 text-[15px] font-semibold text-[#1E293B]">
+                    Telemetry Multiplexing Error Trigger{" "}
+                    <span className="font-mono text-[13px] font-medium text-[#475569]">
+                      (/api/debug/telemetry)
+                    </span>
                   </h3>
-                  <p style={{ margin: "2px 0 0", fontSize: "12px", color: "#94a3b8" }}>
-                    Direct testing panel for Sentry Cloud & Bugsink HP Node. Production requires <code>TELEMETRY_DEBUG_SECRET</code> (Rate limit: 5 req/min per IP per event).
+                  <p className="mt-0.5 mb-0 text-[12px] text-[#475569]">
+                    Direct testing panel for Sentry Cloud &amp; Bugsink HP Node. Production requires{" "}
+                    <code className="font-mono text-[11px] bg-white border border-[#E6EBF2] px-1.5 py-0.5 rounded-[4px] text-[#1E293B]">
+                      TELEMETRY_DEBUG_SECRET
+                    </code>{" "}
+                    (Rate limit: 5 req/min per IP per event).
                   </p>
                 </div>
-                <div style={{ display: "flex", gap: "6px" }}>
+                <div className="flex gap-1.5">
                   <button
+                    type="button"
                     onClick={() => setSelectedMethod("POST")}
-                    style={{
-                      padding: "4px 10px",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      borderRadius: "6px",
-                      border: "none",
-                      background: selectedMethod === "POST" ? "#10b981" : "#1e293b",
-                      color: "#ffffff",
-                    }}
+                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                      selectedMethod === "POST"
+                        ? "bg-[#ECFDF5] text-[#047857] border-[#D1FAE5]"
+                        : "bg-white text-[#475569] border-[#E6EBF2] hover:border-[#CBD5E1] hover:text-[#1E293B]"
+                    }`}
                   >
                     POST
                   </button>
                   <button
+                    type="button"
                     onClick={() => setSelectedMethod("GET")}
-                    style={{
-                      padding: "4px 10px",
-                      fontSize: "11px",
-                      fontWeight: 700,
-                      borderRadius: "6px",
-                      border: "none",
-                      background: selectedMethod === "GET" ? "#3b82f6" : "#1e293b",
-                      color: "#ffffff",
-                    }}
+                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                      selectedMethod === "GET"
+                        ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]"
+                        : "bg-white text-[#475569] border-[#E6EBF2] hover:border-[#CBD5E1] hover:text-[#1E293B]"
+                    }`}
                   >
                     GET
                   </button>
@@ -315,120 +248,104 @@ export default function SwaggerPage() {
               </div>
 
               {/* Mode Selectors */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-2.5">
                 {MODES.map((m) => {
                   const isSelected = selectedMode === m.value;
                   return (
                     <button
+                      type="button"
                       key={m.value}
                       onClick={() => setSelectedMode(m.value)}
-                      style={{
-                        padding: "10px 12px",
-                        textAlign: "left",
-                        borderRadius: "8px",
-                        border: isSelected ? "1px solid #6366f1" : "1px solid #334155",
-                        background: isSelected ? "#1e1b4b" : "#1e293b",
-                        color: "#ffffff",
-                        cursor: "pointer",
-                      }}
+                      className={`p-3 text-left rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                        isSelected
+                          ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#1E293B]"
+                          : "bg-white border-[#E6EBF2] text-[#1E293B] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
+                      }`}
                     >
-                      <div style={{ fontSize: "12px", fontWeight: 700 }}>{m.label}</div>
-                      <div style={{ fontSize: "10px", color: "#a5b4fc", marginTop: "2px" }}>{m.destination}</div>
-                      <div style={{ fontSize: "10px", color: "#94a3b8", marginTop: "4px" }}>{m.description}</div>
+                      <div className="text-[12px] font-semibold text-[#1E293B]">
+                        {m.label}
+                      </div>
+                      <div
+                        className={`text-[10px] font-mono mt-0.5 ${
+                          isSelected ? "text-[#2563EB]" : "text-[#475569]"
+                        }`}
+                      >
+                        {m.destination}
+                      </div>
+                      <div className="text-[11px] text-[#64748B] mt-1 leading-snug">
+                        {m.description}
+                      </div>
                     </button>
                   );
                 })}
               </div>
 
               {/* Input params */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr)) auto", gap: "12px", alignItems: "end" }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto] gap-3 items-end">
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", marginBottom: "4px" }}>
+                  <label
+                    htmlFor="telemetry-secret-key"
+                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                  >
                     Production Secret Key (TELEMETRY_DEBUG_SECRET):
                   </label>
                   <input
+                    id="telemetry-secret-key"
                     type="password"
                     placeholder="Enter secret key if testing in production..."
                     value={secretKey}
                     onChange={(e) => setSecretKey(e.target.value)}
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: "6px",
-                      background: "#020617",
-                      border: "1px solid #334155",
-                      color: "#ffffff",
-                      fontSize: "12px",
-                    }}
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] font-mono text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", marginBottom: "4px" }}>
+                  <label
+                    htmlFor="telemetry-custom-message"
+                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                  >
                     Custom Error Message (Optional):
                   </label>
                   <input
+                    id="telemetry-custom-message"
                     type="text"
                     placeholder="E.g. Testing Swagger UI Integration Trigger..."
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: "6px",
-                      background: "#020617",
-                      border: "1px solid #334155",
-                      color: "#ffffff",
-                      fontSize: "12px",
-                    }}
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
                   />
                 </div>
                 <div>
-                  <label style={{ display: "block", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", marginBottom: "4px" }}>
+                  <label
+                    htmlFor="telemetry-custom-fingerprint"
+                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                  >
                     Custom Fingerprint (Prevents Sentry debounce):
                   </label>
                   <input
+                    id="telemetry-custom-fingerprint"
                     type="text"
                     placeholder="Auto-generated if empty..."
                     value={customFingerprint}
                     onChange={(e) => setCustomFingerprint(e.target.value)}
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: "6px",
-                      background: "#020617",
-                      border: "1px solid #334155",
-                      color: "#ffffff",
-                      fontSize: "12px",
-                    }}
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] font-mono text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
                   />
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "35px" }}>
-                  <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", cursor: "pointer" }}>
+                <div className="flex items-center gap-2 h-[34px]">
+                  <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#475569] cursor-pointer whitespace-nowrap">
                     <input
                       type="checkbox"
                       checked={forceSentry}
                       onChange={(e) => setForceSentry(e.target.checked)}
-                      style={{ cursor: "pointer" }}
+                      className="cursor-pointer accent-[#2563EB]"
                     />
                     Force Sentry
                   </label>
                 </div>
                 <button
+                  type="button"
                   onClick={handleQuickExecute}
                   disabled={loading}
-                  style={{
-                    padding: "9px 20px",
-                    borderRadius: "6px",
-                    background: "#4f46e5",
-                    color: "#ffffff",
-                    border: "none",
-                    fontWeight: 700,
-                    fontSize: "12px",
-                    cursor: "pointer",
-                    opacity: loading ? 0.6 : 1,
-                    height: "35px",
-                    whiteSpace: "nowrap",
-                  }}
+                  className="h-[34px] px-4 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#2563EB] hover:border-[#1D4ED8] font-semibold text-[12px] whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40"
                 >
                   {loading ? "Triggering..." : "Execute Trigger"}
                 </button>
@@ -436,51 +353,29 @@ export default function SwaggerPage() {
 
               {/* Rate limit warning banner */}
               {responseStatus === 429 && (
-                <div
-                  style={{
-                    background: "#450a0a",
-                    border: "1px solid #dc2626",
-                    borderRadius: "6px",
-                    padding: "10px 14px",
-                    color: "#fca5a5",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                  }}
-                >
-                  [Rate Limit Exceeded] Da vuot qua nguong 5 request/phut tren moi truong Production cho mode '{selectedMode}'. Vui long doi truoc khi thu lai.
+                <div className="bg-[#FEF2F2] border border-[#FEE2E2] rounded-[6px] px-3.5 py-2.5 text-[#DC2626] text-[12px] font-medium">
+                  [Rate Limit Exceeded] Da vuot qua nguong 5 request/phut tren moi truong Production cho mode &apos;{selectedMode}&apos;. Vui long doi truoc khi thu lai.
                 </div>
               )}
 
               {/* Response output */}
               {responseStatus !== null && (
-                <div
-                  style={{
-                    background: "#020617",
-                    borderRadius: "8px",
-                    border: "1px solid #1e293b",
-                    padding: "12px 16px",
-                    marginTop: "6px",
-                  }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "6px", fontSize: "11px" }}>
-                    <span style={{ fontWeight: 700, color: responseStatus >= 200 && responseStatus < 300 ? "#34d399" : "#f87171" }}>
+                <div className="bg-white rounded-[8px] border border-[#E6EBF2] p-3 mt-1">
+                  <div className="flex justify-between items-center flex-wrap gap-2 mb-2 text-[11px]">
+                    <span
+                      className={`font-semibold font-mono tabular-nums ${
+                        responseStatus >= 200 && responseStatus < 300
+                          ? "text-[#047857]"
+                          : "text-[#DC2626]"
+                      }`}
+                    >
                       HTTP Status: {responseStatus}
                     </span>
-                    <span style={{ color: "#64748b" }}>Target: /api/debug/telemetry?mode={selectedMode}</span>
+                    <span className="font-mono text-[#64748B]">
+                      Target: /api/debug/telemetry?mode={selectedMode}
+                    </span>
                   </div>
-                  <pre
-                    style={{
-                      margin: 0,
-                      padding: "8px",
-                      background: "#090d16",
-                      borderRadius: "4px",
-                      color: "#a7f3d0",
-                      fontSize: "11px",
-                      fontFamily: "monospace",
-                      maxHeight: "180px",
-                      overflow: "auto",
-                    }}
-                  >
+                  <pre className="m-0 p-2.5 bg-[#F8FAFC] border border-[#E6EBF2] rounded-[6px] text-[#1E293B] text-[11px] font-mono max-h-[180px] overflow-auto">
                     {responseBody || "(Empty response)"}
                   </pre>
                 </div>
@@ -491,49 +386,35 @@ export default function SwaggerPage() {
       </header>
 
       {/* Main Swagger UI Container */}
-      <main style={{ maxWidth: "1440px", margin: "0 auto", padding: "16px 20px 60px" }}>
+      <main className="max-w-[1440px] mx-auto px-5 pt-4 pb-16">
         {!swaggerReady && !swaggerError && (
-          <div style={{ textAlign: "center", padding: "60px 20px", color: "#64748b" }}>
-            <div
-              style={{
-                display: "inline-block",
-                width: "36px",
-                height: "36px",
-                border: "3px solid #cbd5e1",
-                borderTopColor: "#4f46e5",
-                borderRadius: "50%",
-                animation: "spin 1s linear infinite",
-                marginBottom: "12px",
-              }}
-            />
-            <div style={{ fontSize: "14px", fontWeight: 600 }}>Loading CloudStock Swagger UI & OpenAPI Specification...</div>
-            <style>{`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}</style>
+          <div className="text-center py-16 px-5 text-[#64748B]">
+            <div className="inline-block w-9 h-9 border-[3px] border-[#E6EBF2] border-t-[#2563EB] rounded-full animate-spin mb-3" />
+            <div className="text-[13px] font-medium">
+              Loading CloudStock Swagger UI &amp; OpenAPI Specification...
+            </div>
           </div>
         )}
 
         {swaggerError && (
-          <div
-            style={{
-              padding: "20px",
-              background: "#fef2f2",
-              border: "1px solid #fecaca",
-              borderRadius: "10px",
-              color: "#991b1b",
-              margin: "20px 0",
-            }}
-          >
-            <h4 style={{ margin: "0 0 6px", fontSize: "14px", fontWeight: 700 }}>Unable to render Swagger UI</h4>
-            <p style={{ margin: 0, fontSize: "12px" }}>{swaggerError}</p>
+          <div className="p-5 bg-[#FEF2F2] border border-[#FEE2E2] rounded-[10px] text-[#DC2626] my-5">
+            <h4 className="m-0 mb-1.5 text-[14px] font-semibold">
+              Unable to render Swagger UI
+            </h4>
+            <p className="m-0 text-[12px] font-mono">{swaggerError}</p>
           </div>
         )}
 
         {/* Swagger UI DOM Target */}
-        <div id="swagger-ui-container" style={{ minHeight: "600px", borderRadius: "12px", background: "#ffffff", boxShadow: "0 1px 4px rgba(0,0,0,0.06)", overflow: "hidden" }} />
+        <div
+          id="swagger-ui-container"
+          className="min-h-[600px] bg-white border border-[#E6EBF2] rounded-[10px] p-4 overflow-hidden"
+        />
       </main>
 
       {/* Footer */}
-      <footer style={{ borderTop: "1px solid #e2e8f0", background: "#ffffff", padding: "16px", textAlign: "center", fontSize: "12px", color: "#94a3b8" }}>
-        CloudStock &copy; 2026 &bull; Serverless Inventory Architecture on Vercel & Supabase
+      <footer className="border-t border-[#E6EBF2] bg-white px-4 py-4 text-center text-[12px] text-[#64748B]">
+        CloudStock &copy; 2026 &bull; Serverless Inventory Architecture on Vercel &amp; Supabase
       </footer>
     </div>
   );
