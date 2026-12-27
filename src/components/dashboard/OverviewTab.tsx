@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import type { Role } from '@/components/layout/Sidebar';
 import {
+  MetricCard,
   StockBadge,
   Skeleton,
   TableSkeleton,
@@ -78,110 +79,112 @@ export default function OverviewTab({
   }, [dashboardStats?.history, formatWeekday, periodDays, movementType]);
 
   return (
-    <>
-      <div className="metrics">
+    <div className="flex flex-col gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {loading ? (
           <>
-            <div className="metric"><Skeleton height={24} width="40%" /><div style={{ height: 12 }} /><Skeleton height={36} width="60%" /></div>
-            <div className="metric"><Skeleton height={24} width="40%" /><div style={{ height: 12 }} /><Skeleton height={36} width="60%" /></div>
-            <div className="metric"><Skeleton height={24} width="40%" /><div style={{ height: 12 }} /><Skeleton height={36} width="60%" /></div>
-            <div className="metric"><Skeleton height={24} width="40%" /><div style={{ height: 12 }} /><Skeleton height={36} width="60%" /></div>
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="flex flex-col gap-3 rounded-[8px] border border-[#E6EBF2] bg-white p-4"
+              >
+                <Skeleton height={16} width="45%" />
+                <Skeleton height={28} width="55%" />
+                <Skeleton height={12} width="65%" />
+              </div>
+            ))}
           </>
         ) : (
           <>
-            <div className="metric">
-              <span>{t.overview.totalProducts}</span>
-              <b>{formatNumber(products.length)}</b>
-              <small className="change positive">{t.overview.totalProductsSub}</small>
-              <span className="metric-icon">
-                <PackageIcon size={20} />
-              </span>
-            </div>
-            <div className="metric">
-              <span>{t.overview.totalStockUnits}</span>
-              <b>{formatNumber(totalUnits)}</b>
-              <small className="change positive">{t.overview.totalStockUnitsSub}</small>
-              <span className="metric-icon">
-                <ArchiveIcon size={20} />
-              </span>
-            </div>
-            <div className="metric">
-              <span>{t.overview.lowStockAlert}</span>
-              <b>{formatNumber(lowCount)}</b>
-              <small className="change negative">{t.overview.lowStockAlertSub}</small>
-              <span className="metric-icon">
-                <AlertTriangleIcon size={20} />
-              </span>
-            </div>
-            <div className="metric">
-              <span>{t.overview.outOfStock}</span>
-              <b>{formatNumber(outCount)}</b>
-              <small className="change negative">{t.overview.outOfStockSub}</small>
-              <span className="metric-icon">
-                <BanIcon size={20} />
-              </span>
-            </div>
+            <MetricCard
+              title={t.overview.totalProducts}
+              value={formatNumber(products.length)}
+              changeText={t.overview.totalProductsSub}
+              changeType="positive"
+              icon={<PackageIcon size={18} />}
+            />
+            <MetricCard
+              title={t.overview.totalStockUnits}
+              value={formatNumber(totalUnits)}
+              changeText={t.overview.totalStockUnitsSub}
+              changeType="positive"
+              icon={<ArchiveIcon size={18} />}
+            />
+            <MetricCard
+              title={t.overview.lowStockAlert}
+              value={formatNumber(lowCount)}
+              changeText={t.overview.lowStockAlertSub}
+              changeType={lowCount > 0 ? 'negative' : 'neutral'}
+              icon={<AlertTriangleIcon size={18} />}
+            />
+            <MetricCard
+              title={t.overview.outOfStock}
+              value={formatNumber(outCount)}
+              changeText={t.overview.outOfStockSub}
+              changeType={outCount > 0 ? 'negative' : 'neutral'}
+              icon={<BanIcon size={18} />}
+            />
           </>
         )}
       </div>
 
-      <div className="analytics">
-        <section className="panel chart-panel">
-          <div className="panel-head">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.85fr)]">
+        <section className="flex flex-col rounded-[8px] border border-[#E6EBF2] bg-white p-4">
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2>{t.overview.movementTrends}</h2>
-              <p>{t.overview.movementTrendsSub}</p>
+              <h2 className="text-[15px] font-semibold tracking-tight text-[#1E293B]">
+                {t.overview.movementTrends}
+              </h2>
+              <p className="mt-0.5 text-[12px] text-[#64748B]">
+                {t.overview.movementTrendsSub}
+              </p>
             </div>
-            <div className="trend-filter-select-wrapper">
+            <div className="relative inline-flex items-center">
               <select
                 value={periodDays}
                 onChange={(e) => setPeriodDays(Number(e.target.value) as 7 | 14 | 30)}
-                className="trend-filter-select"
+                className="h-8 appearance-none rounded-[6px] border border-[#E6EBF2] bg-white pl-2.5 pr-7 text-[12px] font-medium text-[#1E293B] transition-colors duration-150 hover:border-[#CBD5E1] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/30"
                 aria-label={locale === 'vi' ? 'Chọn khoảng thời gian xu hướng' : 'Select trend period'}
               >
                 <option value={7}>{locale === 'vi' ? '7 ngày' : '7 Days'}</option>
                 <option value={14}>{locale === 'vi' ? '14 ngày' : '14 Days'}</option>
                 <option value={30}>{locale === 'vi' ? '30 ngày' : '30 Days'}</option>
               </select>
-              <span className="trend-filter-chevron">
+              <span className="pointer-events-none absolute right-2 text-[#64748B]">
                 <ChevronDownIcon size={13} />
               </span>
             </div>
           </div>
 
-          <div className="legend">
-            <span
-              role="button"
-              tabIndex={0}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
               onClick={() => setMovementType((curr) => (curr === 'in' ? 'all' : 'in'))}
-              style={{
-                cursor: 'pointer',
-                opacity: movementType === 'out' ? 0.35 : 1,
-                fontWeight: movementType === 'in' ? 700 : 500,
-                transition: 'all 0.15s ease',
-                userSelect: 'none',
-              }}
+              aria-pressed={movementType === 'in'}
+              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                movementType === 'in'
+                  ? 'border-[#BFDBFE] bg-[#EFF6FF] font-semibold text-[#1D4ED8]'
+                  : 'border-[#E6EBF2] bg-white font-medium text-[#475569] hover:border-[#CBD5E1]'
+              } ${movementType === 'out' ? 'opacity-45' : 'opacity-100'}`}
               title={locale === 'vi' ? 'Nhấn để lọc Nhập kho' : 'Click to filter Inbound'}
             >
-              <i className="dot purple" />
-              {t.common.inbound}
-            </span>
-            <span
-              role="button"
-              tabIndex={0}
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#3B82F6]" aria-hidden="true" />
+              <span>{t.common.inbound}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setMovementType((curr) => (curr === 'out' ? 'all' : 'out'))}
-              style={{
-                cursor: 'pointer',
-                opacity: movementType === 'in' ? 0.35 : 1,
-                fontWeight: movementType === 'out' ? 700 : 500,
-                transition: 'all 0.15s ease',
-                userSelect: 'none',
-              }}
+              aria-pressed={movementType === 'out'}
+              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                movementType === 'out'
+                  ? 'border-[#FECDD3] bg-[#FFF1F2] font-semibold text-[#BE123C]'
+                  : 'border-[#E6EBF2] bg-white font-medium text-[#475569] hover:border-[#CBD5E1]'
+              } ${movementType === 'in' ? 'opacity-45' : 'opacity-100'}`}
               title={locale === 'vi' ? 'Nhấn để lọc Xuất kho' : 'Click to filter Outbound'}
             >
-              <i className="dot coral" />
-              {t.common.outbound}
-            </span>
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#FB7185]" aria-hidden="true" />
+              <span>{t.common.outbound}</span>
+            </button>
           </div>
 
           {loading ? (
@@ -190,89 +193,122 @@ export default function OverviewTab({
             <MovementTrendChart
               data={movementTrendPoints}
               height={220}
+              inboundLabel={t.common.inbound}
+              outboundLabel={t.common.outbound}
               emptyText={t.overview.noProducts || 'No transaction history in this period'}
             />
           )}
         </section>
 
-        <section className="panel alerts-panel">
-          <div className="panel-head">
-            <div>
-              <h2>{t.overview.stockDistribution}</h2>
-              <p>{t.overview.stockDistributionSub}</p>
-            </div>
+        <section className="flex flex-col rounded-[8px] border border-[#E6EBF2] bg-white p-4">
+          <div className="mb-3">
+            <h2 className="text-[15px] font-semibold tracking-tight text-[#1E293B]">
+              {t.overview.stockDistribution}
+            </h2>
+            <p className="mt-0.5 text-[12px] text-[#64748B]">
+              {t.overview.stockDistributionSub}
+            </p>
           </div>
 
-          {loading ? (
-            <ChartSkeleton height={230} type="donut" />
-          ) : (
-            <StockDistributionChart
-              inStockCount={inStockCount}
-              lowStockCount={lowCount}
-              outOfStockCount={outCount}
-              totalProducts={products.length}
-              height={180}
-              showLegend={true}
-            />
-          )}
+          <div className="flex flex-1 items-center justify-center">
+            {loading ? (
+              <ChartSkeleton height={230} type="donut" />
+            ) : (
+              <StockDistributionChart
+                inStockCount={inStockCount}
+                lowStockCount={lowCount}
+                outOfStockCount={outCount}
+                totalProducts={products.length}
+                height={180}
+                showLegend={true}
+              />
+            )}
+          </div>
         </section>
       </div>
 
-      <section className="panel">
-        <div className="panel-head">
+      <section className="rounded-[8px] border border-[#E6EBF2] bg-white">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E6EBF2] px-4 py-3.5">
           <div>
-            <h2>{t.overview.catalogTitle}</h2>
-            <p>{t.overview.catalogSub}</p>
+            <h2 className="text-[15px] font-semibold tracking-tight text-[#1E293B]">
+              {t.overview.catalogTitle}
+            </h2>
+            <p className="mt-0.5 text-[12px] text-[#64748B]">
+              {t.overview.catalogSub}
+            </p>
           </div>
           <button
             type="button"
-            className="btn secondary"
             onClick={() => onNavigateTab(role === 'viewer' ? 'reports' : 'products')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#E6EBF2] bg-white px-3 text-[12px] font-medium text-[#1E293B] transition-colors duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40"
           >
             <span>{role === 'viewer' ? t.overview.viewReports : t.overview.viewAll}</span>
-            <ExternalLinkIcon size={14} />
+            <ExternalLinkIcon size={13} />
           </button>
         </div>
 
         {loading ? (
-          <TableSkeleton rows={4} cols={6} />
+          <div className="p-4">
+            <TableSkeleton rows={4} cols={6} />
+          </div>
         ) : (
-          <div className="table-scroll">
-            <table>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
               <thead>
-                <tr>
-                  <th>{t.common.productName}</th>
-                  <th>{t.common.sku}</th>
-                  <th>{t.common.category}</th>
-                  <th>{t.common.stock}</th>
-                  <th>{t.common.threshold}</th>
-                  <th>{t.common.status}</th>
+                <tr className="border-b border-[#E6EBF2] bg-[#F8FAFC]">
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.productName}
+                  </th>
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.sku}
+                  </th>
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.category}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.stock}
+                  </th>
+                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.threshold}
+                  </th>
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                    {t.common.status}
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-[#E6EBF2]">
                 {recentProducts.map((p) => (
-                  <tr key={p.id}>
-                    <td>
-                      <div className="item-name">
+                  <tr
+                    key={p.id}
+                    className="transition-colors duration-150 hover:bg-[#F8FAFC]"
+                  >
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-2.5">
                         <ProductImage src={p.imageUrl} alt={p.name} category={p.category} size="sm" />
-                        <strong>{p.name}</strong>
+                        <strong className="font-medium text-[#1E293B]">{p.name}</strong>
                       </div>
                     </td>
-                    <td className="mono">{p.sku}</td>
-                    <td>{p.category}</td>
-                    <td>
-                      {formatNumber(p.stock)} {p.unit.toLowerCase()}
+                    <td className="px-4 py-2.5 font-mono text-[12px] text-[#475569] tabular-nums">
+                      {p.sku}
                     </td>
-                    <td>{formatNumber(p.minimum)}</td>
-                    <td>
+                    <td className="px-4 py-2.5 text-[#475569]">{p.category}</td>
+                    <td className="px-4 py-2.5 text-right font-mono font-medium text-[#1E293B] tabular-nums">
+                      {formatNumber(p.stock)}{' '}
+                      <span className="font-sans text-[12px] font-normal text-[#64748B]">
+                        {p.unit.toLowerCase()}
+                      </span>
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-[#475569] tabular-nums">
+                      {formatNumber(p.minimum)}
+                    </td>
+                    <td className="px-4 py-2.5">
                       <StockBadge stock={p.stock} minimum={p.minimum} />
                     </td>
                   </tr>
                 ))}
                 {recentProducts.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="empty">
+                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-[#64748B]">
                       {t.overview.noProducts}
                     </td>
                   </tr>
@@ -282,6 +318,6 @@ export default function OverviewTab({
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }

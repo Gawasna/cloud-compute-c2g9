@@ -48,7 +48,7 @@ export default function MovementTrendChart({
   formatXAxis,
   inboundLabel = 'Inbound',
   outboundLabel = 'Outbound',
-  animationDuration = 800,
+  animationDuration = 600,
   emptyText = 'No movement data available',
 }: MovementTrendChartProps) {
   const isClient = useIsClient();
@@ -56,17 +56,8 @@ export default function MovementTrendChart({
   if (!isClient) {
     return (
       <div
-        style={{
-          height: `${height}px`,
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#fafbff',
-          borderRadius: '12px',
-          color: THEME_COLORS.textMuted,
-          fontSize: '13px',
-        }}
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        style={{ height: `${height}px` }}
       >
         <span>Loading chart analytics...</span>
       </div>
@@ -76,17 +67,8 @@ export default function MovementTrendChart({
   if (!data || data.length === 0) {
     return (
       <div
-        style={{
-          height: `${height}px`,
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#fafbff',
-          borderRadius: '12px',
-          color: THEME_COLORS.textMuted,
-          fontSize: '13px',
-        }}
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        style={{ height: `${height}px` }}
       >
         <span>{emptyText}</span>
       </div>
@@ -99,17 +81,11 @@ export default function MovementTrendChart({
   }));
 
   return (
-    <div
-      style={{
-        width: '100%',
-        height: `${height}px`,
-        position: 'relative',
-      }}
-    >
+    <div className="relative w-full" style={{ height: `${height}px` }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={chartData}
-          margin={{ top: 12, right: 12, left: -16, bottom: 0 }}
+          margin={{ top: 10, right: 8, left: -16, bottom: 0 }}
           barGap={4}
         >
           <CartesianGrid
@@ -133,7 +109,7 @@ export default function MovementTrendChart({
           />
           <Tooltip
             content={<CustomChartTooltip valueSuffix="units" />}
-            cursor={{ fill: 'rgba(119, 105, 232, 0.05)', radius: 4 }}
+            cursor={{ fill: 'rgba(37, 99, 235, 0.06)', radius: 4 }}
           />
           {showLegend && (
             <Legend
@@ -150,16 +126,16 @@ export default function MovementTrendChart({
             dataKey="inbound"
             name={inboundLabel}
             fill={CHART_COLORS.inbound}
-            radius={[4, 4, 0, 0]}
-            maxBarSize={28}
+            radius={[3, 3, 0, 0]}
+            maxBarSize={26}
             animationDuration={animationDuration}
           />
           <Bar
             dataKey="outbound"
             name={outboundLabel}
             fill={CHART_COLORS.outbound}
-            radius={[4, 4, 0, 0]}
-            maxBarSize={28}
+            radius={[3, 3, 0, 0]}
+            maxBarSize={26}
             animationDuration={animationDuration}
           />
         </BarChart>
