@@ -3,16 +3,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/cn';
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2',
+  'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-semibold transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590] focus:ring-offset-2',
   {
     variants: {
       variant: {
-        default: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]',
-        secondary: 'border-[#E6EBF2] bg-[#F8FAFC] text-[#475569]',
-        success: 'border-[#D1FAE5] bg-[#ECFDF5] text-[#047857]',
-        warning: 'border-[#FEF3C7] bg-[#FFFBEB] text-[#B45309]',
-        destructive: 'border-[#FEE2E2] bg-[#FEF2F2] text-[#DC2626]',
-        outline: 'border-[#E6EBF2] bg-white text-[#475569]',
+        default: 'border-[#A9D2D6] bg-[#E3F1F2] text-[#0F6A73]',
+        secondary: 'border-[#CDD9DC] bg-[#E8EFF1] text-[#3B5258]',
+        success: 'border-[#B4E3CE] bg-[#E8F7F0] text-[#0F6E4A]',
+        warning: 'border-[#F6DB9E] bg-[#FEF6E6] text-[#9A5508]',
+        destructive: 'border-[#F8C9C9] bg-[#FEEEEE] text-[#B91C1C]',
+        outline: 'border-[#CDD9DC] bg-white text-[#3B5258]',
       },
     },
     defaultVariants: {

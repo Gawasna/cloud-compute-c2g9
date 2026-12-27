@@ -6,19 +6,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils/cn';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        default: 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]',
-        primary: 'bg-[#2563EB] text-white hover:bg-[#1D4ED8]',
-        destructive: 'bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2] hover:bg-[#FEE2E2]',
+        default: 'bg-[#0F6A73] text-white hover:bg-[#0B5259]',
+        primary: 'bg-[#0F6A73] text-white hover:bg-[#0B5259]',
+        destructive: 'bg-[#FEEEEE] text-[#B91C1C] border border-[#F8C9C9] hover:bg-[#F8C9C9]/70',
         outline:
-          'border border-[#E6EBF2] bg-white text-[#1E293B] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]',
+          'border border-[#CDD9DC] bg-white text-[#13262A] hover:bg-[#E8EFF1] hover:border-[#A7BCC2]',
         secondary:
-          'bg-[#F8FAFC] text-[#475569] border border-[#E6EBF2] hover:bg-[#EFF6FF] hover:text-[#2563EB] hover:border-[#BFDBFE]',
-        ghost: 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]',
-        link: 'text-[#2563EB] underline-offset-4 hover:underline',
+          'bg-[#E8EFF1] text-[#3B5258] border border-[#CDD9DC] hover:bg-[#E3F1F2] hover:text-[#0F6A73] hover:border-[#A9D2D6]',
+        ghost: 'text-[#3B5258] hover:bg-[#E8EFF1] hover:text-[#13262A]',
+        link: 'text-[#0F6A73] underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4 py-2',
