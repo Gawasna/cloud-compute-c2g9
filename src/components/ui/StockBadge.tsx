@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useI18n } from '@/lib/i18n';
+import { cn } from '@/lib/utils/cn';
 
 export interface StockBadgeProps {
   stock: number;
@@ -24,13 +25,35 @@ export function getStockStatus(stock: number, minimum: number, lang: 'en' | 'vi'
   return { label: lang === 'vi' ? 'Còn hàng' : 'In Stock', variant: 'success' };
 }
 
+const VARIANT_STYLES: Record<'danger' | 'warning' | 'success', string> = {
+  danger: 'bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2]',
+  warning: 'bg-[#FFFBEB] text-[#B45309] border border-[#FEF3C7]',
+  success: 'bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5]',
+};
+
+const DOT_STYLES: Record<'danger' | 'warning' | 'success', string> = {
+  danger: 'bg-[#DC2626]',
+  warning: 'bg-[#F59E0B]',
+  success: 'bg-[#10B981]',
+};
+
 export default function StockBadge({ stock, minimum, lang, className = '' }: StockBadgeProps) {
   const { locale } = useI18n();
   const effectiveLang = lang || locale || 'vi';
   const { label, variant } = getStockStatus(stock, minimum, effectiveLang);
 
   return (
-    <span className={`tag ${variant} ${className}`.trim()}>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-colors duration-150',
+        VARIANT_STYLES[variant],
+        className
+      )}
+    >
+      <span
+        className={cn('h-1.5 w-1.5 rounded-full shrink-0', DOT_STYLES[variant])}
+        aria-hidden="true"
+      />
       {label}
     </span>
   );
