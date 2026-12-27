@@ -224,10 +224,14 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
   );
 
   return (
-    <div ref={containerRef} className={`lang-switcher-wrapper ${className}`.trim()}>
+    <div ref={containerRef} className={`relative inline-flex ${className}`.trim()}>
       <button
         type="button"
-        className={`lang-switcher-trigger ${open ? 'open' : ''}`.trim()}
+        className={`inline-flex h-9 items-center gap-2 rounded-md border bg-white px-2.5 text-xs font-semibold text-[#1E293B] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-1 ${
+          open
+            ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]'
+            : 'border-[#E6EBF2] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+        }`.trim()}
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -238,32 +242,50 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
         }
         title={locale === 'vi' ? 'Chuyển đổi ngôn ngữ' : 'Switch language'}
       >
-        <span className="lang-trigger-globe">
+        <span className="inline-flex items-center text-[#64748B]">
           <Globe size={15} strokeWidth={1.8} aria-hidden="true" />
         </span>
         {locale === 'vi' ? <VietnamFlag size={18} /> : <UkFlag size={18} />}
-        <span className="lang-trigger-code">{locale === 'vi' ? 'VI' : 'EN'}</span>
-        <span className={`lang-trigger-arrow ${open ? 'open' : ''}`.trim()}>
+        <span className="font-mono text-[11px] tracking-wide">{locale === 'vi' ? 'VI' : 'EN'}</span>
+        <span
+          className={`inline-flex items-center text-[#64748B] transition-transform duration-150 ${
+            open ? 'rotate-180 text-[#1D4ED8]' : ''
+          }`.trim()}
+        >
           <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
         </span>
       </button>
 
       {open && (
-        <div className="lang-dropdown-menu" role="listbox" aria-label="Languages">
+        <div
+          className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[168px] rounded-lg border border-[#E6EBF2] bg-white p-1 shadow-md"
+          role="listbox"
+          aria-label="Languages"
+        >
           <button
             type="button"
             role="option"
             aria-selected={locale === 'vi'}
-            className={`lang-dropdown-item ${locale === 'vi' ? 'active' : ''}`.trim()}
+            className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+              locale === 'vi'
+                ? 'bg-[#EFF6FF] font-semibold text-[#1D4ED8]'
+                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
+            }`.trim()}
             onClick={() => selectLocale('vi')}
           >
             <VietnamFlag size={18} />
-            <span className="lang-item-label">
+            <span className="flex flex-1 items-center gap-1">
               <span>Tiếng Việt</span>
-              <span className="lang-item-code">(VI)</span>
+              <span
+                className={`font-mono text-[11px] ${
+                  locale === 'vi' ? 'text-[#2563EB]' : 'text-[#64748B]'
+                }`}
+              >
+                (VI)
+              </span>
             </span>
             {locale === 'vi' && (
-              <span className="lang-item-check">
+              <span className="inline-flex items-center text-[#1D4ED8]">
                 <Check size={14} strokeWidth={2.4} aria-hidden="true" />
               </span>
             )}
@@ -273,16 +295,26 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
             type="button"
             role="option"
             aria-selected={locale === 'en'}
-            className={`lang-dropdown-item ${locale === 'en' ? 'active' : ''}`.trim()}
+            className={`mt-0.5 flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+              locale === 'en'
+                ? 'bg-[#EFF6FF] font-semibold text-[#1D4ED8]'
+                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
+            }`.trim()}
             onClick={() => selectLocale('en')}
           >
             <UkFlag size={18} />
-            <span className="lang-item-label">
+            <span className="flex flex-1 items-center gap-1">
               <span>English</span>
-              <span className="lang-item-code">(EN)</span>
+              <span
+                className={`font-mono text-[11px] ${
+                  locale === 'en' ? 'text-[#2563EB]' : 'text-[#64748B]'
+                }`}
+              >
+                (EN)
+              </span>
             </span>
             {locale === 'en' && (
-              <span className="lang-item-check">
+              <span className="inline-flex items-center text-[#1D4ED8]">
                 <Check size={14} strokeWidth={2.4} aria-hidden="true" />
               </span>
             )}
