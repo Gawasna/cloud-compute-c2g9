@@ -1,55 +1,64 @@
 /**
- * CloudStock Design System Tokens — Calm Daylight Ledger
+ * CloudStock Design System Tokens — Nordic Mineral & Deep Petrol (Direction C v2)
  * Unified tokens for Icons, Data Visualization, and Color Semantics
  */
 
 export const THEME_COLORS = {
-  // Brand / Accent (Enterprise Blue)
-  brand: '#2563EB',
-  brandHover: '#1D4ED8',
-  brandLight: '#EFF6FF',
-  brandBorder: '#BFDBFE',
-  focusRing: '#60A5FA',
+  // Brand / Accent (Petrol Teal)
+  brand: '#0F6A73',
+  brandHover: '#0B5259',
+  brandLight: '#E3F1F2',
+  brandBorder: '#A9D2D6',
+  focusRing: '#148590',
+
+  // Showcase Surface (Deep Petrol — /login right panel & brand anchors)
+  showcase: '#114B54',
+  showcaseText: '#F4F8F9',
+  showcaseTextSecondary: '#B8D6DA',
+  showcaseCard: '#185E69',
+  showcaseCardBorder: '#2A7682',
 
   // Semantic Status
-  success: '#10B981',
-  successText: '#047857',
-  successLight: '#ECFDF5',
-  successBorder: '#D1FAE5',
+  success: '#15803D',
+  successText: '#0F6E4A',
+  successLight: '#E8F7F0',
+  successBorder: '#B4E3CE',
 
-  warning: '#F59E0B',
-  warningText: '#B45309',
-  warningLight: '#FFFBEB',
-  warningBorder: '#FEF3C7',
+  warning: '#D97706',
+  warningText: '#9A5508',
+  warningLight: '#FEF6E6',
+  warningBorder: '#F6DB9E',
 
-  danger: '#EF4444',
-  dangerText: '#DC2626',
-  dangerLight: '#FEF2F2',
-  dangerBorder: '#FEE2E2',
+  danger: '#DC2626',
+  dangerText: '#B91C1C',
+  dangerLight: '#FEEEEE',
+  dangerBorder: '#F8C9C9',
 
   // Charts
-  inbound: '#3B82F6',
-  outbound: '#FB7185',
-  chartGrid: '#E6EBF2',
-  chartAxis: '#64748B',
+  inbound: '#0F6A73',
+  outbound: '#D97706',
+  chartGrid: '#CDD9DC',
+  chartAxis: '#5E747A',
 
-  // Neutrals (Light-first, no harsh #0F172A dark chrome)
-  textPrimary: '#1E293B',
-  textSecondary: '#475569',
-  textMuted: '#64748B',
-  border: '#E6EBF2',
-  borderStrong: '#CBD5E1',
-  background: '#F6F8FB',
+  // Neutrals (Nordic Mineral)
+  textPrimary: '#13262A',
+  textSecondary: '#3B5258',
+  textMuted: '#5E747A',
+  border: '#CDD9DC',
+  borderStrong: '#A7BCC2',
+  background: '#F0F4F5',
+  rail: '#E0E8EA',
+  railBorder: '#C4D2D6',
   surface: '#FFFFFF',
-  surfaceMuted: '#F8FAFC',
+  surfaceMuted: '#E8EFF1',
 } as const;
 
 export const CHART_COLORS = {
-  inbound: THEME_COLORS.inbound,
-  outbound: THEME_COLORS.outbound,
-  inStock: THEME_COLORS.success,
-  lowStock: THEME_COLORS.warning,
-  outOfStock: THEME_COLORS.danger,
+  inbound: '#0F6A73',
+  outbound: '#D97706',
+  inStock: '#15803D',
+  lowStock: '#D97706',
+  outOfStock: '#DC2626',
 } as const;
 
 export const ICON_DEFAULTS = {
