@@ -344,12 +344,12 @@ function DashboardContent({ identity }: DashboardProps) {
       {dataError && (
         <div
           role="alert"
-          className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#FEE2E2] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]"
+          className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#F8C9C9] bg-[#FEEEEE] px-4 py-3 text-sm text-[#B91C1C]"
         >
           <span>{dataError}</span>
           <button
             type="button"
-            className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#FEE2E2] bg-white px-2.5 text-xs font-medium text-[#DC2626] transition-colors duration-150 hover:bg-[#FEF2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#F8C9C9] bg-white px-2.5 text-xs font-medium text-[#B91C1C] transition-colors duration-150 hover:bg-[#FEEEEE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]"
             onClick={() => void refreshData()}
           >
             Reload
@@ -458,7 +458,7 @@ function DashboardContent({ identity }: DashboardProps) {
               {pendingDeleteProduct ? (
                 <>
                   This will remove{' '}
-                  <span className="font-medium text-[#1E293B]">
+                  <span className="font-medium text-[#13262A]">
                     {pendingDeleteProduct.name}
                   </span>{' '}
                   (<span className="font-mono tabular-nums">{pendingDeleteProduct.sku}</span>)
@@ -475,7 +475,7 @@ function DashboardContent({ identity }: DashboardProps) {
                 event.preventDefault();
                 void confirmDeleteProduct();
               }}
-              className="border border-[#FEE2E2] bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2]"
+              className="border border-[#F8C9C9] bg-[#FEEEEE] text-[#B91C1C] hover:bg-[#F8C9C9]"
             >
               {deleting ? 'Deleting…' : 'Delete product'}
             </AlertDialogAction>
@@ -492,8 +492,8 @@ export default function Dashboard(props: DashboardProps) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F6F8FB] p-6">
-          <div className="mx-auto max-w-[1440px] rounded-lg border border-[#E6EBF2] bg-white p-6 text-sm text-[#64748B]">
+        <div className="min-h-screen bg-[#F0F4F5] p-6">
+          <div className="mx-auto max-w-[1440px] rounded-lg border border-[#CDD9DC] bg-white p-6 text-sm text-[#5E747A]">
             Loading workspace…
           </div>
         </div>

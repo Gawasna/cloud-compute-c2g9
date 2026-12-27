@@ -107,7 +107,7 @@ export default function StockDistributionChart({
   if (!isClient) {
     return (
       <div
-        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#CDD9DC] bg-[#E8EFF1] text-[12px] text-[#5E747A]"
         style={{ height: `${height + (showLegend ? 40 : 0)}px` }}
       >
         <span>Loading stock distribution...</span>
@@ -160,17 +160,17 @@ export default function StockDistributionChart({
         </ResponsiveContainer>
 
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-[22px] font-bold leading-none tracking-tight text-[#1E293B] tabular-nums">
+          <span className="font-mono text-[22px] font-bold leading-none tracking-tight text-[#13262A] tabular-nums">
             {formatNumber ? formatNumber(total) : total.toLocaleString('en-US')}
           </span>
-          <span className="mt-1 text-[11px] font-medium text-[#64748B]">
+          <span className="mt-1 text-[11px] font-medium text-[#5E747A]">
             {resolvedCenterLabel}
           </span>
         </div>
       </div>
 
       {showLegend && (
-        <div className="chart-donut-legend mt-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#E6EBF2] pt-3">
+        <div className="chart-donut-legend mt-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#CDD9DC] pt-3">
           {data.map((item, idx) => (
             <button
               key={item.name}
@@ -179,7 +179,7 @@ export default function StockDistributionChart({
               onMouseLeave={() => setHoveredIndex(null)}
               onFocus={() => setHoveredIndex(idx)}
               onBlur={() => setHoveredIndex(null)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] px-1 py-0.5 text-[12px] transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] px-1 py-0.5 text-[12px] transition-opacity duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
                 hoveredIndex !== null && hoveredIndex !== idx ? 'opacity-45' : 'opacity-100'
               }`}
             >
@@ -188,8 +188,8 @@ export default function StockDistributionChart({
                 style={{ backgroundColor: item.color }}
                 aria-hidden="true"
               />
-              <span className="font-medium text-[#475569]">{item.name}</span>
-              <strong className="font-mono font-semibold text-[#1E293B] tabular-nums">
+              <span className="font-medium text-[#3B5258]">{item.name}</span>
+              <strong className="font-mono font-semibold text-[#13262A] tabular-nums">
                 {formatNumber ? formatNumber(item.value) : item.value.toLocaleString('en-US')}
               </strong>
             </button>

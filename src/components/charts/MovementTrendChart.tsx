@@ -56,7 +56,7 @@ export default function MovementTrendChart({
   if (!isClient) {
     return (
       <div
-        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#CDD9DC] bg-[#E8EFF1] text-[12px] text-[#5E747A]"
         style={{ height: `${height}px` }}
       >
         <span>Loading chart analytics...</span>
@@ -67,7 +67,7 @@ export default function MovementTrendChart({
   if (!data || data.length === 0) {
     return (
       <div
-        className="flex w-full items-center justify-center rounded-[6px] border border-[#E6EBF2] bg-[#F8FAFC] text-[12px] text-[#64748B]"
+        className="flex w-full items-center justify-center rounded-[6px] border border-[#CDD9DC] bg-[#E8EFF1] text-[12px] text-[#5E747A]"
         style={{ height: `${height}px` }}
       >
         <span>{emptyText}</span>
@@ -109,7 +109,7 @@ export default function MovementTrendChart({
           />
           <Tooltip
             content={<CustomChartTooltip valueSuffix="units" />}
-            cursor={{ fill: 'rgba(37, 99, 235, 0.06)', radius: 4 }}
+            cursor={{ fill: 'rgba(15, 106, 115, 0.07)', radius: 4 }}
           />
           {showLegend && (
             <Legend
