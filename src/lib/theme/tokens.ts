@@ -1,25 +1,25 @@
 /**
- * CloudStock Design System Tokens — Nordic Mineral & Deep Petrol (Direction C v2)
+ * CloudStock Design System Tokens — Dusk Indigo & Slate Paper (P2)
  * Unified tokens for Icons, Data Visualization, and Color Semantics
  */
 
 export const THEME_COLORS = {
-  // Brand / Accent (Petrol Teal)
-  brand: '#0F6A73',
-  brandHover: '#0B5259',
-  brandLight: '#E3F1F2',
-  brandBorder: '#A9D2D6',
-  focusRing: '#148590',
+  // Brand / Accent (Dusk Indigo)
+  brand: '#4C3FB8',
+  brandHover: '#3B3096',
+  brandLight: '#EEF0FC',
+  brandBorder: '#C7CCF4',
+  focusRing: '#6358D4',
 
-  // Showcase Surface (Deep Petrol — /login right panel & brand anchors)
-  showcase: '#114B54',
-  showcaseText: '#F4F8F9',
-  showcaseTextSecondary: '#B8D6DA',
-  showcaseCard: '#185E69',
-  showcaseCardBorder: '#2A7682',
+  // Showcase Surface (Dusk Indigo — /login right panel & brand anchors)
+  showcase: '#23204A',
+  showcaseText: '#F6F7FB',
+  showcaseTextSecondary: '#C4C8E2',
+  showcaseCard: '#2E2A5E',
+  showcaseCardBorder: '#433E7E',
 
   // Semantic Status
-  success: '#15803D',
+  success: '#0F766E',
   successText: '#0F6E4A',
   successLight: '#E8F7F0',
   successBorder: '#B4E3CE',
@@ -35,28 +35,29 @@ export const THEME_COLORS = {
   dangerBorder: '#F8C9C9',
 
   // Charts
-  inbound: '#0F6A73',
+  inbound: '#4C3FB8',
   outbound: '#D97706',
-  chartGrid: '#CDD9DC',
-  chartAxis: '#5E747A',
+  chartGrid: '#D9DDE9',
+  chartAxis: '#68708A',
 
-  // Neutrals (Nordic Mineral)
-  textPrimary: '#13262A',
-  textSecondary: '#3B5258',
-  textMuted: '#5E747A',
-  border: '#CDD9DC',
-  borderStrong: '#A7BCC2',
-  background: '#F0F4F5',
-  rail: '#E0E8EA',
-  railBorder: '#C4D2D6',
+  // Neutrals (Slate Paper — 3-tier surfaces)
+  textPrimary: '#181B2C',
+  textSecondary: '#474D66',
+  textMuted: '#68708A',
+  border: '#D9DDE9',
+  borderStrong: '#BAC1D6',
+  background: '#F4F5F8',
+  rail: '#E7E9F1',
+  railBorder: '#CFD4E3',
+  railHover: '#DCE0EC',
   surface: '#FFFFFF',
-  surfaceMuted: '#E8EFF1',
+  surfaceMuted: '#ECEEF5',
 } as const;
 
 export const CHART_COLORS = {
-  inbound: '#0F6A73',
+  inbound: '#4C3FB8',
   outbound: '#D97706',
-  inStock: '#15803D',
+  inStock: '#0F766E',
   lowStock: '#D97706',
   outOfStock: '#DC2626',
 } as const;

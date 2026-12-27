@@ -11,28 +11,20 @@ import {
 } from '@/components/ui/Icons';
 import { I18nProvider, useI18n, LanguageSwitcher } from '@/lib/i18n';
 
-const LEDGER_PREVIEW_ROWS = [
-  {
-    sku: 'SKU-EL-0041',
-    itemVi: 'Bộ chuyển mạch Ethernet 24P',
-    itemEn: '24P Ethernet Switch',
-    qty: '42',
-    status: 'in_stock' as const,
-  },
-  {
-    sku: 'SKU-OF-0118',
-    itemVi: 'Hộp mực in laser đen A4',
-    itemEn: 'Black Laser Toner Cartridge',
-    qty: '8',
-    status: 'low_stock' as const,
-  },
-  {
-    sku: 'SKU-HW-0087',
-    itemVi: 'Cảm biến nhiệt độ công nghiệp',
-    itemEn: 'Industrial Thermal Sensor',
-    qty: '0',
-    status: 'out_of_stock' as const,
-  },
+const MIMIC_CHART_BARS = [
+  { inbound: 58, outbound: 36 },
+  { inbound: 82, outbound: 48 },
+  { inbound: 64, outbound: 54 },
+  { inbound: 92, outbound: 42 },
+  { inbound: 70, outbound: 60 },
+  { inbound: 86, outbound: 52 },
+  { inbound: 62, outbound: 38 },
+];
+
+const MIMIC_LEDGER_ROWS = [
+  { dot: 'bg-[#0F6E4A]', pillBg: 'bg-[#E8F7F0] border-[#B4E3CE]', skuWidth: 'w-28', nameWidth: 'w-36', qtyWidth: 'w-12' },
+  { dot: 'bg-[#9A5508]', pillBg: 'bg-[#FEF6E6] border-[#F6DB9E]', skuWidth: 'w-24', nameWidth: 'w-44', qtyWidth: 'w-10' },
+  { dot: 'bg-[#B91C1C]', pillBg: 'bg-[#FEEEEE] border-[#F8C9C9]', skuWidth: 'w-32', nameWidth: 'w-28', qtyWidth: 'w-8' },
 ];
 
 function LoginForm() {
@@ -90,7 +82,7 @@ function LoginForm() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7FAFA] grid grid-cols-1 lg:grid-cols-[minmax(440px,1fr)_minmax(460px,1.05fr)]">
+    <main className="min-h-screen bg-[#F7F8FB] grid grid-cols-1 lg:grid-cols-[minmax(440px,1fr)_minmax(480px,1.08fr)]">
       <div className="relative flex flex-col justify-center px-6 py-16 sm:px-10 lg:px-14">
         <div className="absolute top-5 right-6 z-10">
           <LanguageSwitcher />
@@ -99,23 +91,23 @@ function LoginForm() {
         <section className="max-w-[420px] w-full mx-auto">
           <div className="flex items-center gap-3 mb-9">
             <span
-              className="w-10 h-10 rounded-[8px] bg-[#114B54] text-[#F4F8F9] inline-flex items-center justify-center shrink-0"
+              className="w-10 h-10 rounded-[8px] bg-[#23204A] text-[#F6F7FB] inline-flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
               <BoxesIcon size={20} />
             </span>
-            <span className="text-[22px] font-bold tracking-[-0.03em] text-[#13262A]">
-              Cloud<span className="text-[#0F6A73]">Stock</span>
+            <span className="text-[22px] font-bold tracking-[-0.03em] text-[#181B2C]">
+              Cloud<span className="text-[#4C3FB8]">Stock</span>
             </span>
           </div>
 
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5E747A] mb-2">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#68708A] mb-2">
             {t.login.eyebrow}
           </div>
-          <h1 className="text-[34px] font-bold tracking-tight text-[#13262A] leading-[1.15] mb-2.5">
+          <h1 className="text-[34px] font-bold tracking-tight text-[#181B2C] leading-[1.15] mb-2.5">
             {t.login.title}
           </h1>
-          <p className="text-sm text-[#5E747A] leading-relaxed mb-7">
+          <p className="text-sm text-[#68708A] leading-relaxed mb-7">
             {t.login.welcome}
           </p>
 
@@ -123,7 +115,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="cloud-email"
-                className="block text-[13px] font-medium text-[#3B5258] mb-1.5"
+                className="block text-[13px] font-medium text-[#474D66] mb-1.5"
               >
                 {t.login.email}
               </label>
@@ -135,14 +127,14 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-11 px-3.5 rounded-lg border border-[#CDD9DC] bg-white text-sm text-[#13262A] placeholder:text-[#5E747A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#0F6A73] focus:ring-[3px] focus:ring-[#148590]/25"
+                className="w-full h-11 px-3.5 rounded-lg border border-[#D9DDE9] bg-white text-sm text-[#181B2C] placeholder:text-[#68708A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#4C3FB8] focus:ring-[3px] focus:ring-[#6358D4]/25"
               />
             </div>
 
             <div>
               <label
                 htmlFor="cloud-password"
-                className="block text-[13px] font-medium text-[#3B5258] mb-1.5"
+                className="block text-[13px] font-medium text-[#474D66] mb-1.5"
               >
                 {t.login.password}
               </label>
@@ -156,13 +148,13 @@ function LoginForm() {
                   required
                   minLength={1}
                   placeholder={t.login.passwordPlaceholder}
-                  className="w-full h-11 pl-3.5 pr-11 rounded-lg border border-[#CDD9DC] bg-white text-sm text-[#13262A] placeholder:text-[#5E747A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#0F6A73] focus:ring-[3px] focus:ring-[#148590]/25"
+                  className="w-full h-11 pl-3.5 pr-11 rounded-lg border border-[#D9DDE9] bg-white text-sm text-[#181B2C] placeholder:text-[#68708A]/70 transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#4C3FB8] focus:ring-[3px] focus:ring-[#6358D4]/25"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? t.login.hideAria : t.login.showAria}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[#5E747A] hover:text-[#13262A] hover:bg-[#E8EFF1] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[#68708A] hover:text-[#181B2C] hover:bg-[#ECEEF5] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#6358D4]/40 cursor-pointer"
                 >
                   {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
                 </button>
@@ -171,7 +163,7 @@ function LoginForm() {
 
             {error && (
               <div
-                className="bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug"
+                className="bg-[#FEEEEE] border border-[#F8C9C9] text-[#B91C1C] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug"
                 role="alert"
               >
                 {error}
@@ -179,7 +171,7 @@ function LoginForm() {
             )}
 
             <button
-              className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F6A73] hover:bg-[#0B5259] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#4C3FB8] hover:bg-[#3B3096] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#6358D4]/35 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               type="submit"
               disabled={busy || checking}
             >
@@ -196,120 +188,140 @@ function LoginForm() {
             </button>
           </form>
 
-          <div className="mt-7 pt-5 border-t border-[#CDD9DC] text-xs text-[#5E747A] leading-relaxed">
+          <div className="mt-7 pt-5 border-t border-[#D9DDE9] text-xs text-[#68708A] leading-relaxed">
             {t.login.needAccount}
           </div>
         </section>
       </div>
 
       <aside
-        className="hidden lg:flex flex-col justify-center px-12 xl:px-16 py-12 bg-[#114B54] text-[#F4F8F9]"
+        className="hidden lg:flex flex-col justify-between pt-12 xl:pt-14 pl-10 xl:pl-14 bg-[#23204A] text-[#F6F7FB] overflow-hidden"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
           backgroundSize: '32px 32px',
         }}
       >
-        <div className="max-w-[500px] w-full">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#B8D6DA] mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
-            <span>{locale === 'vi' ? 'Nền tảng vận hành kho' : 'Inventory Operations Ledger'}</span>
-          </div>
-
-          <h2 className="text-[38px] xl:text-[44px] leading-[1.12] font-bold tracking-tight text-[#F4F8F9] mb-4">
-            {locale === 'vi' ? (
-              <>
-                Kiểm soát tồn kho.
-                <br />
-                Chính xác từng SKU.
-              </>
-            ) : (
-              <>
-                Control your stock.
-                <br />
-                Precision at every SKU.
-              </>
-            )}
+        <div className="pr-10 pb-8">
+          <h2 className="text-[28px] xl:text-[32px] font-bold tracking-tight leading-[1.18] text-[#F6F7FB]">
+            {locale === 'vi' ? 'Sổ cái tồn kho CloudStock' : 'CloudStock Inventory Ledger'}
           </h2>
-          <p className="text-[15px] text-[#B8D6DA] leading-relaxed max-w-md mb-8">
-            {t.login.asideDesc}
-          </p>
+        </div>
 
-          <div className="bg-[#185E69]/85 border border-[#2A7682] rounded-[10px] p-5 text-[#F4F8F9]">
-            <div className="flex items-center justify-between mb-3.5">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#B8D6DA]">
-                {locale === 'vi' ? 'Trích xuất sổ cái' : 'Ledger Snapshot'}
-              </span>
-              <span className="text-[11px] font-mono tabular-nums text-[#B8D6DA]">
-                {locale === 'vi' ? '3 mã mẫu' : '3 SKUs'}
-              </span>
+        {/* Abstracted Cropped Mimic UI Window */}
+        <div
+          className="ml-0 -mr-16 -mb-16 min-w-[640px] flex-1 max-h-[560px] rounded-tl-[14px] bg-[#FFFFFF] border-t border-l border-white/25 shadow-2xl overflow-hidden flex flex-col"
+          aria-hidden="true"
+        >
+          {/* Thin top chrome bar */}
+          <div className="h-10 shrink-0 bg-[#F4F5F8] border-b border-[#D9DDE9] flex items-center justify-between px-4">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
             </div>
-
-            <div className="divide-y divide-[#2A7682]/80">
-              {LEDGER_PREVIEW_ROWS.map((row) => {
-                const statusMeta =
-                  row.status === 'in_stock'
-                    ? {
-                        label: locale === 'vi' ? 'Còn hàng' : 'In Stock',
-                        dot: 'bg-[#34D399]',
-                        pill: 'bg-[#10B981]/15 border-[#34D399]/35 text-[#A7F3D0]',
-                      }
-                    : row.status === 'low_stock'
-                    ? {
-                        label: locale === 'vi' ? 'Sắp hết' : 'Low Stock',
-                        dot: 'bg-[#FBBF24]',
-                        pill: 'bg-[#F59E0B]/15 border-[#FBBF24]/35 text-[#FDE68A]',
-                      }
-                    : {
-                        label: locale === 'vi' ? 'Hết hàng' : 'Out of Stock',
-                        dot: 'bg-[#F87171]',
-                        pill: 'bg-[#EF4444]/15 border-[#F87171]/35 text-[#FECACA]',
-                      };
-
-                return (
-                  <div
-                    key={row.sku}
-                    className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-[12px] font-mono tabular-nums font-semibold text-[#F4F8F9]">
-                        {row.sku}
-                      </div>
-                      <div className="text-[12px] text-[#B8D6DA] truncate">
-                        {locale === 'vi' ? row.itemVi : row.itemEn}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="text-[14px] font-mono tabular-nums font-semibold text-[#F4F8F9]">
-                        {row.qty}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-medium ${statusMeta.pill}`}
-                      >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`}
-                          aria-hidden="true"
-                        />
-                        {statusMeta.label}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <div className="h-5 w-44 rounded-md bg-white border border-[#D9DDE9]" />
+            <div className="w-6 h-6 rounded-full bg-[#EEF0FC] border border-[#C7CCF4]" />
           </div>
 
-          <div className="flex flex-wrap gap-2 mt-5">
-            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
-              {t.login.feature1}
-            </span>
-            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
-              {t.login.feature2}
-            </span>
-            <span className="border border-[#2A7682] bg-[#185E69]/50 text-[#D8EBEE] text-xs px-3 py-1.5 rounded-full">
-              {t.login.feature3}
-            </span>
+          {/* App body: rail + canvas */}
+          <div className="flex flex-1 min-h-[400px]">
+            {/* Narrow sidebar rail */}
+            <div className="w-[116px] shrink-0 bg-[#E7E9F1] border-r border-[#CFD4E3] p-3.5 flex flex-col gap-2.5">
+              <div className="w-7 h-7 rounded-[6px] bg-[#23204A] mb-2" />
+              <div className="h-8 rounded-[6px] bg-white border border-[#CFD4E3] border-l-[3px] border-l-[#4C3FB8] flex items-center px-2.5">
+                <div className="h-2 w-12 rounded-full bg-[#4C3FB8]/35" />
+              </div>
+              <div className="h-2.5 w-16 rounded-full bg-[#C7CEDF] ml-2 mt-1.5" />
+              <div className="h-2.5 w-14 rounded-full bg-[#C7CEDF] ml-2 mt-2" />
+              <div className="h-2.5 w-[72px] rounded-full bg-[#C7CEDF] ml-2 mt-2" />
+              <div className="h-2.5 w-12 rounded-full bg-[#C7CEDF] ml-2 mt-2" />
+            </div>
+
+            {/* Main canvas */}
+            <div className="flex-1 bg-[#F4F5F8] p-5 flex flex-col gap-4">
+              {/* 2 KPI tiles */}
+              <div className="grid grid-cols-2 gap-3.5">
+                <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="h-2 w-16 rounded bg-[#D9DDE9]" />
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E8F7F0] border border-[#B4E3CE]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F6E4A]" />
+                    </span>
+                  </div>
+                  <div className="text-[26px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
+                    1,248
+                  </div>
+                </div>
+
+                <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="h-2 w-16 rounded bg-[#D9DDE9]" />
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FEF6E6] border border-[#F6DB9E]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#9A5508]" />
+                    </span>
+                  </div>
+                  <div className="text-[26px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
+                    14
+                  </div>
+                </div>
+              </div>
+
+              {/* Inbound / Outbound bar-chart card */}
+              <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
+                <div className="flex items-center justify-between mb-3.5">
+                  <div className="h-2.5 w-28 rounded bg-[#D9DDE9]" />
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#4C3FB8]" />
+                    <span className="w-2 h-2 rounded-full bg-[#D97706]" />
+                  </div>
+                </div>
+                <div
+                  className="h-[132px] flex items-end justify-between gap-4 px-2 pt-2"
+                  style={{
+                    backgroundImage:
+                      'repeating-linear-gradient(to top, #ECEEF5 0, #ECEEF5 1px, transparent 1px, transparent 33px)',
+                  }}
+                >
+                  {MIMIC_CHART_BARS.map((pair, idx) => (
+                    <div key={idx} className="flex-1 h-full flex items-end justify-center gap-1.5">
+                      <div
+                        className="w-3.5 rounded-t-[3px] bg-[#4C3FB8]"
+                        style={{ height: `${pair.inbound}%` }}
+                      />
+                      <div
+                        className="w-3.5 rounded-t-[3px] bg-[#D97706]"
+                        style={{ height: `${pair.outbound}%` }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Simplified ledger rows card */}
+              <div className="rounded-[8px] border border-[#D9DDE9] bg-white overflow-hidden">
+                <div className="h-7 bg-[#ECEEF5] border-b border-[#D9DDE9] px-4 flex items-center justify-between">
+                  <div className="h-2 w-20 rounded bg-[#CFD4E3]" />
+                  <div className="h-2 w-12 rounded bg-[#CFD4E3]" />
+                </div>
+                <div className="divide-y divide-[#D9DDE9]">
+                  {MIMIC_LEDGER_ROWS.map((row, idx) => (
+                    <div key={idx} className="h-11 px-4 flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`inline-flex items-center justify-center px-2 py-1 rounded-full border ${row.pillBg}`}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${row.dot}`} />
+                        </span>
+                        <div className={`h-2.5 ${row.skuWidth} rounded bg-[#CFD4E3]`} />
+                        <div className={`h-2 ${row.nameWidth} rounded bg-[#ECEEF5]`} />
+                      </div>
+                      <div className={`h-2.5 ${row.qtyWidth} rounded bg-[#D9DDE9]`} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </aside>

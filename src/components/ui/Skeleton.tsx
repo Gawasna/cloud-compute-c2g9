@@ -52,7 +52,7 @@ export function TableSkeleton({
       <table className="w-full border-collapse">
         <tbody>
           {Array.from({ length: rows }).map((_, rIdx) => (
-            <tr key={`skel-row-${rIdx}`} className="border-b border-[#E6EBF2]">
+            <tr key={`skel-row-${rIdx}`} className="border-b border-[#D9DDE9]">
               {Array.from({ length: cols }).map((_, cIdx) => (
                 <td key={`skel-col-${cIdx}`} className="px-4 py-3">
                   {cIdx === 0 && hasAvatar ? (
@@ -91,7 +91,7 @@ export function MetricCardSkeleton({ className = '' }: MetricCardSkeletonProps) 
   return (
     <div
       className={cn(
-        'metric flex flex-col gap-3 rounded-lg border border-[#E6EBF2] bg-white p-5',
+        'metric flex flex-col gap-3 rounded-lg border border-[#D9DDE9] bg-white p-5',
         className
       )}
       aria-busy="true"
@@ -117,7 +117,7 @@ export function ChartSkeleton({
   return (
     <div
       className={cn(
-        'relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] p-5',
+        'relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-5',
         className
       )}
       style={{ height: `${height}px` }}
@@ -125,7 +125,7 @@ export function ChartSkeleton({
     >
       {type === 'donut' ? (
         <div className="flex flex-col items-center gap-3.5">
-          <div className="h-[120px] w-[120px] rounded-full border-[12px] border-[#E6EBF2] animate-pulse" />
+          <div className="h-[120px] w-[120px] rounded-full border-[12px] border-[#D9DDE9] animate-pulse" />
           <div className="flex gap-3">
             <Skeleton width={60} height={12} borderRadius={4} />
             <Skeleton width={60} height={12} borderRadius={4} />

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#F0F4F5] text-[#13262A]">{children}</body>
+      <body className="font-sans antialiased bg-[#F4F5F8] text-[#181B2C]">{children}</body>
     </html>
   );
 }

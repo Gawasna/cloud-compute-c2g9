@@ -227,10 +227,10 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
     <div ref={containerRef} className={`relative inline-flex ${className}`.trim()}>
       <button
         type="button"
-        className={`inline-flex h-9 items-center gap-2 rounded-md border bg-white px-2.5 text-xs font-semibold text-[#1E293B] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-1 ${
+        className={`inline-flex h-9 items-center gap-2 rounded-md border bg-white px-2.5 text-xs font-semibold text-[#181B2C] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] focus-visible:ring-offset-1 ${
           open
-            ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]'
-            : 'border-[#E6EBF2] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+            ? 'border-[#C7CCF4] bg-[#EEF0FC] text-[#4C3FB8]'
+            : 'border-[#D9DDE9] hover:border-[#BAC1D6] hover:bg-[#ECEEF5]'
         }`.trim()}
         onClick={() => setOpen((prev) => !prev)}
         aria-haspopup="listbox"
@@ -242,14 +242,14 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
         }
         title={locale === 'vi' ? 'Chuyển đổi ngôn ngữ' : 'Switch language'}
       >
-        <span className="inline-flex items-center text-[#64748B]">
+        <span className="inline-flex items-center text-[#68708A]">
           <Globe size={15} strokeWidth={1.8} aria-hidden="true" />
         </span>
         {locale === 'vi' ? <VietnamFlag size={18} /> : <UkFlag size={18} />}
         <span className="font-mono text-[11px] tracking-wide">{locale === 'vi' ? 'VI' : 'EN'}</span>
         <span
-          className={`inline-flex items-center text-[#64748B] transition-transform duration-150 ${
-            open ? 'rotate-180 text-[#1D4ED8]' : ''
+          className={`inline-flex items-center text-[#68708A] transition-transform duration-150 ${
+            open ? 'rotate-180 text-[#4C3FB8]' : ''
           }`.trim()}
         >
           <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
@@ -258,7 +258,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
 
       {open && (
         <div
-          className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[168px] rounded-lg border border-[#E6EBF2] bg-white p-1 shadow-md"
+          className="absolute right-0 top-[calc(100%+6px)] z-50 min-w-[168px] rounded-lg border border-[#D9DDE9] bg-white p-1 shadow-md"
           role="listbox"
           aria-label="Languages"
         >
@@ -266,10 +266,10 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
             type="button"
             role="option"
             aria-selected={locale === 'vi'}
-            className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+            className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] ${
               locale === 'vi'
-                ? 'bg-[#EFF6FF] font-semibold text-[#1D4ED8]'
-                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
+                ? 'bg-[#EEF0FC] font-semibold text-[#4C3FB8]'
+                : 'text-[#474D66] hover:bg-[#ECEEF5] hover:text-[#181B2C]'
             }`.trim()}
             onClick={() => selectLocale('vi')}
           >
@@ -278,14 +278,14 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
               <span>Tiếng Việt</span>
               <span
                 className={`font-mono text-[11px] ${
-                  locale === 'vi' ? 'text-[#0F6A73]' : 'text-[#5E747A]'
+                  locale === 'vi' ? 'text-[#4C3FB8]' : 'text-[#68708A]'
                 }`}
               >
                 (VI)
               </span>
             </span>
             {locale === 'vi' && (
-              <span className="inline-flex items-center text-[#1D4ED8]">
+              <span className="inline-flex items-center text-[#4C3FB8]">
                 <Check size={14} strokeWidth={2.4} aria-hidden="true" />
               </span>
             )}
@@ -295,10 +295,10 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
             type="button"
             role="option"
             aria-selected={locale === 'en'}
-            className={`mt-0.5 flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ${
+            className={`mt-0.5 flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] ${
               locale === 'en'
-                ? 'bg-[#EFF6FF] font-semibold text-[#1D4ED8]'
-                : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1E293B]'
+                ? 'bg-[#EEF0FC] font-semibold text-[#4C3FB8]'
+                : 'text-[#474D66] hover:bg-[#ECEEF5] hover:text-[#181B2C]'
             }`.trim()}
             onClick={() => selectLocale('en')}
           >
@@ -307,14 +307,14 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
               <span>English</span>
               <span
                 className={`font-mono text-[11px] ${
-                  locale === 'en' ? 'text-[#0F6A73]' : 'text-[#5E747A]'
+                  locale === 'en' ? 'text-[#4C3FB8]' : 'text-[#68708A]'
                 }`}
               >
                 (EN)
               </span>
             </span>
             {locale === 'en' && (
-              <span className="inline-flex items-center text-[#1D4ED8]">
+              <span className="inline-flex items-center text-[#4C3FB8]">
                 <Check size={14} strokeWidth={2.4} aria-hidden="true" />
               </span>
             )}
