@@ -118,7 +118,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
 
   return (
     <Card>
-      <CardHeader className="flex flex-col gap-3 border-b border-[#E6EBF2] pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <CardTitle>{t.archivedTab.title}</CardTitle>
           <CardDescription className="mt-1">{t.archivedTab.desc}</CardDescription>
@@ -149,7 +149,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
           <div className="search-input-wrapper relative min-w-0 flex-1">
             <SearchIcon
               size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5E747A]"
             />
             <Input
               aria-label={t.archivedTab.searchPlaceholder}
@@ -163,7 +163,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
             <Button variant="secondary" size="default" type="submit">
               {t.common.search}
             </Button>
-            <span className="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-[#E6EBF2] bg-[#F8FAFC] px-3 font-mono text-xs font-medium tabular-nums text-[#475569]">
+            <span className="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-[#CDD9DC] bg-[#E8EFF1] px-3 font-mono text-xs font-medium tabular-nums text-[#3B5258]">
               {interpolate(t.archivedTab.archivedCount, {
                 count: formatNumber(data?.total ?? 0),
               })}
@@ -174,7 +174,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
         {error && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-md border border-[#FEE2E2] bg-[#FEF2F2] px-3.5 py-2.5 text-sm text-[#DC2626]"
+            className="flex items-start gap-2.5 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3.5 py-2.5 text-sm text-[#B91C1C]"
           >
             <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
@@ -184,7 +184,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
         {message && (
           <div
             role="status"
-            className="flex items-start gap-2.5 rounded-md border border-[#D1FAE5] bg-[#ECFDF5] px-3.5 py-2.5 text-sm text-[#047857]"
+            className="flex items-start gap-2.5 rounded-md border border-[#B4E3CE] bg-[#E8F7F0] px-3.5 py-2.5 text-sm text-[#0F6E4A]"
           >
             <CheckCircle2Icon size={16} className="mt-0.5 shrink-0" />
             <span>{message}</span>
@@ -194,10 +194,10 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
         {loading && !data ? (
           <TableSkeleton rows={5} cols={6} hasAvatar />
         ) : (
-          <div className="overflow-hidden rounded-lg border border-[#E6EBF2]">
+          <div className="overflow-hidden rounded-lg border border-[#CDD9DC]">
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-[#F8FAFC]">
+                <TableRow className="hover:bg-[#E8EFF1]">
                   <TableHead>{t.common.productName}</TableHead>
                   <TableHead>{t.common.sku}</TableHead>
                   <TableHead>{t.common.category}</TableHead>
@@ -239,31 +239,31 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
                               size="md"
                             />
                             <div className="min-w-0">
-                              <strong className="block truncate text-[13px] font-semibold text-[#1E293B]">
+                              <strong className="block truncate text-[13px] font-semibold text-[#13262A]">
                                 {primaryName}
                               </strong>
                               {secondaryName &&
                                 secondaryName.trim() !== primaryName.trim() && (
-                                  <span className="block truncate text-xs text-[#64748B]">
+                                  <span className="block truncate text-xs text-[#5E747A]">
                                     {secondaryName}
                                   </span>
                                 )}
                             </div>
                           </div>
                         </TableCell>
-                        <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#475569]">
+                        <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#3B5258]">
                           {p.sku}
                         </TableCell>
-                        <TableCell className="whitespace-nowrap text-[13px] text-[#475569]">
+                        <TableCell className="whitespace-nowrap text-[13px] text-[#3B5258]">
                           {catName}
                         </TableCell>
-                        <TableCell className="whitespace-nowrap text-right font-mono text-[13px] font-medium tabular-nums text-[#1E293B]">
+                        <TableCell className="whitespace-nowrap text-right font-mono text-[13px] font-medium tabular-nums text-[#13262A]">
                           {formatNumber(Number(p.stock_quantity))}{' '}
-                          <span className="font-sans text-xs font-normal text-[#64748B]">
+                          <span className="font-sans text-xs font-normal text-[#5E747A]">
                             {unitSymbol.toLowerCase()}
                           </span>
                         </TableCell>
-                        <TableCell className="whitespace-nowrap text-xs text-[#64748B]">
+                        <TableCell className="whitespace-nowrap text-xs text-[#5E747A]">
                           {formatDate(p.deleted_at)}
                         </TableCell>
                         <TableCell className="whitespace-nowrap text-right">
@@ -293,7 +293,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#E6EBF2] pt-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#CDD9DC] pt-4">
           <Button
             type="button"
             variant="outline"
@@ -306,7 +306,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
           >
             {t.common.previous}
           </Button>
-          <span className="px-2 font-mono text-xs tabular-nums text-[#475569]">
+          <span className="px-2 font-mono text-xs tabular-nums text-[#3B5258]">
             {interpolate(t.common.pageOf, {
               page: formatNumber(page),
               total: formatNumber(totalPages),

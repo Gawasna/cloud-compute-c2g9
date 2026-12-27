@@ -71,15 +71,15 @@ export default function StockModal({
         : 'default';
 
   const previewStyles: Record<'default' | 'warning' | 'danger', string> = {
-    default: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1E293B]',
-    warning: 'border-[#FEF3C7] bg-[#FFFBEB] text-[#B45309]',
-    danger: 'border-[#FEE2E2] bg-[#FEF2F2] text-[#DC2626]',
+    default: 'border-[#A9D2D6] bg-[#E3F1F2] text-[#13262A]',
+    warning: 'border-[#F6DB9E] bg-[#FEF6E6] text-[#9A5508]',
+    danger: 'border-[#F8C9C9] bg-[#FEEEEE] text-[#B91C1C]',
   };
 
   const previewValueStyles: Record<'default' | 'warning' | 'danger', string> = {
-    default: 'text-[#2563EB]',
-    warning: 'text-[#B45309]',
-    danger: 'text-[#DC2626]',
+    default: 'text-[#0F6A73]',
+    warning: 'text-[#9A5508]',
+    danger: 'text-[#B91C1C]',
   };
 
   const previewLabel = locale === 'vi' ? 'Dự kiến tồn kho sau phiếu' : 'Projected Stock Level';
@@ -224,7 +224,7 @@ export default function StockModal({
               </div>
             </div>
             <div className="flex items-center gap-2 font-mono tabular-nums text-sm">
-              <span className="font-medium text-[#475569]">
+              <span className="font-medium text-[#3B5258]">
                 {formatNumber(selectedProduct.stock)}
               </span>
               <ArrowRight className="h-3.5 w-3.5 opacity-60 shrink-0" aria-hidden="true" />
@@ -241,7 +241,7 @@ export default function StockModal({
         {error && (
           <div
             role="alert"
-            className="rounded-md border border-[#FEE2E2] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#DC2626]"
+            className="rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3 py-2 text-xs font-medium text-[#B91C1C]"
           >
             {error}
           </div>

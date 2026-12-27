@@ -32,10 +32,10 @@ export default function EmptyState({
         className
       )}
     >
-      <div className="empty-state-icon mb-3 flex h-12 w-12 items-center justify-center rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] text-[#64748B]">
+      <div className="empty-state-icon mb-3 flex h-12 w-12 items-center justify-center rounded-lg border border-[#CDD9DC] bg-[#E8EFF1] text-[#5E747A]">
         {renderedIcon}
       </div>
-      <p className="mb-4 max-w-sm text-sm text-[#64748B]">
+      <p className="mb-4 max-w-sm text-sm text-[#5E747A]">
         {message || defaultMessage}
       </p>
       {actionText && onAction && (

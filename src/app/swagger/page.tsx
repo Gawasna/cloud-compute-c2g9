@@ -154,24 +154,24 @@ export default function SwaggerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#1E293B]">
+    <div className="min-h-screen bg-[#F0F4F5] text-[#13262A]">
       {/* CloudStock Header Bar */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#E6EBF2]">
+      <header className="sticky top-0 z-40 bg-white border-b border-[#CDD9DC]">
         <div className="max-w-[1440px] mx-auto px-6 py-3 flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] grid place-items-center font-bold text-sm font-mono tracking-tight shrink-0">
+            <div className="w-10 h-10 rounded-[8px] bg-[#114B54] text-[#F4F8F9] border border-[#114B54] grid place-items-center font-bold text-sm font-mono tracking-tight shrink-0">
               CS
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="m-0 text-[18px] font-bold text-[#1E293B] tracking-tight">
+                <h1 className="m-0 text-[18px] font-bold text-[#13262A] tracking-tight">
                   CloudStock API Reference
                 </h1>
-                <span className="bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5] text-[11px] font-semibold font-mono px-2 py-0.5 rounded-[6px]">
+                <span className="bg-[#E8F7F0] text-[#0F6E4A] border border-[#B4E3CE] text-[11px] font-semibold font-mono px-2 py-0.5 rounded-[6px]">
                   OAS 3.0.3
                 </span>
               </div>
-              <p className="m-0 text-[12px] text-[#64748B]">
+              <p className="m-0 text-[12px] text-[#5E747A]">
                 Enterprise Inventory Management REST API &amp; Telemetry Multiplexing
               </p>
             </div>
@@ -182,7 +182,7 @@ export default function SwaggerPage() {
               href="/swagger/openapi.json"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[12px] font-medium font-mono text-[#1E293B] bg-white border border-[#E6EBF2] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] px-3.5 py-2 rounded-[8px] no-underline transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40"
+              className="inline-flex items-center gap-1.5 text-[12px] font-medium font-mono text-[#13262A] bg-white border border-[#CDD9DC] hover:bg-[#E8EFF1] hover:border-[#A7BCC2] px-3.5 py-2 rounded-[8px] no-underline transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40"
             >
               /swagger/openapi.json
             </a>
@@ -190,10 +190,10 @@ export default function SwaggerPage() {
             <button
               type="button"
               onClick={() => setShowTelemetryDrawer(!showTelemetryDrawer)}
-              className={`text-[12px] font-semibold px-3.5 py-2 rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+              className={`text-[12px] font-semibold px-3.5 py-2 rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
                 showTelemetryDrawer
-                  ? "bg-[#2563EB] text-white border-[#2563EB] hover:bg-[#1D4ED8] hover:border-[#1D4ED8]"
-                  : "bg-white text-[#1E293B] border-[#E6EBF2] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]"
+                  ? "bg-[#0F6A73] text-white border-[#0F6A73] hover:bg-[#0B5259] hover:border-[#0B5259]"
+                  : "bg-white text-[#13262A] border-[#CDD9DC] hover:bg-[#E8EFF1] hover:border-[#A7BCC2]"
               }`}
             >
               {showTelemetryDrawer ? "Close Diagnostics" : "Quick Telemetry Diagnostics"}
@@ -203,19 +203,19 @@ export default function SwaggerPage() {
 
         {/* Quick Telemetry Trigger Diagnostics Panel */}
         {showTelemetryDrawer && (
-          <div className="bg-[#F8FAFC] border-t border-b border-[#E6EBF2] px-6 py-5 text-[#1E293B]">
+          <div className="bg-[#E8EFF1] border-t border-b border-[#CDD9DC] px-6 py-5 text-[#13262A]">
             <div className="max-w-[1440px] mx-auto grid gap-4">
               <div className="flex justify-between items-start sm:items-center flex-wrap gap-3">
                 <div>
-                  <h3 className="m-0 text-[15px] font-semibold text-[#1E293B]">
+                  <h3 className="m-0 text-[15px] font-semibold text-[#13262A]">
                     Telemetry Multiplexing Error Trigger{" "}
-                    <span className="font-mono text-[13px] font-medium text-[#475569]">
+                    <span className="font-mono text-[13px] font-medium text-[#3B5258]">
                       (/api/debug/telemetry)
                     </span>
                   </h3>
-                  <p className="mt-0.5 mb-0 text-[12px] text-[#475569]">
+                  <p className="mt-0.5 mb-0 text-[12px] text-[#3B5258]">
                     Direct testing panel for Sentry Cloud &amp; Bugsink HP Node. Production requires{" "}
-                    <code className="font-mono text-[11px] bg-white border border-[#E6EBF2] px-1.5 py-0.5 rounded-[4px] text-[#1E293B]">
+                    <code className="font-mono text-[11px] bg-white border border-[#CDD9DC] px-1.5 py-0.5 rounded-[4px] text-[#13262A]">
                       TELEMETRY_DEBUG_SECRET
                     </code>{" "}
                     (Rate limit: 5 req/min per IP per event).
@@ -225,10 +225,10 @@ export default function SwaggerPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedMethod("POST")}
-                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
                       selectedMethod === "POST"
-                        ? "bg-[#ECFDF5] text-[#047857] border-[#D1FAE5]"
-                        : "bg-white text-[#475569] border-[#E6EBF2] hover:border-[#CBD5E1] hover:text-[#1E293B]"
+                        ? "bg-[#E8F7F0] text-[#0F6E4A] border-[#B4E3CE]"
+                        : "bg-white text-[#3B5258] border-[#CDD9DC] hover:border-[#A7BCC2] hover:text-[#13262A]"
                     }`}
                   >
                     POST
@@ -236,10 +236,10 @@ export default function SwaggerPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedMethod("GET")}
-                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                    className={`px-2.5 py-1 text-[11px] font-semibold font-mono rounded-[6px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
                       selectedMethod === "GET"
-                        ? "bg-[#EFF6FF] text-[#2563EB] border-[#BFDBFE]"
-                        : "bg-white text-[#475569] border-[#E6EBF2] hover:border-[#CBD5E1] hover:text-[#1E293B]"
+                        ? "bg-[#E3F1F2] text-[#0F6A73] border-[#A9D2D6]"
+                        : "bg-white text-[#3B5258] border-[#CDD9DC] hover:border-[#A7BCC2] hover:text-[#13262A]"
                     }`}
                   >
                     GET
@@ -256,23 +256,23 @@ export default function SwaggerPage() {
                       type="button"
                       key={m.value}
                       onClick={() => setSelectedMode(m.value)}
-                      className={`p-3 text-left rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40 ${
+                      className={`p-3 text-left rounded-[8px] border cursor-pointer transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
                         isSelected
-                          ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#1E293B]"
-                          : "bg-white border-[#E6EBF2] text-[#1E293B] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]"
+                          ? "bg-[#E3F1F2] border-[#A9D2D6] text-[#13262A]"
+                          : "bg-white border-[#CDD9DC] text-[#13262A] hover:border-[#A7BCC2] hover:bg-[#E8EFF1]"
                       }`}
                     >
-                      <div className="text-[12px] font-semibold text-[#1E293B]">
+                      <div className="text-[12px] font-semibold text-[#13262A]">
                         {m.label}
                       </div>
                       <div
                         className={`text-[10px] font-mono mt-0.5 ${
-                          isSelected ? "text-[#2563EB]" : "text-[#475569]"
+                          isSelected ? "text-[#0F6A73]" : "text-[#3B5258]"
                         }`}
                       >
                         {m.destination}
                       </div>
-                      <div className="text-[11px] text-[#64748B] mt-1 leading-snug">
+                      <div className="text-[11px] text-[#5E747A] mt-1 leading-snug">
                         {m.description}
                       </div>
                     </button>
@@ -285,7 +285,7 @@ export default function SwaggerPage() {
                 <div>
                   <label
                     htmlFor="telemetry-secret-key"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#3B5258] mb-1"
                   >
                     Production Secret Key (TELEMETRY_DEBUG_SECRET):
                   </label>
@@ -295,13 +295,13 @@ export default function SwaggerPage() {
                     placeholder="Enter secret key if testing in production..."
                     value={secretKey}
                     onChange={(e) => setSecretKey(e.target.value)}
-                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] font-mono text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#CDD9DC] text-[#13262A] placeholder:text-[#5E747A] font-mono text-[12px] focus:outline-none focus:border-[#148590] focus:ring-2 focus:ring-[#148590]/30 transition-colors duration-150"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="telemetry-custom-message"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#3B5258] mb-1"
                   >
                     Custom Error Message (Optional):
                   </label>
@@ -311,13 +311,13 @@ export default function SwaggerPage() {
                     placeholder="E.g. Testing Swagger UI Integration Trigger..."
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
-                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#CDD9DC] text-[#13262A] placeholder:text-[#5E747A] text-[12px] focus:outline-none focus:border-[#148590] focus:ring-2 focus:ring-[#148590]/30 transition-colors duration-150"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="telemetry-custom-fingerprint"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#3B5258] mb-1"
                   >
                     Custom Fingerprint (Prevents Sentry debounce):
                   </label>
@@ -327,16 +327,16 @@ export default function SwaggerPage() {
                     placeholder="Auto-generated if empty..."
                     value={customFingerprint}
                     onChange={(e) => setCustomFingerprint(e.target.value)}
-                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E6EBF2] text-[#1E293B] placeholder:text-[#94A3B8] font-mono text-[12px] focus:outline-none focus:border-[#60A5FA] focus:ring-2 focus:ring-[#60A5FA]/30 transition-colors duration-150"
+                    className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#CDD9DC] text-[#13262A] placeholder:text-[#5E747A] font-mono text-[12px] focus:outline-none focus:border-[#148590] focus:ring-2 focus:ring-[#148590]/30 transition-colors duration-150"
                   />
                 </div>
                 <div className="flex items-center gap-2 h-[34px]">
-                  <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#475569] cursor-pointer whitespace-nowrap">
+                  <label className="flex items-center gap-1.5 text-[12px] font-medium text-[#3B5258] cursor-pointer whitespace-nowrap">
                     <input
                       type="checkbox"
                       checked={forceSentry}
                       onChange={(e) => setForceSentry(e.target.checked)}
-                      className="cursor-pointer accent-[#2563EB]"
+                      className="cursor-pointer accent-[#0F6A73]"
                     />
                     Force Sentry
                   </label>
@@ -345,7 +345,7 @@ export default function SwaggerPage() {
                   type="button"
                   onClick={handleQuickExecute}
                   disabled={loading}
-                  className="h-[34px] px-4 rounded-[6px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#2563EB] hover:border-[#1D4ED8] font-semibold text-[12px] whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/40"
+                  className="h-[34px] px-4 rounded-[6px] bg-[#0F6A73] hover:bg-[#0B5259] text-white border border-[#0F6A73] hover:border-[#0B5259] font-semibold text-[12px] whitespace-nowrap cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40"
                 >
                   {loading ? "Triggering..." : "Execute Trigger"}
                 </button>
@@ -353,29 +353,29 @@ export default function SwaggerPage() {
 
               {/* Rate limit warning banner */}
               {responseStatus === 429 && (
-                <div className="bg-[#FEF2F2] border border-[#FEE2E2] rounded-[6px] px-3.5 py-2.5 text-[#DC2626] text-[12px] font-medium">
+                <div className="bg-[#FEEEEE] border border-[#F8C9C9] rounded-[6px] px-3.5 py-2.5 text-[#B91C1C] text-[12px] font-medium">
                   [Rate Limit Exceeded] Da vuot qua nguong 5 request/phut tren moi truong Production cho mode &apos;{selectedMode}&apos;. Vui long doi truoc khi thu lai.
                 </div>
               )}
 
               {/* Response output */}
               {responseStatus !== null && (
-                <div className="bg-white rounded-[8px] border border-[#E6EBF2] p-3 mt-1">
+                <div className="bg-white rounded-[8px] border border-[#CDD9DC] p-3 mt-1">
                   <div className="flex justify-between items-center flex-wrap gap-2 mb-2 text-[11px]">
                     <span
                       className={`font-semibold font-mono tabular-nums ${
                         responseStatus >= 200 && responseStatus < 300
-                          ? "text-[#047857]"
-                          : "text-[#DC2626]"
+                          ? "text-[#0F6E4A]"
+                          : "text-[#B91C1C]"
                       }`}
                     >
                       HTTP Status: {responseStatus}
                     </span>
-                    <span className="font-mono text-[#64748B]">
+                    <span className="font-mono text-[#5E747A]">
                       Target: /api/debug/telemetry?mode={selectedMode}
                     </span>
                   </div>
-                  <pre className="m-0 p-2.5 bg-[#F8FAFC] border border-[#E6EBF2] rounded-[6px] text-[#1E293B] text-[11px] font-mono max-h-[180px] overflow-auto">
+                  <pre className="m-0 p-2.5 bg-[#E8EFF1] border border-[#CDD9DC] rounded-[6px] text-[#13262A] text-[11px] font-mono max-h-[180px] overflow-auto">
                     {responseBody || "(Empty response)"}
                   </pre>
                 </div>
@@ -388,8 +388,8 @@ export default function SwaggerPage() {
       {/* Main Swagger UI Container */}
       <main className="max-w-[1440px] mx-auto px-5 pt-4 pb-16">
         {!swaggerReady && !swaggerError && (
-          <div className="text-center py-16 px-5 text-[#64748B]">
-            <div className="inline-block w-9 h-9 border-[3px] border-[#E6EBF2] border-t-[#2563EB] rounded-full animate-spin mb-3" />
+          <div className="text-center py-16 px-5 text-[#5E747A]">
+            <div className="inline-block w-9 h-9 border-[3px] border-[#CDD9DC] border-t-[#0F6A73] rounded-full animate-spin mb-3" />
             <div className="text-[13px] font-medium">
               Loading CloudStock Swagger UI &amp; OpenAPI Specification...
             </div>
@@ -397,7 +397,7 @@ export default function SwaggerPage() {
         )}
 
         {swaggerError && (
-          <div className="p-5 bg-[#FEF2F2] border border-[#FEE2E2] rounded-[10px] text-[#DC2626] my-5">
+          <div className="p-5 bg-[#FEEEEE] border border-[#F8C9C9] rounded-[10px] text-[#B91C1C] my-5">
             <h4 className="m-0 mb-1.5 text-[14px] font-semibold">
               Unable to render Swagger UI
             </h4>
@@ -408,12 +408,12 @@ export default function SwaggerPage() {
         {/* Swagger UI DOM Target */}
         <div
           id="swagger-ui-container"
-          className="min-h-[600px] bg-white border border-[#E6EBF2] rounded-[10px] p-4 overflow-hidden"
+          className="min-h-[600px] bg-white border border-[#CDD9DC] rounded-[10px] p-4 overflow-hidden"
         />
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#E6EBF2] bg-white px-4 py-4 text-center text-[12px] text-[#64748B]">
+      <footer className="border-t border-[#CDD9DC] bg-white px-4 py-4 text-center text-[12px] text-[#5E747A]">
         CloudStock &copy; 2026 &bull; Serverless Inventory Architecture on Vercel &amp; Supabase
       </footer>
     </div>

@@ -26,7 +26,7 @@ export default function CategoriesTab({
 
   return (
     <Card>
-      <CardHeader className="border-b border-[#E6EBF2] pb-4">
+      <CardHeader className="border-b border-[#CDD9DC] pb-4">
         <CardTitle>{t.categoriesTab.title}</CardTitle>
         <CardDescription>{t.categoriesTab.desc}</CardDescription>
       </CardHeader>
@@ -57,22 +57,22 @@ export default function CategoriesTab({
               return (
                 <div
                   key={item.id}
-                  className="flex items-start gap-3.5 rounded-lg border border-[#E6EBF2] bg-white p-4 transition-colors duration-150 hover:border-[#CBD5E1]"
+                  className="flex items-start gap-3.5 rounded-lg border border-[#CDD9DC] bg-white p-4 transition-colors duration-150 hover:border-[#A7BCC2]"
                 >
-                  <div className="category-symbol flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#DBEAFE] bg-[#EFF6FF] text-[#2563EB]">
+                  <div className="category-symbol flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#A9D2D6] bg-[#E3F1F2] text-[#0F6A73]">
                     {renderCategoryIcon(primaryName, { size: 20 })}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold text-[#1E293B]">
+                    <h3 className="truncate text-sm font-semibold text-[#13262A]">
                       {primaryName}
                     </h3>
                     {secondaryName && secondaryName !== primaryName && (
-                      <p className="mt-0.5 truncate text-xs text-[#64748B]">
+                      <p className="mt-0.5 truncate text-xs text-[#5E747A]">
                         {secondaryName}
                       </p>
                     )}
-                    <p className="mt-2 font-mono text-xs font-medium tabular-nums text-[#475569]">
+                    <p className="mt-2 font-mono text-xs font-medium tabular-nums text-[#3B5258]">
                       {interpolate(t.categoriesTab.productsCount, {
                         count: formatNumber(count),
                       })}
@@ -84,7 +84,7 @@ export default function CategoriesTab({
           </div>
         )}
 
-        <p className="mt-4 text-xs text-[#64748B]">
+        <p className="mt-4 text-xs text-[#5E747A]">
           {t.categoriesTab.hint}
         </p>
       </CardContent>
