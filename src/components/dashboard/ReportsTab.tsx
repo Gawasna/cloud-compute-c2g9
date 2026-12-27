@@ -100,10 +100,10 @@ export default function ReportsTab(_props?: ReportsTabProps) {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#13262A]">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#181B2C]">
             {t.reportsTab.title}
           </h2>
-          <p className="text-sm text-[#5E747A]">{t.reportsTab.desc}</p>
+          <p className="text-sm text-[#68708A]">{t.reportsTab.desc}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -149,27 +149,27 @@ export default function ReportsTab(_props?: ReportsTabProps) {
       )}
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Card className="p-5 hover:border-[#A7BCC2]">
+        <Card className="p-5 hover:border-[#BAC1D6]">
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5E747A]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68708A]">
               {t.reportsTab.valuation}
             </span>
             <div className="flex justify-end">
               {loading ? (
                 <Skeleton height={30} width={150} borderRadius={6} />
               ) : (
-                <b className="text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-[#13262A]">
+                <b className="text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-[#181B2C]">
                   {formatCurrency(Number(summary?.inventory_value || 0))}
                 </b>
               )}
             </div>
-            <small className="text-xs text-[#5E747A]">{t.reportsTab.valuationSub}</small>
+            <small className="text-xs text-[#68708A]">{t.reportsTab.valuationSub}</small>
           </div>
         </Card>
 
-        <Card className="p-5 hover:border-[#A7BCC2]">
+        <Card className="p-5 hover:border-[#BAC1D6]">
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5E747A]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68708A]">
               {t.overview.lowStockAlert}
             </span>
             <div className="flex justify-end">
@@ -179,20 +179,20 @@ export default function ReportsTab(_props?: ReportsTabProps) {
                 <b
                   className={
                     'text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums ' +
-                    (lowStockCount > 0 ? 'text-[#9A5508]' : 'text-[#13262A]')
+                    (lowStockCount > 0 ? 'text-[#9A5508]' : 'text-[#181B2C]')
                   }
                 >
                   {formatNumber(lowStockCount)}
                 </b>
               )}
             </div>
-            <small className="text-xs text-[#5E747A]">{t.overview.lowStockAlertSub}</small>
+            <small className="text-xs text-[#68708A]">{t.overview.lowStockAlertSub}</small>
           </div>
         </Card>
 
-        <Card className="p-5 hover:border-[#A7BCC2]">
+        <Card className="p-5 hover:border-[#BAC1D6]">
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5E747A]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68708A]">
               {t.overview.outOfStock}
             </span>
             <div className="flex justify-end">
@@ -202,14 +202,14 @@ export default function ReportsTab(_props?: ReportsTabProps) {
                 <b
                   className={
                     'text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums ' +
-                    (outOfStockCount > 0 ? 'text-[#B91C1C]' : 'text-[#13262A]')
+                    (outOfStockCount > 0 ? 'text-[#B91C1C]' : 'text-[#181B2C]')
                   }
                 >
                   {formatNumber(outOfStockCount)}
                 </b>
               )}
             </div>
-            <small className="text-xs text-[#5E747A]">{t.overview.outOfStockSub}</small>
+            <small className="text-xs text-[#68708A]">{t.overview.outOfStockSub}</small>
           </div>
         </Card>
       </div>
@@ -217,7 +217,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
       <MovementChart title={t.reportsTab.chartTitle} />
 
       <Card className="overflow-hidden">
-        <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] sm:flex-row sm:items-center sm:justify-between">
+        <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
             <CardTitle>{t.reportsTab.alertsTitle}</CardTitle>
             <CardDescription>{t.reportsTab.alertsSub}</CardDescription>
@@ -246,7 +246,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#E8EFF1] hover:bg-[#E8EFF1]">
+                <TableRow className="bg-[#ECEEF5] hover:bg-[#ECEEF5]">
                   <TableHead>{t.common.sku}</TableHead>
                   <TableHead>{t.common.productName}</TableHead>
                   <TableHead className="text-right">{t.common.stock}</TableHead>
@@ -258,16 +258,16 @@ export default function ReportsTab(_props?: ReportsTabProps) {
               <TableBody>
                 {alerts.map((p) => (
                   <TableRow key={p.id}>
-                    <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#3B5258]">
+                    <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#474D66]">
                       {p.sku}
                     </TableCell>
-                    <TableCell className="font-medium text-[#13262A]">
+                    <TableCell className="font-medium text-[#181B2C]">
                       {locale === 'vi' ? p.name : p.name_en?.trim() || p.name}
                     </TableCell>
-                    <TableCell className="text-right font-mono tabular-nums text-[#13262A]">
+                    <TableCell className="text-right font-mono tabular-nums text-[#181B2C]">
                       {formatNumber(p.stock_quantity)}
                     </TableCell>
-                    <TableCell className="text-right font-mono tabular-nums text-[#5E747A]">
+                    <TableCell className="text-right font-mono tabular-nums text-[#68708A]">
                       {formatNumber(p.minimum_stock)}
                     </TableCell>
                     <TableCell
@@ -287,7 +287,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
                 ))}
                 {!alerts.length && (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={6} className="py-10 text-center text-sm text-[#5E747A]">
+                    <TableCell colSpan={6} className="py-10 text-center text-sm text-[#68708A]">
                       {t.reportsTab.emptyAlerts}
                     </TableCell>
                   </TableRow>

@@ -35,7 +35,7 @@ export default function StockMovementTab({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-relaxed text-[#5E747A]">{t.stockTab.intro}</p>
+        <p className="text-sm leading-relaxed text-[#68708A]">{t.stockTab.intro}</p>
         <Button type="button" onClick={onCreateTicket} className="shrink-0">
           <PlusIcon size={16} />
           <span>{t.stockTab.createBtn}</span>
@@ -43,7 +43,7 @@ export default function StockMovementTab({
       </div>
 
       <Card className="overflow-hidden">
-        <CardHeader className="border-b border-[#CDD9DC] pb-4">
+        <CardHeader className="border-b border-[#D9DDE9] pb-4">
           <CardTitle>{t.stockTab.panelTitle}</CardTitle>
           <CardDescription>{t.stockTab.panelDesc}</CardDescription>
         </CardHeader>
@@ -51,7 +51,7 @@ export default function StockMovementTab({
         <CardContent className="p-0">
           <Table>
             <TableHeader>
-              <TableRow className="hover:bg-[#E8EFF1]">
+              <TableRow className="hover:bg-[#ECEEF5]">
                 <TableHead>{t.common.productName}</TableHead>
                 <TableHead>{t.common.sku}</TableHead>
                 <TableHead>{t.common.category}</TableHead>
@@ -72,30 +72,30 @@ export default function StockMovementTab({
                         size="md"
                       />
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-[#13262A]">
+                        <div className="truncate font-medium text-[#181B2C]">
                           {p.name}
                         </div>
                         {p.secondaryName && (
-                          <div className="truncate text-xs text-[#5E747A]">
+                          <div className="truncate text-xs text-[#68708A]">
                             {p.secondaryName}
                           </div>
                         )}
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#3B5258] whitespace-nowrap">
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#474D66] whitespace-nowrap">
                     {p.sku}
                   </TableCell>
-                  <TableCell className="text-[#3B5258] whitespace-nowrap">
+                  <TableCell className="text-[#474D66] whitespace-nowrap">
                     {p.category}
                   </TableCell>
-                  <TableCell className="text-right font-mono tabular-nums font-medium text-[#13262A] whitespace-nowrap">
+                  <TableCell className="text-right font-mono tabular-nums font-medium text-[#181B2C] whitespace-nowrap">
                     {formatNumber(p.stock)}{' '}
-                    <span className="font-sans text-xs font-normal text-[#5E747A]">
+                    <span className="font-sans text-xs font-normal text-[#68708A]">
                       {p.unit.toLowerCase()}
                     </span>
                   </TableCell>
-                  <TableCell className="text-right font-mono tabular-nums text-[#5E747A] whitespace-nowrap">
+                  <TableCell className="text-right font-mono tabular-nums text-[#68708A] whitespace-nowrap">
                     {formatNumber(p.minimum)}
                   </TableCell>
                   <TableCell className="text-right whitespace-nowrap">
@@ -107,7 +107,7 @@ export default function StockMovementTab({
                 <TableRow className="hover:bg-transparent">
                   <TableCell
                     colSpan={6}
-                    className="py-10 text-center text-sm text-[#5E747A]"
+                    className="py-10 text-center text-sm text-[#68708A]"
                   >
                     {t.overview.noProducts}
                   </TableCell>

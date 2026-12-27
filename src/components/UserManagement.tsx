@@ -48,7 +48,7 @@ type UserRow = {
 };
 
 const selectClassName =
-  'h-9 rounded-md border border-[#CDD9DC] bg-white px-3 py-1 text-sm text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590] focus-visible:border-[#148590] disabled:cursor-not-allowed disabled:bg-[#E8EFF1] disabled:text-[#5E747A]';
+  'h-9 rounded-md border border-[#D9DDE9] bg-white px-3 py-1 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] focus-visible:border-[#6358D4] disabled:cursor-not-allowed disabled:bg-[#ECEEF5] disabled:text-[#68708A]';
 
 export default function UserManagement({ ownId }: { ownId: string }) {
   const { t, formatDate, interpolate } = useI18n();
@@ -127,7 +127,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] sm:flex-row sm:items-center sm:justify-between">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle>{t.userManagement.title}</CardTitle>
@@ -179,10 +179,10 @@ export default function UserManagement({ ownId }: { ownId: string }) {
         {loading ? (
           <TableSkeleton rows={5} cols={5} hasAvatar={false} />
         ) : (
-          <div className="overflow-hidden rounded-md border border-[#CDD9DC]">
+          <div className="overflow-hidden rounded-md border border-[#D9DDE9]">
             <Table>
               <TableHeader>
-                <TableRow className="hover:bg-[#E8EFF1]">
+                <TableRow className="hover:bg-[#ECEEF5]">
                   <TableHead>{t.userManagement.memberCol}</TableHead>
                   <TableHead>{t.userManagement.roleCol}</TableHead>
                   <TableHead>{t.userManagement.statusCol}</TableHead>
@@ -199,14 +199,14 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                       <TableCell>
                         <div className="flex flex-col gap-0.5">
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-[#13262A]">{displayName}</span>
+                            <span className="font-semibold text-[#181B2C]">{displayName}</span>
                             {isOwn && (
                               <Badge variant="default" className="text-[11px] font-medium">
                                 {t.userManagement.currentUser}
                               </Badge>
                             )}
                           </div>
-                          <span className="font-mono text-xs text-[#5E747A] tabular-nums">
+                          <span className="font-mono text-xs text-[#68708A] tabular-nums">
                             {u.email || t.userManagement.noEmail}
                           </span>
                         </div>
@@ -251,7 +251,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                             : t.userManagement.lockedStatus}
                         </Badge>
                       </TableCell>
-                      <TableCell className="font-mono text-xs text-[#3B5258] tabular-nums whitespace-nowrap">
+                      <TableCell className="font-mono text-xs text-[#474D66] tabular-nums whitespace-nowrap">
                         {formatDate(u.created_at)}
                       </TableCell>
                       <TableCell className="text-right">
@@ -304,7 +304,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                 })}
                 {!rows.length && (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={5} className="py-10 text-center text-sm text-[#5E747A]">
+                    <TableCell colSpan={5} className="py-10 text-center text-sm text-[#68708A]">
                       {t.userManagement.empty}
                     </TableCell>
                   </TableRow>
@@ -315,9 +315,9 @@ export default function UserManagement({ ownId }: { ownId: string }) {
         )}
       </CardContent>
 
-      <CardFooter className="border-t border-[#CDD9DC] bg-[#E8EFF1] px-5 py-3">
-        <p className="flex items-center gap-2 text-xs text-[#5E747A]">
-          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#5E747A]" aria-hidden="true" />
+      <CardFooter className="border-t border-[#D9DDE9] bg-[#ECEEF5] px-5 py-3">
+        <p className="flex items-center gap-2 text-xs text-[#68708A]">
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#68708A]" aria-hidden="true" />
           <span>{t.userManagement.footnote}</span>
         </p>
       </CardFooter>

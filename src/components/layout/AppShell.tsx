@@ -30,7 +30,7 @@ function AppShellInner({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen w-full bg-[#F0F4F5] text-[#13262A]">
+    <div className="flex min-h-screen w-full bg-[#F4F5F8] text-[#181B2C]">
       <Sidebar
         currentPage={currentPage}
         onSelectPage={onSelectPage}
@@ -56,7 +56,7 @@ function AppShellInner({
           {children}
         </div>
 
-        <footer className="border-t border-[#CDD9DC] px-4 py-4 text-center text-xs text-[#5E747A] md:px-6 lg:px-8">
+        <footer className="border-t border-[#D9DDE9] px-4 py-4 text-center text-xs text-[#68708A] md:px-6 lg:px-8">
           {t.footer.copyright}
         </footer>
       </main>

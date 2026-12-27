@@ -349,7 +349,7 @@ function DashboardContent({ identity }: DashboardProps) {
           <span>{dataError}</span>
           <button
             type="button"
-            className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#F8C9C9] bg-white px-2.5 text-xs font-medium text-[#B91C1C] transition-colors duration-150 hover:bg-[#FEEEEE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]"
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#F8C9C9] bg-white px-2.5 text-xs font-medium text-[#B91C1C] transition-colors duration-150 hover:bg-[#FEEEEE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
             onClick={() => void refreshData()}
           >
             Reload
@@ -458,7 +458,7 @@ function DashboardContent({ identity }: DashboardProps) {
               {pendingDeleteProduct ? (
                 <>
                   This will remove{' '}
-                  <span className="font-medium text-[#13262A]">
+                  <span className="font-medium text-[#181B2C]">
                     {pendingDeleteProduct.name}
                   </span>{' '}
                   (<span className="font-mono tabular-nums">{pendingDeleteProduct.sku}</span>)
@@ -492,8 +492,8 @@ export default function Dashboard(props: DashboardProps) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F0F4F5] p-6">
-          <div className="mx-auto max-w-[1440px] rounded-lg border border-[#CDD9DC] bg-white p-6 text-sm text-[#5E747A]">
+        <div className="min-h-screen bg-[#F4F5F8] p-6">
+          <div className="mx-auto max-w-[1440px] rounded-lg border border-[#D9DDE9] bg-white p-6 text-sm text-[#68708A]">
             Loading workspace…
           </div>
         </div>
