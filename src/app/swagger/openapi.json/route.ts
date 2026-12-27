@@ -112,7 +112,7 @@ export async function GET() {
           type: "object",
           properties: {
             id: { type: "string", format: "uuid" },
-            sku: { type: "string", example: "WH-APP-001" },
+            sku: { type: "string", pattern: "^[1-9][0-9]{7}$", example: "48291604" },
             name: { type: "string", example: "Industrial Router 5G" },
             categoryId: { type: "string", format: "uuid" },
             unitId: { type: "string", format: "uuid" },

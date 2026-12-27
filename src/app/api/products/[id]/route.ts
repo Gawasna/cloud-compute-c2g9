@@ -2,6 +2,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { createApiHandler, ApiError, isValidUuid } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
+import { normalizeText, normalizeOptionalText, normalizeSku, isValidSku } from "@/lib/utils/normalize";
 import { invalidateInventoryCaches } from "@/lib/cache/redis";
 
 export const GET = createApiHandler<{ id: string }>(
@@ -37,9 +38,9 @@ export const PATCH = createApiHandler<{ id: string }>(
     }
 
     const body = await request.json().catch(() => ({}));
-    const name = String(body.name || "").trim();
-    const nameEn = String(body.nameEn || body.name_en || "").trim() || null;
-    const sku = String(body.sku || "").trim().toUpperCase();
+    const name = normalizeText(body.name);
+    const nameEn = normalizeOptionalText(body.nameEn ?? body.name_en);
+    const sku = normalizeSku(body.sku);
     const categoryId = String(body.categoryId || "").trim();
     const unitId = String(body.unitId || "").trim();
     const costPrice = Number(body.costPrice);
@@ -58,8 +59,8 @@ export const PATCH = createApiHandler<{ id: string }>(
     if (imageUrl && imageUrl.length > 500) {
       throw new ApiError(400, "Invalid image URL (maximum 500 characters)");
     }
-    if (!sku || sku.length > 40) {
-      throw new ApiError(400, "Invalid SKU");
+    if (!isValidSku(sku)) {
+      throw new ApiError(400, "Invalid SKU (must be an 8-digit numeric code not starting with 0)");
     }
     if (!categoryId || !unitId || !isValidUuid(categoryId) || !isValidUuid(unitId)) {
       throw new ApiError(400, "Invalid category or unit ID (UUID format required)");

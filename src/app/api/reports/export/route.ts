@@ -9,10 +9,18 @@ const MOVEMENT_EXPORT_LIMIT = 50_000;
 export const GET = createApiHandler(
   async (request, { searchParams }) => {
     const kind = searchParams.get("kind") || "inventory";
+    const locale = searchParams.get("locale") === "vi" ? "vi" : "en";
 
     if (!["inventory", "low-stock", "movements"].includes(kind)) {
       throw new ApiError(400, "Invalid report type");
     }
+
+    const productNameExpr =
+      locale === "vi" ? "p.name" : "coalesce(nullif(p.name_en, ''), p.name)";
+    const categoryNameExpr =
+      locale === "vi" ? "c.name" : "coalesce(nullif(c.name_en, ''), c.name)";
+    const unitSymbolExpr =
+      locale === "vi" ? "u.symbol" : "coalesce(nullif(u.symbol_en, ''), u.symbol)";
 
     let columns: string[] = [];
     let rows: unknown[][] = [];
@@ -21,9 +29,9 @@ export const GET = createApiHandler(
     if (kind === "inventory") {
       const res = await query(
         `select p.sku,
-          coalesce(nullif(p.name_en, ''), p.name) as name,
-          coalesce(nullif(c.name_en, ''), c.name) as category,
-          coalesce(nullif(u.symbol_en, ''), u.symbol) as unit,
+          ${productNameExpr} as name,
+          ${categoryNameExpr} as category,
+          ${unitSymbolExpr} as unit,
           p.stock_quantity, p.minimum_stock, p.cost_price, (p.stock_quantity * p.cost_price) as inventory_value
         from public.products p
         join public.categories c on c.id = p.category_id
@@ -54,7 +62,7 @@ export const GET = createApiHandler(
     } else if (kind === "low-stock") {
       const res = await query(
         `select p.sku,
-          coalesce(nullif(p.name_en, ''), p.name) as name,
+          ${productNameExpr} as name,
           p.stock_quantity, p.minimum_stock,
           greatest(p.minimum_stock - p.stock_quantity, 0) as shortage,
           case when p.stock_quantity = 0 then 'Out of Stock' else 'Low Stock' end as status
@@ -81,7 +89,7 @@ export const GET = createApiHandler(
     } else {
       const res = await query(
         `select m.created_at, p.sku,
-          coalesce(nullif(p.name_en, ''), p.name) as name,
+          ${productNameExpr} as name,
           m.type, m.quantity, m.balance_after,
           coalesce(pr.display_name, '') as actor, coalesce(m.note, '') as note
         from public.stock_movements m
