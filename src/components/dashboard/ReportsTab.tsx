@@ -1,9 +1,26 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { Loader2 } from 'lucide-react';
 import MovementChart from '@/components/MovementChart';
 import { apiRequest, downloadReportCsv, type LowStockItem, type ApiDashboard } from '@/lib/api/cloudstock';
-import { Skeleton, TableSkeleton } from '@/components/ui';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSkeleton,
+} from '@/components/ui';
 import { DownloadIcon } from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 import type { Product } from './types';
@@ -40,7 +57,15 @@ export default function ReportsTab(_props?: ReportsTabProps) {
         }
       })
       .catch((e) => {
-        if (active) setError(e instanceof Error ? e.message : 'Unable to load report data.');
+        if (active) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : locale === 'vi'
+                ? 'Không thể tải dữ liệu báo cáo.'
+                : 'Unable to load report data.'
+          );
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -48,7 +73,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [locale]);
 
   const download = async (kind: 'inventory' | 'low-stock' | 'movements') => {
     setDownloading(kind);
@@ -56,146 +81,222 @@ export default function ReportsTab(_props?: ReportsTabProps) {
     try {
       await downloadReportCsv(kind, locale);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Unable to export CSV');
+      setError(
+        e instanceof Error
+          ? e.message
+          : locale === 'vi'
+            ? 'Không thể xuất tệp CSV.'
+            : 'Unable to export CSV'
+      );
     } finally {
       setDownloading(null);
     }
   };
 
+  const lowStockCount = summary?.low_stock ?? 0;
+  const outOfStockCount = summary?.out_of_stock ?? 0;
+
   return (
-    <>
-      <div className="panel-head report-header">
-        <div>
-          <h2>{t.reportsTab.title}</h2>
-          <p>{t.reportsTab.desc}</p>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-1">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#1E293B]">
+            {t.reportsTab.title}
+          </h2>
+          <p className="text-sm text-[#64748B]">{t.reportsTab.desc}</p>
         </div>
-        <div className="report-actions">
-          <button
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
             type="button"
-            className="btn secondary"
+            variant="secondary"
+            size="sm"
             disabled={Boolean(downloading)}
+            aria-busy={downloading === 'inventory'}
             onClick={() => void download('inventory')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
-            <DownloadIcon size={14} />
+            {downloading === 'inventory' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <DownloadIcon size={14} />
+            )}
             <span>{t.reportsTab.inventoryCsv}</span>
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="btn secondary"
+            variant="secondary"
+            size="sm"
             disabled={Boolean(downloading)}
+            aria-busy={downloading === 'movements'}
             onClick={() => void download('movements')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
-            <DownloadIcon size={14} />
+            {downloading === 'movements' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <DownloadIcon size={14} />
+            )}
             <span>{t.reportsTab.movementsCsv}</span>
-          </button>
+          </Button>
         </div>
       </div>
 
       {error && (
-        <div className="form-error" role="alert">
+        <div
+          className="rounded-lg border border-[#FEE2E2] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626]"
+          role="alert"
+        >
           {error}
         </div>
       )}
 
-      <div className="metrics report-metrics">
-        <div className="metric">
-          <span>{t.reportsTab.valuation}</span>
-          <b className="value-text">
-            {loading ? (
-              <Skeleton height={28} width={140} borderRadius={6} />
-            ) : (
-              formatCurrency(Number(summary?.inventory_value || 0))
-            )}
-          </b>
-          <small>{t.reportsTab.valuationSub}</small>
-        </div>
-        <div className="metric">
-          <span>{t.overview.lowStockAlert}</span>
-          <b>
-            {loading ? (
-              <Skeleton height={28} width={60} borderRadius={6} />
-            ) : (
-              formatNumber(summary?.low_stock ?? 0)
-            )}
-          </b>
-          <small>{t.overview.lowStockAlertSub}</small>
-        </div>
-        <div className="metric">
-          <span>{t.overview.outOfStock}</span>
-          <b>
-            {loading ? (
-              <Skeleton height={28} width={60} borderRadius={6} />
-            ) : (
-              formatNumber(summary?.out_of_stock ?? 0)
-            )}
-          </b>
-          <small>{t.overview.outOfStockSub}</small>
-        </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <Card className="p-5 hover:border-[#CBD5E1]">
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+              {t.reportsTab.valuation}
+            </span>
+            <div className="flex justify-end">
+              {loading ? (
+                <Skeleton height={30} width={150} borderRadius={6} />
+              ) : (
+                <b className="text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums text-[#1E293B]">
+                  {formatCurrency(Number(summary?.inventory_value || 0))}
+                </b>
+              )}
+            </div>
+            <small className="text-xs text-[#64748B]">{t.reportsTab.valuationSub}</small>
+          </div>
+        </Card>
+
+        <Card className="p-5 hover:border-[#CBD5E1]">
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+              {t.overview.lowStockAlert}
+            </span>
+            <div className="flex justify-end">
+              {loading ? (
+                <Skeleton height={30} width={64} borderRadius={6} />
+              ) : (
+                <b
+                  className={
+                    'text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums ' +
+                    (lowStockCount > 0 ? 'text-[#B45309]' : 'text-[#1E293B]')
+                  }
+                >
+                  {formatNumber(lowStockCount)}
+                </b>
+              )}
+            </div>
+            <small className="text-xs text-[#64748B]">{t.overview.lowStockAlertSub}</small>
+          </div>
+        </Card>
+
+        <Card className="p-5 hover:border-[#CBD5E1]">
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+              {t.overview.outOfStock}
+            </span>
+            <div className="flex justify-end">
+              {loading ? (
+                <Skeleton height={30} width={64} borderRadius={6} />
+              ) : (
+                <b
+                  className={
+                    'text-right font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] tabular-nums ' +
+                    (outOfStockCount > 0 ? 'text-[#DC2626]' : 'text-[#1E293B]')
+                  }
+                >
+                  {formatNumber(outOfStockCount)}
+                </b>
+              )}
+            </div>
+            <small className="text-xs text-[#64748B]">{t.overview.outOfStockSub}</small>
+          </div>
+        </Card>
       </div>
 
       <MovementChart title={t.reportsTab.chartTitle} />
 
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h2>{t.reportsTab.alertsTitle}</h2>
-            <p>{t.reportsTab.alertsSub}</p>
+      <Card className="overflow-hidden">
+        <CardHeader className="flex flex-col gap-3 border-b border-[#E6EBF2] sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <CardTitle>{t.reportsTab.alertsTitle}</CardTitle>
+            <CardDescription>{t.reportsTab.alertsSub}</CardDescription>
           </div>
-          <button
+          <Button
             type="button"
-            className="btn secondary"
+            variant="secondary"
+            size="sm"
             disabled={Boolean(downloading)}
+            aria-busy={downloading === 'low-stock'}
             onClick={() => void download('low-stock')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
-            <DownloadIcon size={14} />
+            {downloading === 'low-stock' ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <DownloadIcon size={14} />
+            )}
             <span>{t.reportsTab.lowStockCsv}</span>
-          </button>
-        </div>
-        {loading ? (
-          <TableSkeleton rows={4} cols={6} hasAvatar={false} />
-        ) : (
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>{t.common.sku}</th>
-                  <th>{t.common.productName}</th>
-                  <th>{t.common.stock}</th>
-                  <th>{t.common.threshold}</th>
-                  <th>{t.reportsTab.shortage}</th>
-                  <th>{t.common.status}</th>
-                </tr>
-              </thead>
-              <tbody>
+          </Button>
+        </CardHeader>
+        <CardContent className="p-0">
+          {loading ? (
+            <div className="p-4">
+              <TableSkeleton rows={4} cols={6} hasAvatar={false} />
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-[#F8FAFC]">
+                  <TableHead>{t.common.sku}</TableHead>
+                  <TableHead>{t.common.productName}</TableHead>
+                  <TableHead className="text-right">{t.common.stock}</TableHead>
+                  <TableHead className="text-right">{t.common.threshold}</TableHead>
+                  <TableHead className="text-right">{t.reportsTab.shortage}</TableHead>
+                  <TableHead>{t.common.status}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {alerts.map((p) => (
-                  <tr key={p.id}>
-                    <td className="mono">{p.sku}</td>
-                    <td>{locale === 'vi' ? p.name : (p.name_en?.trim() || p.name)}</td>
-                    <td>{formatNumber(p.stock_quantity)}</td>
-                    <td>{formatNumber(p.minimum_stock)}</td>
-                    <td>{formatNumber(p.shortage)}</td>
-                    <td>
-                      <span className={'tag ' + (p.status === 'OUT' ? 'danger' : 'warning')}>
+                  <TableRow key={p.id}>
+                    <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#475569]">
+                      {p.sku}
+                    </TableCell>
+                    <TableCell className="font-medium text-[#1E293B]">
+                      {locale === 'vi' ? p.name : p.name_en?.trim() || p.name}
+                    </TableCell>
+                    <TableCell className="text-right font-mono tabular-nums text-[#1E293B]">
+                      {formatNumber(p.stock_quantity)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono tabular-nums text-[#64748B]">
+                      {formatNumber(p.minimum_stock)}
+                    </TableCell>
+                    <TableCell
+                      className={
+                        'text-right font-mono font-semibold tabular-nums ' +
+                        (p.status === 'OUT' ? 'text-[#DC2626]' : 'text-[#B45309]')
+                      }
+                    >
+                      {formatNumber(p.shortage)}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      <Badge variant={p.status === 'OUT' ? 'destructive' : 'warning'}>
                         {p.status === 'OUT' ? t.common.outOfStock : t.common.lowStock}
-                      </span>
-                    </td>
-                  </tr>
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
                 ))}
                 {!alerts.length && (
-                  <tr>
-                    <td colSpan={6} className="empty">
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={6} className="py-10 text-center text-sm text-[#64748B]">
                       {t.reportsTab.emptyAlerts}
-                    </td>
-                  </tr>
+                    </TableCell>
+                  </TableRow>
                 )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-    </>
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
   );
 }
