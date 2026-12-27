@@ -18,7 +18,7 @@ const SheetOverlay = React.forwardRef<
   <SheetPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-[#1E293B]/35 backdrop-blur-[2px] transition-opacity duration-150',
+      'fixed inset-0 z-50 bg-[#181B2C]/35 backdrop-blur-[2px] transition-opacity duration-150',
       className
     )}
     {...props}
@@ -27,7 +27,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  'fixed z-50 gap-4 bg-white p-6 text-[#1E293B] shadow-lg transition-opacity duration-150 border-[#E6EBF2] focus-visible:outline-none',
+  'fixed z-50 gap-4 bg-white p-6 text-[#181B2C] shadow-lg transition-opacity duration-150 border-[#D9DDE9] focus-visible:outline-none',
   {
     variants: {
       side: {
@@ -57,7 +57,7 @@ const SheetContent = React.forwardRef<
       {children}
       <SheetPrimitive.Close
         aria-label="Close"
-        className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-[#64748B] transition-colors duration-150 hover:border-[#E6EBF2] hover:bg-[#F8FAFC] hover:text-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] cursor-pointer"
+        className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-transparent text-[#68708A] transition-colors duration-150 hover:border-[#D9DDE9] hover:bg-[#ECEEF5] hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] cursor-pointer"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </SheetPrimitive.Close>
@@ -85,7 +85,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Title
     ref={ref}
-    className={cn('text-base font-semibold text-[#1E293B]', className)}
+    className={cn('text-base font-semibold text-[#181B2C]', className)}
     {...props}
   />
 ));
@@ -97,7 +97,7 @@ const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Description
     ref={ref}
-    className={cn('text-sm text-[#64748B]', className)}
+    className={cn('text-sm text-[#68708A]', className)}
     {...props}
   />
 ));

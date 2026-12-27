@@ -29,10 +29,10 @@ export default function AuthGate() {
 
   if (error)
     return (
-      <div className="min-h-screen bg-[#F0F4F5] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-white border border-[#CDD9DC] rounded-[10px] p-8 shadow-sm text-center space-y-4">
+      <div className="min-h-screen bg-[#F4F5F8] flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white border border-[#D9DDE9] rounded-[10px] p-8 shadow-sm text-center space-y-4">
           <div
-            className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] mx-auto flex items-center justify-center"
+            className="w-12 h-12 rounded-full bg-[#FEEEEE] border border-[#F8C9C9] text-[#B91C1C] mx-auto flex items-center justify-center"
             aria-hidden="true"
           >
             <svg
@@ -50,12 +50,12 @@ export default function AuthGate() {
               <path d="M12 17h.01" />
             </svg>
           </div>
-          <h1 className="text-lg font-semibold text-[#13262A]">
+          <h1 className="text-lg font-semibold text-[#181B2C]">
             Authentication Failed
           </h1>
           <p
             role="alert"
-            className="text-sm text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3.5 py-2.5 leading-snug"
+            className="text-sm text-[#B91C1C] bg-[#FEEEEE] border border-[#F8C9C9] rounded-lg px-3.5 py-2.5 leading-snug"
           >
             {error}
           </p>
@@ -63,13 +63,13 @@ export default function AuthGate() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#0F6A73] hover:bg-[#0B5259] text-white text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 cursor-pointer"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#4C3FB8] hover:bg-[#3B3096] text-white text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#6358D4]/35 cursor-pointer"
             >
               Retry
             </button>
             <a
               href="/login"
-              className="w-full h-10 inline-flex items-center justify-center rounded-lg border border-[#CDD9DC] bg-white hover:bg-[#E8EFF1] text-[#3B5258] text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/25"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg border border-[#D9DDE9] bg-white hover:bg-[#ECEEF5] text-[#474D66] text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#6358D4]/25"
             >
               Back to Sign In
             </a>

@@ -20,16 +20,16 @@ export default function GlobalError({
   return (
     <html lang="vi">
       <body
-        className="min-h-screen bg-[#F0F4F5] text-[#13262A] flex items-center justify-center p-6"
-        style={{ backgroundColor: "#F0F4F5", color: "#13262A", margin: 0 }}
+        className="min-h-screen bg-[#F4F5F8] text-[#181B2C] flex items-center justify-center p-6"
+        style={{ backgroundColor: "#F4F5F8", color: "#181B2C", margin: 0 }}
       >
         <div
-          className="max-w-md w-full bg-white border border-[#CDD9DC] rounded-[10px] p-8 shadow-sm text-center space-y-5"
-          style={{ backgroundColor: "#FFFFFF", borderColor: "#CDD9DC" }}
+          className="max-w-md w-full bg-white border border-[#D9DDE9] rounded-[10px] p-8 shadow-sm text-center space-y-5"
+          style={{ backgroundColor: "#FFFFFF", borderColor: "#D9DDE9" }}
         >
           <div
-            className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] mx-auto flex items-center justify-center"
-            style={{ backgroundColor: "#FEF2F2", borderColor: "#FEE2E2", color: "#DC2626" }}
+            className="w-12 h-12 rounded-full bg-[#FEEEEE] border border-[#F8C9C9] text-[#B91C1C] mx-auto flex items-center justify-center"
+            style={{ backgroundColor: "#FEEEEE", borderColor: "#F8C9C9", color: "#B91C1C" }}
             aria-hidden="true"
           >
             <svg
@@ -48,23 +48,23 @@ export default function GlobalError({
             </svg>
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold text-[#13262A]">
+            <h2 className="text-xl font-semibold text-[#181B2C]">
               Đã xảy ra sự cố hệ thống nghiêm trọng
             </h2>
-            <p className="text-sm text-[#3B5258] leading-relaxed">
+            <p className="text-sm text-[#474D66] leading-relaxed">
               Hệ thống đã tự động ghi nhận báo cáo sự cố kỹ thuật. Vui lòng thử tải lại trang hoặc liên hệ quản trị viên nếu sự cố tiếp diễn.
             </p>
           </div>
           {error.digest && (
-            <p className="text-xs font-mono tabular-nums text-[#3B5258] bg-[#E8EFF1] border border-[#CDD9DC] px-3 py-2 rounded-lg break-all">
+            <p className="text-xs font-mono tabular-nums text-[#474D66] bg-[#ECEEF5] border border-[#D9DDE9] px-3 py-2 rounded-lg break-all">
               Mã lỗi: {error.digest}
             </p>
           )}
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full py-2.5 px-4 bg-[#0F6A73] hover:bg-[#0B5259] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 cursor-pointer"
-            style={{ backgroundColor: "#0F6A73", color: "#FFFFFF" }}
+            className="w-full py-2.5 px-4 bg-[#4C3FB8] hover:bg-[#3B3096] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#6358D4]/35 cursor-pointer"
+            style={{ backgroundColor: "#4C3FB8", color: "#FFFFFF" }}
           >
             Thử lại
           </button>

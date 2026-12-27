@@ -14,9 +14,9 @@ export default function Image() {
     (
       <div
         style={{
-          backgroundColor: '#114B54',
+          backgroundColor: '#23204A',
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
           width: '100%',
           height: '100%',
@@ -25,9 +25,9 @@ export default function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: 'sans-serif',
-          color: '#F4F8F9',
+          color: '#F6F7FB',
           padding: '60px',
-          border: '12px solid #0C3A42',
+          border: '12px solid #191736',
         }}
       >
         <div
@@ -43,8 +43,8 @@ export default function Image() {
               width: '84px',
               height: '84px',
               borderRadius: '20px',
-              backgroundColor: '#185E69',
-              border: '2px solid #2A7682',
+              backgroundColor: '#2E2A5E',
+              border: '2px solid #433E7E',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -55,7 +55,7 @@ export default function Image() {
               height="46"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#F4F8F9"
+              stroke="#F6F7FB"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -72,8 +72,8 @@ export default function Image() {
               display: 'flex',
             }}
           >
-            <span style={{ color: '#F4F8F9' }}>Cloud</span>
-            <span style={{ color: '#8ED1D7' }}>Stock</span>
+            <span style={{ color: '#F6F7FB' }}>Cloud</span>
+            <span style={{ color: '#C7CCF4' }}>Stock</span>
           </div>
         </div>
 
@@ -81,7 +81,7 @@ export default function Image() {
           style={{
             fontSize: '30px',
             fontWeight: 600,
-            color: '#B8D6DA',
+            color: '#C4C8E2',
             textAlign: 'center',
             maxWidth: '900px',
             lineHeight: 1.4,
@@ -99,39 +99,39 @@ export default function Image() {
         >
           <div
             style={{
-              backgroundColor: '#185E69',
-              border: '1px solid #2A7682',
+              backgroundColor: '#2E2A5E',
+              border: '1px solid #433E7E',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
               fontWeight: 500,
-              color: '#D8EBEE',
+              color: '#E7E9F1',
             }}
           >
             Role-Based Access Control
           </div>
           <div
             style={{
-              backgroundColor: '#185E69',
-              border: '1px solid #2A7682',
+              backgroundColor: '#2E2A5E',
+              border: '1px solid #433E7E',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
               fontWeight: 500,
-              color: '#D8EBEE',
+              color: '#E7E9F1',
             }}
           >
             Real-Time Audit & Tracking
           </div>
           <div
             style={{
-              backgroundColor: '#0F6A73',
-              border: '1px solid #2A7682',
+              backgroundColor: '#4C3FB8',
+              border: '1px solid #6358D4',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
               fontWeight: 600,
-              color: '#F4F8F9',
+              color: '#F6F7FB',
             }}
           >
             Serverless & Edge Ready

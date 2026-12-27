@@ -35,7 +35,7 @@ export default function ProductImage({
   const hasError = !normalizedSrc || erroredSrc === normalizedSrc;
 
   const baseClass = cn(
-    'product-image-wrap relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-[6px] border border-[#CDD9DC] bg-[#E8EFF1] text-[#5E747A] transition-colors duration-150',
+    'product-image-wrap relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-[6px] border border-[#D9DDE9] bg-[#ECEEF5] text-[#68708A] transition-colors duration-150',
     config.boxClass,
     className
   );
@@ -74,11 +74,11 @@ export default function ProductImage({
       aria-label={alt}
     >
       {category ? (
-        <span className="inline-flex items-center justify-center text-[#5E747A]">
+        <span className="inline-flex items-center justify-center text-[#68708A]">
           {renderCategoryIcon(category, { size: config.iconSize })}
         </span>
       ) : (
-        <span className="inline-flex items-center justify-center text-[#5E747A]">
+        <span className="inline-flex items-center justify-center text-[#68708A]">
           <ImageIcon size={config.iconSize} />
         </span>
       )}
