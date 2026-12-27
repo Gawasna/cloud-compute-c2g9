@@ -55,6 +55,8 @@ export default function SwaggerPage() {
   const [selectedMethod, setSelectedMethod] = useState<HttpMethod>("POST");
   const [selectedMode, setSelectedMode] = useState<Mode>("loose");
   const [customMessage, setCustomMessage] = useState("");
+  const [customFingerprint, setCustomFingerprint] = useState("");
+  const [forceSentry, setForceSentry] = useState(false);
   const [secretKey, setSecretKey] = useState("");
   const [loading, setLoading] = useState(false);
   const [responseStatus, setResponseStatus] = useState<number | null>(null);
@@ -114,6 +116,12 @@ export default function SwaggerPage() {
       url.searchParams.set("mode", selectedMode);
       if (customMessage.trim()) {
         url.searchParams.set("message", customMessage.trim());
+      }
+      if (customFingerprint.trim()) {
+        url.searchParams.set("fingerprint", customFingerprint.trim());
+      }
+      if (forceSentry) {
+        url.searchParams.set("force_sentry", "true");
       }
       if (secretKey.trim()) {
         url.searchParams.set("secret", secretKey.trim());
@@ -333,7 +341,7 @@ export default function SwaggerPage() {
               </div>
 
               {/* Input params */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: "12px", alignItems: "end" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr)) auto", gap: "12px", alignItems: "end" }}>
                 <div>
                   <label style={{ display: "block", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", marginBottom: "4px" }}>
                     Production Secret Key (TELEMETRY_DEBUG_SECRET):
@@ -374,6 +382,37 @@ export default function SwaggerPage() {
                     }}
                   />
                 </div>
+                <div>
+                  <label style={{ display: "block", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", marginBottom: "4px" }}>
+                    Custom Fingerprint (Prevents Sentry debounce):
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Auto-generated if empty..."
+                    value={customFingerprint}
+                    onChange={(e) => setCustomFingerprint(e.target.value)}
+                    style={{
+                      width: "100%",
+                      padding: "8px 12px",
+                      borderRadius: "6px",
+                      background: "#020617",
+                      border: "1px solid #334155",
+                      color: "#ffffff",
+                      fontSize: "12px",
+                    }}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "35px" }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: 600, color: "#cbd5e1", cursor: "pointer" }}>
+                    <input
+                      type="checkbox"
+                      checked={forceSentry}
+                      onChange={(e) => setForceSentry(e.target.checked)}
+                      style={{ cursor: "pointer" }}
+                    />
+                    Force Sentry
+                  </label>
+                </div>
                 <button
                   onClick={handleQuickExecute}
                   disabled={loading}
@@ -394,6 +433,23 @@ export default function SwaggerPage() {
                   {loading ? "Triggering..." : "Execute Trigger"}
                 </button>
               </div>
+
+              {/* Rate limit warning banner */}
+              {responseStatus === 429 && (
+                <div
+                  style={{
+                    background: "#450a0a",
+                    border: "1px solid #dc2626",
+                    borderRadius: "6px",
+                    padding: "10px 14px",
+                    color: "#fca5a5",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                  }}
+                >
+                  [Rate Limit Exceeded] Da vuot qua nguong 5 request/phut tren moi truong Production cho mode '{selectedMode}'. Vui long doi truoc khi thu lai.
+                </div>
+              )}
 
               {/* Response output */}
               {responseStatus !== null && (
