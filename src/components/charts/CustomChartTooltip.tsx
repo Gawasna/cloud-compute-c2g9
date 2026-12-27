@@ -47,7 +47,7 @@ export default function CustomChartTooltip({
         border: `1px solid ${THEME_COLORS.border}`,
         borderRadius: '8px',
         padding: '10px 12px',
-        boxShadow: '0 8px 20px -4px rgba(19, 38, 42, 0.08), 0 2px 6px -1px rgba(19, 38, 42, 0.04)',
+        boxShadow: '0 8px 20px -4px rgba(24, 27, 44, 0.08), 0 2px 6px -1px rgba(24, 27, 44, 0.04)',
         minWidth: '148px',
         fontSize: '12px',
         color: THEME_COLORS.textPrimary,

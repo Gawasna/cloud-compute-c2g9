@@ -138,7 +138,7 @@ export default function ProductDetailModal({
       >
         <div className="flex flex-col gap-4">
           {/* Top Summary Banner */}
-          <div className="flex items-center gap-4 rounded-lg border border-[#CDD9DC] bg-[#E8EFF1] p-4">
+          <div className="flex items-center gap-4 rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-4">
             <div
               className={`group relative shrink-0 overflow-hidden rounded-[6px] ${
                 imageMeta ? 'cursor-pointer' : 'cursor-default'
@@ -161,7 +161,7 @@ export default function ProductDetailModal({
                 size="xl"
               />
               {imageMeta && (
-                <div className="absolute inset-0 flex items-center justify-center bg-[#13262A]/35 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                <div className="absolute inset-0 flex items-center justify-center bg-[#181B2C]/35 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                   <EyeIcon size={22} />
                 </div>
               )}
@@ -169,7 +169,7 @@ export default function ProductDetailModal({
 
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                <span className="font-mono tabular-nums text-xs font-semibold text-[#3B5258]">
+                <span className="font-mono tabular-nums text-xs font-semibold text-[#474D66]">
                   {product.sku}
                 </span>
                 <StockBadge stock={product.stock} minimum={product.minimum} />
@@ -192,11 +192,11 @@ export default function ProductDetailModal({
                   </>
                 )}
               </div>
-              <h3 className="truncate text-base font-semibold text-[#13262A]">
+              <h3 className="truncate text-base font-semibold text-[#181B2C]">
                 {product.name}
               </h3>
               {product.secondaryName && (
-                <span className="mt-0.5 block truncate text-xs text-[#5E747A]">
+                <span className="mt-0.5 block truncate text-xs text-[#68708A]">
                   {product.secondaryName}
                 </span>
               )}
@@ -205,19 +205,19 @@ export default function ProductDetailModal({
 
           {/* Image URL & Action Box (if image exists) */}
           {imageMeta && (
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#CDD9DC] bg-white px-3.5 py-2.5">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-2.5">
               <div className="flex min-w-0 flex-1 items-center gap-2">
-                <span className="flex shrink-0 items-center text-[#0F6A73]">
+                <span className="flex shrink-0 items-center text-[#4C3FB8]">
                   <ImageIcon size={16} />
                 </span>
-                <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[#5E747A]">
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[#68708A]">
                   URL:
                 </span>
                 <a
                   href={imageMeta.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="truncate font-mono text-xs text-[#0F6A73] transition-colors duration-150 hover:text-[#0B5259] hover:underline"
+                  className="truncate font-mono text-xs text-[#4C3FB8] transition-colors duration-150 hover:text-[#3B3096] hover:underline"
                   title={imageMeta.url}
                 >
                   {imageMeta.url}
@@ -239,7 +239,7 @@ export default function ProductDetailModal({
                   href={imageMeta.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#CDD9DC] bg-[#E8EFF1] text-[#3B5258] transition-colors duration-150 hover:border-[#A9D2D6] hover:bg-[#E3F1F2] hover:text-[#0F6A73]"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D9DDE9] bg-[#ECEEF5] text-[#474D66] transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
                   title={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
                   aria-label={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
                 >
@@ -251,54 +251,54 @@ export default function ProductDetailModal({
 
           {/* 2-column Detail Specs Grid */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-[#CDD9DC] bg-white px-3.5 py-3">
-              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#5E747A]">
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.category}
               </span>
-              <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#13262A]">
-                <span className="text-[#3B5258]">
+              <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#181B2C]">
+                <span className="text-[#474D66]">
                   {renderCategoryIcon(product.category, { size: 16 })}
                 </span>
                 <span>{product.category}</span>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#CDD9DC] bg-white px-3.5 py-3">
-              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#5E747A]">
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.unit}
               </span>
-              <span className="text-[13px] font-semibold text-[#13262A]">
+              <span className="text-[13px] font-semibold text-[#181B2C]">
                 {product.unit}
               </span>
             </div>
 
-            <div className="rounded-lg border border-[#CDD9DC] bg-white px-3.5 py-3">
-              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#5E747A]">
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {locale === 'vi' ? 'Giá vốn đơn vị' : 'Unit Cost Price'}
               </span>
-              <span className="font-mono tabular-nums text-sm font-semibold text-[#13262A]">
+              <span className="font-mono tabular-nums text-sm font-semibold text-[#181B2C]">
                 {formatCurrency(product.price)}
               </span>
             </div>
 
-            <div className="rounded-lg border border-[#CDD9DC] bg-white px-3.5 py-3">
-              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#5E747A]">
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.stock} / {t.common.threshold}
               </span>
-              <span className="font-mono tabular-nums text-[13px] text-[#3B5258]">
-                <b className="font-semibold text-[#13262A]">{formatNumber(product.stock)}</b> /{' '}
+              <span className="font-mono tabular-nums text-[13px] text-[#474D66]">
+                <b className="font-semibold text-[#181B2C]">{formatNumber(product.stock)}</b> /{' '}
                 {formatNumber(product.minimum)}{' '}
-                <span className="font-sans text-xs text-[#5E747A]">
+                <span className="font-sans text-xs text-[#68708A]">
                   {product.unit.toLowerCase()}
                 </span>
               </span>
             </div>
 
-            <div className="sm:col-span-2 flex items-center justify-between rounded-lg border border-[#CDD9DC] bg-[#E8EFF1] px-4 py-3.5">
-              <span className="text-xs font-medium text-[#3B5258]">
+            <div className="sm:col-span-2 flex items-center justify-between rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] px-4 py-3.5">
+              <span className="text-xs font-medium text-[#474D66]">
                 {locale === 'vi' ? 'Tổng giá trị hàng tồn' : 'Total Inventory Valuation'}
               </span>
-              <strong className="font-mono tabular-nums text-base font-bold text-[#0F6A73]">
+              <strong className="font-mono tabular-nums text-base font-bold text-[#4C3FB8]">
                 {formatCurrency(totalValue)}
               </strong>
             </div>
@@ -312,7 +312,7 @@ export default function ProductDetailModal({
           role="dialog"
           aria-modal="true"
           aria-label={product.name}
-          className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#13262A]/45 p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#181B2C]/45 p-6 backdrop-blur-md"
           onClick={() => setShowLightbox(false)}
         >
           {/* Top Actions */}
@@ -324,7 +324,7 @@ export default function ProductDetailModal({
               href={imageMeta.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#CDD9DC] bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#13262A] shadow-sm transition-colors duration-150 hover:border-[#A9D2D6] hover:bg-[#E3F1F2] hover:text-[#0F6A73]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#D9DDE9] bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#181B2C] shadow-sm transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
             >
               <ExternalLinkIcon size={14} />
               <span>{locale === 'vi' ? 'Mở tab mới' : 'Open in tab'}</span>
@@ -333,7 +333,7 @@ export default function ProductDetailModal({
               type="button"
               onClick={() => setShowLightbox(false)}
               aria-label={locale === 'vi' ? 'Đóng' : 'Close'}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#CDD9DC] bg-white/95 text-[#3B5258] shadow-sm transition-colors duration-150 hover:border-[#A7BCC2] hover:bg-white hover:text-[#13262A]"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#D9DDE9] bg-white/95 text-[#474D66] shadow-sm transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-white hover:text-[#181B2C]"
             >
               <CloseIcon size={18} />
             </button>
@@ -344,7 +344,7 @@ export default function ProductDetailModal({
             className="flex max-h-[85vh] max-w-[90vw] flex-col items-center justify-center gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="overflow-hidden rounded-lg border border-[#CDD9DC] bg-white p-2 shadow-xl">
+            <div className="overflow-hidden rounded-lg border border-[#D9DDE9] bg-white p-2 shadow-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={imageMeta.url}
@@ -352,11 +352,11 @@ export default function ProductDetailModal({
                 className="block max-h-[72vh] max-w-[85vw] rounded-md object-contain"
               />
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-md border border-[#CDD9DC] bg-white/95 px-4 py-2 text-[#13262A] shadow-sm">
-              <span className="font-mono tabular-nums text-xs font-semibold text-[#3B5258]">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-md border border-[#D9DDE9] bg-white/95 px-4 py-2 text-[#181B2C] shadow-sm">
+              <span className="font-mono tabular-nums text-xs font-semibold text-[#474D66]">
                 {product.sku}
               </span>
-              <span className="text-sm font-semibold text-[#13262A]">{product.name}</span>
+              <span className="text-sm font-semibold text-[#181B2C]">{product.name}</span>
               <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold uppercase">
                 {imageMeta.format}
               </Badge>

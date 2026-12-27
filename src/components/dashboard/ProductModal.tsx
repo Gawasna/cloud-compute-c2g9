@@ -34,7 +34,7 @@ export interface ProductModalProps {
 }
 
 const SELECT_CLASS =
-  'h-9 w-full rounded-md border border-[#CDD9DC] bg-white px-3 text-sm text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] focus-visible:border-[#148590] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]';
+  'h-9 w-full rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]';
 
 export default function ProductModal({
   isOpen,
@@ -329,21 +329,21 @@ export default function ProductModal({
 
         {/* Dynamic Image Upload & Preview Interactive Box */}
         {isProcessingImage ? (
-          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#A9D2D6] bg-[#E3F1F2] px-4 py-5">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#A9D2D6] border-t-[#0F6A73]" />
-            <span className="text-[13px] font-semibold text-[#13262A]">
+          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#C7CCF4] bg-[#EEF0FC] px-4 py-5">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#C7CCF4] border-t-[#4C3FB8]" />
+            <span className="text-[13px] font-semibold text-[#181B2C]">
               {locale === 'vi'
                 ? 'Đang tiền xử lý & tối ưu hoá WebP...'
                 : 'Pre-processing & optimizing WebP image...'}
             </span>
-            <span className="text-[11px] text-[#5E747A]">
+            <span className="text-[11px] text-[#68708A]">
               {locale === 'vi'
                 ? 'Đang nén client-side bằng HTML5 Canvas...'
                 : 'Compressing client-side via HTML5 Canvas...'}
             </span>
           </div>
         ) : processedImage ? (
-          <div className="sm:col-span-2 flex flex-wrap items-center gap-3.5 rounded-lg border border-[#A9D2D6] bg-[#E3F1F2]/60 p-3">
+          <div className="sm:col-span-2 flex flex-wrap items-center gap-3.5 rounded-lg border border-[#C7CCF4] bg-[#EEF0FC]/60 p-3">
             <ProductImage
               src={processedImage.previewUrl}
               alt={name || editProduct?.name || 'Product'}
@@ -352,21 +352,21 @@ export default function ProductModal({
             />
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="text-[13px] font-semibold text-[#13262A]">
+                <span className="text-[13px] font-semibold text-[#181B2C]">
                   {locale === 'vi' ? 'Ảnh đã xử lý' : 'Optimized Image'}
                 </span>
                 <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold tracking-wide">
                   WEBP
                 </Badge>
-                <span className="font-mono tabular-nums text-[11px] text-[#5E747A]">
+                <span className="font-mono tabular-nums text-[11px] text-[#68708A]">
                   {processedImage.width} × {processedImage.height}px
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
-                <span className="text-[#5E747A]">
+                <span className="text-[#68708A]">
                   {formatFileSize(processedImage.originalSize)}
                 </span>
-                <span className="text-[#5E747A]">→</span>
+                <span className="text-[#68708A]">→</span>
                 <span className="font-semibold text-[#0F6E4A]">
                   {formatFileSize(processedImage.compressedSize)}
                 </span>
@@ -399,7 +399,7 @@ export default function ProductModal({
             </div>
           </div>
         ) : existingImageUrl ? (
-          <div className="sm:col-span-2 flex items-center gap-3.5 rounded-lg border border-[#CDD9DC] bg-[#E8EFF1] p-3">
+          <div className="sm:col-span-2 flex items-center gap-3.5 rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-3">
             <ProductImage
               src={existingImageUrl}
               alt={name || editProduct?.name || 'Product'}
@@ -407,10 +407,10 @@ export default function ProductModal({
               size="lg"
             />
             <div className="min-w-0 flex-1">
-              <div className="mb-0.5 text-[13px] font-semibold text-[#13262A]">
+              <div className="mb-0.5 text-[13px] font-semibold text-[#181B2C]">
                 {locale === 'vi' ? 'Ảnh sản phẩm hiện tại' : 'Current Product Image'}
               </div>
-              <span className="block break-all font-mono text-[11px] text-[#5E747A]">
+              <span className="block break-all font-mono text-[11px] text-[#68708A]">
                 {existingImageUrl}
               </span>
             </div>
@@ -446,29 +446,29 @@ export default function ProductModal({
             onClick={() => fileInputRef.current?.click()}
             className={`sm:col-span-2 flex cursor-pointer items-center gap-3.5 rounded-lg border border-dashed px-4 py-3.5 transition-colors duration-150 ${
               isDragging
-                ? 'border-[#0F6A73] bg-[#E3F1F2]'
-                : 'border-[#A7BCC2] bg-[#E8EFF1] hover:border-[#0F6A73]/60 hover:bg-[#E3F1F2]/40'
+                ? 'border-[#4C3FB8] bg-[#EEF0FC]'
+                : 'border-[#BAC1D6] bg-[#ECEEF5] hover:border-[#4C3FB8]/60 hover:bg-[#EEF0FC]/40'
             }`}
           >
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ${
                 isDragging
-                  ? 'border-[#A9D2D6] bg-white text-[#0F6A73]'
-                  : 'border-[#CDD9DC] bg-white text-[#0F6A73]'
+                  ? 'border-[#C7CCF4] bg-white text-[#4C3FB8]'
+                  : 'border-[#D9DDE9] bg-white text-[#4C3FB8]'
               }`}
             >
               <UploadCloud size={20} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[13px] font-semibold text-[#13262A]">
+                <span className="text-[13px] font-semibold text-[#181B2C]">
                   {locale === 'vi' ? 'Tải lên ảnh sản phẩm' : 'Upload Product Image'}
                 </span>
-                <span className="text-[11px] font-medium text-[#0F6A73]">
+                <span className="text-[11px] font-medium text-[#4C3FB8]">
                   {locale === 'vi' ? '(Nhấp hoặc kéo thả)' : '(Click or drag & drop)'}
                 </span>
               </div>
-              <span className="mt-0.5 block text-[11px] text-[#5E747A]">
+              <span className="mt-0.5 block text-[11px] text-[#68708A]">
                 {locale === 'vi'
                   ? 'Hỗ trợ JPEG, PNG, WebP (Tối đa 10MB - Tự động nén WebP max 800px)'
                   : 'Supports JPEG, PNG, WebP (Max 10MB - Auto WebP 800px)'}
@@ -483,7 +483,7 @@ export default function ProductModal({
           </div>
         )}
 
-        <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.nameLabel}</span>
           <Input
             value={name}
@@ -498,16 +498,16 @@ export default function ProductModal({
         </label>
 
         <div className="sm:col-span-2 py-0.5">
-          <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#13262A]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#181B2C]">
             <input
               type="checkbox"
               checked={nameAlreadyEnglish}
               onChange={(e) => toggleNameAlreadyEnglish(e.target.checked)}
-              className="h-4 w-4 shrink-0 rounded border-[#A7BCC2] accent-[#0F6A73]"
+              className="h-4 w-4 shrink-0 rounded border-[#BAC1D6] accent-[#4C3FB8]"
             />
             <span>{t.productModal.alreadyEnglish}</span>
           </label>
-          <p className="ml-6 mt-1 text-xs text-[#5E747A]">
+          <p className="ml-6 mt-1 text-xs text-[#68708A]">
             {nameAlreadyEnglish
               ? t.productModal.alreadyEnglishHint
               : t.productModal.needEnglishHint}
@@ -515,7 +515,7 @@ export default function ProductModal({
         </div>
 
         {!nameAlreadyEnglish && (
-          <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+          <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
             <span>{t.productModal.nameEnLabel}</span>
             <Input
               value={nameEn}
@@ -526,7 +526,7 @@ export default function ProductModal({
           </label>
         )}
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.skuLabel}</span>
           <div className="flex items-stretch gap-1.5">
             <Input
@@ -549,7 +549,7 @@ export default function ProductModal({
           </div>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.categoryLabel}</span>
           <select
             value={categoryId}
@@ -567,7 +567,7 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.unitLabel}</span>
           <select
             value={unitId}
@@ -586,7 +586,7 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.priceLabel}</span>
           <Input
             type="number"
@@ -597,7 +597,7 @@ export default function ProductModal({
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.initialStockLabel}</span>
           <Input
             type="number"
@@ -609,7 +609,7 @@ export default function ProductModal({
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
           <span>{t.productModal.thresholdLabel}</span>
           <Input
             type="number"
@@ -622,8 +622,8 @@ export default function ProductModal({
       </div>
 
       {saving && statusText && (
-        <div className="mt-3 flex items-center gap-2 rounded-md border border-[#A9D2D6] bg-[#E3F1F2] px-3 py-2 text-[13px] text-[#0F6A73]">
-          <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#A9D2D6] border-t-[#0F6A73]" />
+        <div className="mt-3 flex items-center gap-2 rounded-md border border-[#C7CCF4] bg-[#EEF0FC] px-3 py-2 text-[13px] text-[#4C3FB8]">
+          <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#C7CCF4] border-t-[#4C3FB8]" />
           <span>{statusText}</span>
         </div>
       )}

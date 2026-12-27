@@ -94,13 +94,13 @@ function MovementChartInner({ title }: { title?: string }) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] sm:flex-row sm:items-center sm:justify-between">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <CardTitle>{resolvedTitle}</CardTitle>
           <CardDescription className="text-xs">{metaText}</CardDescription>
         </div>
         <div
-          className="inline-flex w-fit items-center rounded-md border border-[#CDD9DC] bg-[#E8EFF1] p-0.5"
+          className="inline-flex w-fit items-center rounded-md border border-[#D9DDE9] bg-[#ECEEF5] p-0.5"
           role="group"
           aria-label={locale === 'vi' ? 'Chọn chu kỳ báo cáo' : 'Select report period'}
         >
@@ -112,10 +112,10 @@ function MovementChartInner({ title }: { title?: string }) {
                 key={p}
                 aria-pressed={active}
                 className={
-                  'cursor-pointer rounded-[5px] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590] ' +
+                  'cursor-pointer rounded-[5px] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] ' +
                   (active
-                    ? 'border-[#A9D2D6] bg-[#E3F1F2] text-[#0F6A73]'
-                    : 'border-transparent text-[#5E747A] hover:text-[#13262A]')
+                    ? 'border-[#C7CCF4] bg-[#EEF0FC] text-[#4C3FB8]'
+                    : 'border-transparent text-[#68708A] hover:text-[#181B2C]')
                 }
                 onClick={() => {
                   if (period !== p) {
@@ -132,9 +132,9 @@ function MovementChartInner({ title }: { title?: string }) {
       </CardHeader>
 
       <CardContent className="p-5">
-        <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-medium text-[#3B5258]">
+        <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-medium text-[#474D66]">
           <span className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#0F6A73]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#4C3FB8]" aria-hidden="true" />
             {t.common.inbound}
           </span>
           <span className="inline-flex items-center gap-2">
@@ -177,16 +177,16 @@ function MovementChartInner({ title }: { title?: string }) {
                   : 'No movement transactions recorded for this period.'
               }
             />
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#CDD9DC] pt-3 text-xs text-[#5E747A]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#D9DDE9] pt-3 text-xs text-[#68708A]">
               <span>
                 {locale === 'vi' ? 'Tổng trong kỳ:' : 'Period Total:'}{' '}
                 {t.common.inbound}{' '}
-                <b className="font-mono font-semibold tabular-nums text-[#13262A]">
+                <b className="font-mono font-semibold tabular-nums text-[#181B2C]">
                   {formatNumber(inboundTotal)}
                 </b>
                 {' · '}
                 {t.common.outbound}{' '}
-                <b className="font-mono font-semibold tabular-nums text-[#13262A]">
+                <b className="font-mono font-semibold tabular-nums text-[#181B2C]">
                   {formatNumber(outboundTotal)}
                 </b>
               </span>

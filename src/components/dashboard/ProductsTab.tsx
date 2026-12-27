@@ -81,13 +81,13 @@ export default function ProductsTab({
   }, [products, search, filter]);
 
   return (
-    <Card className="overflow-hidden border-[#CDD9DC] bg-white">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+    <Card className="overflow-hidden border-[#D9DDE9] bg-white">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <CardTitle className="text-base font-semibold text-[#13262A]">
+          <CardTitle className="text-base font-semibold text-[#181B2C]">
             {t.productsTab.title}
           </CardTitle>
-          <CardDescription className="mt-0.5 text-[13px] text-[#5E747A]">
+          <CardDescription className="mt-0.5 text-[13px] text-[#68708A]">
             {t.productsTab.desc}
           </CardDescription>
         </div>
@@ -106,14 +106,14 @@ export default function ProductsTab({
       </CardHeader>
 
       <CardContent className="p-0">
-        <div className="flex flex-wrap items-center gap-3 border-b border-[#CDD9DC] bg-[#E8EFF1] px-5 py-3">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#D9DDE9] bg-[#ECEEF5] px-5 py-3">
           <div className="search-input-wrapper min-w-[220px] flex-1">
-            <SearchIcon size={16} className="search-icon-adornment text-[#5E747A]" />
+            <SearchIcon size={16} className="search-icon-adornment text-[#68708A]" />
             <Input
               placeholder={t.productsTab.searchPlaceholder}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-9 border-[#CDD9DC] bg-white pl-9 text-sm text-[#13262A] placeholder:text-[#5E747A]"
+              className="h-9 border-[#D9DDE9] bg-white pl-9 text-sm text-[#181B2C] placeholder:text-[#68708A]"
             />
           </div>
           <select
@@ -122,21 +122,21 @@ export default function ProductsTab({
               setFilter(e.target.value as 'all' | 'in_stock' | 'low_stock' | 'out_of_stock')
             }
             aria-label={t.common.status}
-            className="h-9 rounded-md border border-[#CDD9DC] bg-white px-3 text-sm text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] focus-visible:border-[#148590] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]"
+            className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
           >
             <option value="all">{t.common.all}</option>
             <option value="in_stock">{t.common.inStock}</option>
             <option value="low_stock">{t.common.lowStock}</option>
             <option value="out_of_stock">{t.common.outOfStock}</option>
           </select>
-          <Badge variant="secondary" className="ml-auto font-mono tabular-nums text-[11px] font-medium text-[#3B5258]">
+          <Badge variant="secondary" className="ml-auto font-mono tabular-nums text-[11px] font-medium text-[#474D66]">
             {interpolate(t.productsTab.productCount, { count: formatNumber(visibleProducts.length) })}
           </Badge>
         </div>
 
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-[#E8EFF1]">
+            <TableRow className="hover:bg-[#ECEEF5]">
               <TableHead>{t.common.productName}</TableHead>
               <TableHead>{t.common.sku}</TableHead>
               <TableHead>{t.common.category}</TableHead>
@@ -151,7 +151,7 @@ export default function ProductsTab({
               <TableRow
                 key={p.id}
                 onClick={() => setDetailProduct(p)}
-                className="cursor-pointer transition-colors duration-150 hover:bg-[#E8EFF1]"
+                className="cursor-pointer transition-colors duration-150 hover:bg-[#ECEEF5]"
               >
                 <TableCell>
                   <div className="flex items-center gap-3">
@@ -163,32 +163,32 @@ export default function ProductsTab({
                       className="item-avatar"
                     />
                     <div className="min-w-0">
-                      <strong className="block truncate text-[13px] font-semibold text-[#13262A]">
+                      <strong className="block truncate text-[13px] font-semibold text-[#181B2C]">
                         {p.name}
                       </strong>
                       {p.secondaryName && (
-                        <span className="block truncate text-xs text-[#5E747A]">
+                        <span className="block truncate text-xs text-[#68708A]">
                           {p.secondaryName}
                         </span>
                       )}
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="font-mono tabular-nums text-xs font-medium text-[#3B5258]">
+                <TableCell className="font-mono tabular-nums text-xs font-medium text-[#474D66]">
                   {p.sku}
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline" className="font-normal text-[#3B5258]">
+                  <Badge variant="outline" className="font-normal text-[#474D66]">
                     {p.category}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-right font-mono tabular-nums text-[13px] font-semibold text-[#13262A]">
+                <TableCell className="text-right font-mono tabular-nums text-[13px] font-semibold text-[#181B2C]">
                   {formatNumber(p.stock)}{' '}
-                  <span className="font-sans text-xs font-normal text-[#5E747A]">
+                  <span className="font-sans text-xs font-normal text-[#68708A]">
                     {p.unit.toLowerCase()}
                   </span>
                 </TableCell>
-                <TableCell className="text-right font-mono tabular-nums text-[13px] text-[#3B5258]">
+                <TableCell className="text-right font-mono tabular-nums text-[13px] text-[#474D66]">
                   {formatNumber(p.minimum)}
                 </TableCell>
                 <TableCell>
@@ -205,7 +205,7 @@ export default function ProductsTab({
                             size="icon-sm"
                             title={t.common.edit}
                             aria-label={t.common.edit}
-                            className="border-[#CDD9DC] bg-white text-[#3B5258] hover:border-[#A9D2D6] hover:bg-[#E3F1F2] hover:text-[#0F6A73]"
+                            className="border-[#D9DDE9] bg-white text-[#474D66] hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
                             onClick={(e) => {
                               e.stopPropagation();
                               onEditProduct(p);
@@ -219,7 +219,7 @@ export default function ProductsTab({
                             size="icon-sm"
                             title={t.common.delete}
                             aria-label={t.common.delete}
-                            className="border-[#CDD9DC] bg-white text-[#B91C1C] hover:border-[#F8C9C9] hover:bg-[#FEEEEE] hover:text-[#B91C1C]"
+                            className="border-[#D9DDE9] bg-white text-[#B91C1C] hover:border-[#F8C9C9] hover:bg-[#FEEEEE] hover:text-[#B91C1C]"
                             onClick={(e) => {
                               e.stopPropagation();
                               onDeleteProduct(p);
@@ -236,7 +236,7 @@ export default function ProductsTab({
                           size="icon-sm"
                           title={t.productsTab.createTicket}
                           aria-label={t.productsTab.createTicket}
-                          className="border-[#CDD9DC] bg-white text-[#0F6A73] hover:border-[#A9D2D6] hover:bg-[#E3F1F2] hover:text-[#0B5259]"
+                          className="border-[#D9DDE9] bg-white text-[#4C3FB8] hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#3B3096]"
                           onClick={(e) => {
                             e.stopPropagation();
                             onCreateStockTicket(p.sku);

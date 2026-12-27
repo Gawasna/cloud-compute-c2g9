@@ -32,7 +32,7 @@ export default function TransactionsTab({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b border-[#CDD9DC] pb-4">
+      <CardHeader className="border-b border-[#D9DDE9] pb-4">
         <CardTitle>{t.transactionsTab.title}</CardTitle>
         <CardDescription>{t.transactionsTab.desc}</CardDescription>
       </CardHeader>
@@ -40,7 +40,7 @@ export default function TransactionsTab({
       <CardContent className="p-0">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-[#E8EFF1]">
+            <TableRow className="hover:bg-[#ECEEF5]">
               <TableHead>{t.common.timestamp}</TableHead>
               <TableHead>{t.common.ticketId}</TableHead>
               <TableHead>{t.common.type}</TableHead>
@@ -55,10 +55,10 @@ export default function TransactionsTab({
               const isInbound = tItem.type === 'IN';
               return (
                 <TableRow key={tItem.id}>
-                  <TableCell className="whitespace-nowrap tabular-nums text-[#5E747A]">
+                  <TableCell className="whitespace-nowrap tabular-nums text-[#68708A]">
                     {formatDate(tItem.date)}
                   </TableCell>
-                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#3B5258] whitespace-nowrap">
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#474D66] whitespace-nowrap">
                     {tItem.id.slice(0, 8)}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
@@ -73,7 +73,7 @@ export default function TransactionsTab({
                       {isInbound ? t.common.inbound : t.common.outbound}
                     </Badge>
                   </TableCell>
-                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#13262A] whitespace-nowrap">
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#181B2C] whitespace-nowrap">
                     {tItem.sku}
                   </TableCell>
                   <TableCell
@@ -84,10 +84,10 @@ export default function TransactionsTab({
                     {isInbound ? '+' : '-'}
                     {formatNumber(tItem.quantity)}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-[#3B5258]">
+                  <TableCell className="whitespace-nowrap text-[#474D66]">
                     {tItem.actor}
                   </TableCell>
-                  <TableCell className="max-w-[260px] truncate text-[#5E747A]">
+                  <TableCell className="max-w-[260px] truncate text-[#68708A]">
                     {tItem.note || '—'}
                   </TableCell>
                 </TableRow>

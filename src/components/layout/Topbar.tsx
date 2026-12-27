@@ -64,26 +64,26 @@ export default function Topbar({
   const visibleAlerts = alertItems.slice(0, 6);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#CDD9DC] bg-white">
+    <header className="sticky top-0 z-30 border-b border-[#D9DDE9] bg-white">
       <div className="mx-auto flex min-h-[68px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3 md:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#CDD9DC] bg-white text-[#3B5258] transition-colors duration-150 hover:border-[#A7BCC2] hover:bg-[#E8EFF1] hover:text-[#13262A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590] lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#D9DDE9] bg-white text-[#474D66] transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-[#ECEEF5] hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] lg:hidden"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <div className="min-w-0">
-            <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#5E747A]">
+            <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#68708A]">
               {t.topbar.systemTitle} / {pageNavName}
             </div>
-            <h1 className="truncate text-[24px] font-bold leading-tight tracking-tight text-[#13262A]">
+            <h1 className="truncate text-[24px] font-bold leading-tight tracking-tight text-[#181B2C]">
               {getPageHeading(currentPage)}
             </h1>
-            <p className="hidden truncate text-xs text-[#5E747A] sm:block">
+            <p className="hidden truncate text-xs text-[#68708A] sm:block">
               {getSubtext(role)}
             </p>
           </div>
@@ -92,11 +92,11 @@ export default function Topbar({
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <LanguageSwitcher />
 
-          <div className="hidden flex-col items-end border-r border-[#CDD9DC] pr-3 leading-tight md:flex">
-            <span className="text-[10px] font-medium uppercase tracking-wider text-[#5E747A]">
+          <div className="hidden flex-col items-end border-r border-[#D9DDE9] pr-3 leading-tight md:flex">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-[#68708A]">
               {t.topbar.roleLabel}
             </span>
-            <strong className="text-xs font-semibold text-[#13262A]">
+            <strong className="text-xs font-semibold text-[#181B2C]">
               {t.roles[role] || ROLE_NAMES[role]}
             </strong>
           </div>
@@ -105,7 +105,7 @@ export default function Topbar({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="bell relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#CDD9DC] bg-white text-[#3B5258] transition-colors duration-150 hover:border-[#A7BCC2] hover:bg-[#E8EFF1] hover:text-[#13262A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]"
+                className="bell relative inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#D9DDE9] bg-white text-[#474D66] transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-[#ECEEF5] hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
                 title={t.topbar.alertTooltip}
                 aria-label={t.topbar.alertTooltip}
               >
@@ -120,14 +120,14 @@ export default function Topbar({
             <DropdownMenuContent align="end" className="w-80 p-1.5">
               <DropdownMenuLabel className="flex items-center justify-between px-2 py-1.5">
                 <span>{t.topbar.alertTooltip}</span>
-                <span className="font-mono text-[11px] font-semibold tabular-nums text-[#3B5258]">
+                <span className="font-mono text-[11px] font-semibold tabular-nums text-[#474D66]">
                   {effectiveAlertCount}
                 </span>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
 
               {visibleAlerts.length === 0 ? (
-                <div className="px-3 py-5 text-center text-xs text-[#5E747A]">
+                <div className="px-3 py-5 text-center text-xs text-[#68708A]">
                   {effectiveAlertCount > 0
                     ? `${effectiveAlertCount} ${t.common.items}`
                     : 'All inventory levels are healthy.'}
@@ -155,10 +155,10 @@ export default function Topbar({
                             )}
                           </span>
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-medium text-[#13262A]">
+                            <div className="truncate text-xs font-medium text-[#181B2C]">
                               {item.name}
                             </div>
-                            <div className="font-mono text-[11px] tabular-nums text-[#5E747A]">
+                            <div className="font-mono text-[11px] tabular-nums text-[#68708A]">
                               {item.sku}
                             </div>
                           </div>
@@ -183,7 +183,7 @@ export default function Topbar({
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onSelect={() => onNavigateTab('products')}
-                    className="justify-center text-xs font-medium text-[#0F6A73]"
+                    className="justify-center text-xs font-medium text-[#4C3FB8]"
                   >
                     {t.navigation.products}
                   </DropdownMenuItem>
@@ -194,7 +194,7 @@ export default function Topbar({
 
           <button
             type="button"
-            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-[#CDD9DC] bg-white px-3 text-xs font-medium text-[#3B5258] transition-colors duration-150 hover:border-[#A7BCC2] hover:bg-[#E8EFF1] hover:text-[#13262A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]"
+            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-[#D9DDE9] bg-white px-3 text-xs font-medium text-[#474D66] transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-[#ECEEF5] hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
             onClick={onLogout}
             title={t.common.logout}
             aria-label={t.common.logout}

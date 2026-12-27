@@ -86,7 +86,7 @@ export default function OverviewTab({
             {[0, 1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="flex flex-col gap-3 rounded-[8px] border border-[#CDD9DC] bg-white p-4"
+                className="flex flex-col gap-3 rounded-[8px] border border-[#D9DDE9] bg-white p-4"
               >
                 <Skeleton height={16} width="45%" />
                 <Skeleton height={28} width="55%" />
@@ -129,13 +129,13 @@ export default function OverviewTab({
       </div>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.85fr)]">
-        <section className="flex flex-col rounded-[8px] border border-[#CDD9DC] bg-white p-4">
+        <section className="flex flex-col rounded-[8px] border border-[#D9DDE9] bg-white p-4">
           <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#13262A]">
+              <h2 className="text-[15px] font-semibold tracking-tight text-[#181B2C]">
                 {t.overview.movementTrends}
               </h2>
-              <p className="mt-0.5 text-[12px] text-[#5E747A]">
+              <p className="mt-0.5 text-[12px] text-[#68708A]">
                 {t.overview.movementTrendsSub}
               </p>
             </div>
@@ -143,14 +143,14 @@ export default function OverviewTab({
               <select
                 value={periodDays}
                 onChange={(e) => setPeriodDays(Number(e.target.value) as 7 | 14 | 30)}
-                className="h-8 appearance-none rounded-[6px] border border-[#CDD9DC] bg-white pl-2.5 pr-7 text-[12px] font-medium text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] focus:border-[#0F6A73] focus:outline-none focus:ring-2 focus:ring-[#148590]/30"
+                className="h-8 appearance-none rounded-[6px] border border-[#D9DDE9] bg-white pl-2.5 pr-7 text-[12px] font-medium text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus:border-[#4C3FB8] focus:outline-none focus:ring-2 focus:ring-[#6358D4]/30"
                 aria-label={locale === 'vi' ? 'Chọn khoảng thời gian xu hướng' : 'Select trend period'}
               >
                 <option value={7}>{locale === 'vi' ? '7 ngày' : '7 Days'}</option>
                 <option value={14}>{locale === 'vi' ? '14 ngày' : '14 Days'}</option>
                 <option value={30}>{locale === 'vi' ? '30 ngày' : '30 Days'}</option>
               </select>
-              <span className="pointer-events-none absolute right-2 text-[#5E747A]">
+              <span className="pointer-events-none absolute right-2 text-[#68708A]">
                 <ChevronDownIcon size={13} />
               </span>
             </div>
@@ -161,24 +161,24 @@ export default function OverviewTab({
               type="button"
               onClick={() => setMovementType((curr) => (curr === 'in' ? 'all' : 'in'))}
               aria-pressed={movementType === 'in'}
-              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
+              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#6358D4]/40 ${
                 movementType === 'in'
-                  ? 'border-[#A9D2D6] bg-[#E3F1F2] font-semibold text-[#0F6A73]'
-                  : 'border-[#CDD9DC] bg-white font-medium text-[#3B5258] hover:border-[#A7BCC2]'
+                  ? 'border-[#C7CCF4] bg-[#EEF0FC] font-semibold text-[#4C3FB8]'
+                  : 'border-[#D9DDE9] bg-white font-medium text-[#474D66] hover:border-[#BAC1D6]'
               } ${movementType === 'out' ? 'opacity-45' : 'opacity-100'}`}
               title={locale === 'vi' ? 'Nhấn để lọc Nhập kho' : 'Click to filter Inbound'}
             >
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#0F6A73]" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#4C3FB8]" aria-hidden="true" />
               <span>{t.common.inbound}</span>
             </button>
             <button
               type="button"
               onClick={() => setMovementType((curr) => (curr === 'out' ? 'all' : 'out'))}
               aria-pressed={movementType === 'out'}
-              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#148590]/40 ${
+              className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-[6px] border px-2 py-1 text-[12px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#6358D4]/40 ${
                 movementType === 'out'
                   ? 'border-[#F6DB9E] bg-[#FEF6E6] font-semibold text-[#9A5508]'
-                  : 'border-[#CDD9DC] bg-white font-medium text-[#3B5258] hover:border-[#A7BCC2]'
+                  : 'border-[#D9DDE9] bg-white font-medium text-[#474D66] hover:border-[#BAC1D6]'
               } ${movementType === 'in' ? 'opacity-45' : 'opacity-100'}`}
               title={locale === 'vi' ? 'Nhấn để lọc Xuất kho' : 'Click to filter Outbound'}
             >
@@ -200,12 +200,12 @@ export default function OverviewTab({
           )}
         </section>
 
-        <section className="flex flex-col rounded-[8px] border border-[#CDD9DC] bg-white p-4">
+        <section className="flex flex-col rounded-[8px] border border-[#D9DDE9] bg-white p-4">
           <div className="mb-3">
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#13262A]">
+            <h2 className="text-[15px] font-semibold tracking-tight text-[#181B2C]">
               {t.overview.stockDistribution}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#5E747A]">
+            <p className="mt-0.5 text-[12px] text-[#68708A]">
               {t.overview.stockDistributionSub}
             </p>
           </div>
@@ -227,20 +227,20 @@ export default function OverviewTab({
         </section>
       </div>
 
-      <section className="rounded-[8px] border border-[#CDD9DC] bg-white">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#CDD9DC] px-4 py-3.5">
+      <section className="rounded-[8px] border border-[#D9DDE9] bg-white">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#D9DDE9] px-4 py-3.5">
           <div>
-            <h2 className="text-[15px] font-semibold tracking-tight text-[#13262A]">
+            <h2 className="text-[15px] font-semibold tracking-tight text-[#181B2C]">
               {t.overview.catalogTitle}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#5E747A]">
+            <p className="mt-0.5 text-[12px] text-[#68708A]">
               {t.overview.catalogSub}
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateTab(role === 'viewer' ? 'reports' : 'products')}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#CDD9DC] bg-white px-3 text-[12px] font-medium text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] hover:bg-[#E8EFF1] focus:outline-none focus:ring-2 focus:ring-[#148590]/40"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[#D9DDE9] bg-white px-3 text-[12px] font-medium text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-[#ECEEF5] focus:outline-none focus:ring-2 focus:ring-[#6358D4]/40"
           >
             <span>{role === 'viewer' ? t.overview.viewReports : t.overview.viewAll}</span>
             <ExternalLinkIcon size={13} />
@@ -255,50 +255,50 @@ export default function OverviewTab({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
               <thead>
-                <tr className="border-b border-[#CDD9DC] bg-[#E8EFF1]">
-                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                <tr className="border-b border-[#D9DDE9] bg-[#ECEEF5]">
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.productName}
                   </th>
-                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.sku}
                   </th>
-                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.category}
                   </th>
-                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.stock}
                   </th>
-                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                  <th className="px-4 py-2.5 text-right text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.threshold}
                   </th>
-                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#5E747A]">
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.status}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#CDD9DC]">
+              <tbody className="divide-y divide-[#D9DDE9]">
                 {recentProducts.map((p) => (
                   <tr
                     key={p.id}
-                    className="transition-colors duration-150 hover:bg-[#E8EFF1]/60"
+                    className="transition-colors duration-150 hover:bg-[#ECEEF5]/60"
                   >
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-2.5">
                         <ProductImage src={p.imageUrl} alt={p.name} category={p.category} size="sm" />
-                        <strong className="font-medium text-[#13262A]">{p.name}</strong>
+                        <strong className="font-medium text-[#181B2C]">{p.name}</strong>
                       </div>
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[12px] text-[#3B5258] tabular-nums">
+                    <td className="px-4 py-2.5 font-mono text-[12px] text-[#474D66] tabular-nums">
                       {p.sku}
                     </td>
-                    <td className="px-4 py-2.5 text-[#3B5258]">{p.category}</td>
-                    <td className="px-4 py-2.5 text-right font-mono font-medium text-[#13262A] tabular-nums">
+                    <td className="px-4 py-2.5 text-[#474D66]">{p.category}</td>
+                    <td className="px-4 py-2.5 text-right font-mono font-medium text-[#181B2C] tabular-nums">
                       {formatNumber(p.stock)}{' '}
-                      <span className="font-sans text-[12px] font-normal text-[#5E747A]">
+                      <span className="font-sans text-[12px] font-normal text-[#68708A]">
                         {p.unit.toLowerCase()}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono text-[#3B5258] tabular-nums">
+                    <td className="px-4 py-2.5 text-right font-mono text-[#474D66] tabular-nums">
                       {formatNumber(p.minimum)}
                     </td>
                     <td className="px-4 py-2.5">
@@ -308,7 +308,7 @@ export default function OverviewTab({
                 ))}
                 {recentProducts.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-[#5E747A]">
+                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-[#68708A]">
                       {t.overview.noProducts}
                     </td>
                   </tr>

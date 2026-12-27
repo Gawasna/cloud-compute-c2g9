@@ -71,13 +71,13 @@ export default function StockModal({
         : 'default';
 
   const previewStyles: Record<'default' | 'warning' | 'danger', string> = {
-    default: 'border-[#A9D2D6] bg-[#E3F1F2] text-[#13262A]',
+    default: 'border-[#C7CCF4] bg-[#EEF0FC] text-[#181B2C]',
     warning: 'border-[#F6DB9E] bg-[#FEF6E6] text-[#9A5508]',
     danger: 'border-[#F8C9C9] bg-[#FEEEEE] text-[#B91C1C]',
   };
 
   const previewValueStyles: Record<'default' | 'warning' | 'danger', string> = {
-    default: 'text-[#0F6A73]',
+    default: 'text-[#4C3FB8]',
     warning: 'text-[#9A5508]',
     danger: 'text-[#B91C1C]',
   };
@@ -224,7 +224,7 @@ export default function StockModal({
               </div>
             </div>
             <div className="flex items-center gap-2 font-mono tabular-nums text-sm">
-              <span className="font-medium text-[#3B5258]">
+              <span className="font-medium text-[#474D66]">
                 {formatNumber(selectedProduct.stock)}
               </span>
               <ArrowRight className="h-3.5 w-3.5 opacity-60 shrink-0" aria-hidden="true" />
