@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Modal, StockBadge, ProductImage } from '@/components/ui';
+import { Modal, StockBadge, ProductImage, Button, Badge } from '@/components/ui';
 import {
   ArrowLeftRightIcon,
   EditIcon,
@@ -95,69 +95,54 @@ export default function ProductDetailModal({
         onClose={handleClose}
         title={product.name}
         description={product.secondaryName}
+        className="max-w-xl"
         actions={
           <>
-            <button
+            <Button
               type="button"
-              className="btn secondary"
+              variant="outline"
               onClick={handleClose}
             >
               {t.common.cancel}
-            </button>
+            </Button>
 
             {role !== 'viewer' && onCreateStockTicket && (
-              <button
+              <Button
                 type="button"
-                className="btn secondary"
+                variant="secondary"
                 onClick={() => {
                   onCreateStockTicket(product.sku);
                   handleClose();
                 }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
                 <ArrowLeftRightIcon size={14} />
                 <span>{t.productsTab.createTicket}</span>
-              </button>
+              </Button>
             )}
 
             {role === 'admin' && onEdit && (
-              <button
+              <Button
                 type="button"
-                className="btn primary"
+                variant="primary"
                 onClick={() => {
                   onEdit(product);
                   handleClose();
                 }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
                 <EditIcon size={14} />
                 <span>{t.common.edit}</span>
-              </button>
+              </Button>
             )}
           </>
         }
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div className="flex flex-col gap-4">
           {/* Top Summary Banner */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '16px',
-              padding: '16px',
-              background: 'linear-gradient(135deg, #fafbff 0%, #f4f5fc 100%)',
-              borderRadius: '14px',
-              border: '1px solid var(--line, #e8eaf2)',
-            }}
-          >
+          <div className="flex items-center gap-4 rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-4">
             <div
-              style={{
-                position: 'relative',
-                cursor: imageMeta ? 'pointer' : 'default',
-                borderRadius: '14px',
-                overflow: 'hidden',
-                flexShrink: 0,
-              }}
+              className={`group relative shrink-0 overflow-hidden rounded-[6px] ${
+                imageMeta ? 'cursor-pointer' : 'cursor-default'
+              }`}
               onClick={() => {
                 if (imageMeta) setShowLightbox(true);
               }}
@@ -176,71 +161,42 @@ export default function ProductDetailModal({
                 size="xl"
               />
               {imageMeta && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'rgba(0, 0, 0, 0.3)',
-                    opacity: 0,
-                    transition: 'opacity 0.2s ease',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#ffffff',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.opacity = '1')}
-                  onMouseLeave={(e) => (e.currentTarget.style.opacity = '0')}
-                >
+                <div className="absolute inset-0 flex items-center justify-center bg-[#181B2C]/35 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                   <EyeIcon size={22} />
                 </div>
               )}
             </div>
 
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                <span className="mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text, #15203b)' }}>
+            <div className="min-w-0 flex-1">
+              <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                <span className="font-mono tabular-nums text-xs font-semibold text-[#474D66]">
                   {product.sku}
                 </span>
                 <StockBadge stock={product.stock} minimum={product.minimum} />
                 {imageMeta && (
                   <>
-                    <span
-                      style={{
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        padding: '2px 7px',
-                        borderRadius: '6px',
-                        background: '#ede9fe',
-                        color: '#6d28d9',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.5px',
-                      }}
+                    <Badge
+                      variant="default"
+                      className="px-1.5 py-0 text-[10px] font-bold uppercase tracking-wide"
                     >
                       {imageMeta.format}
-                    </span>
+                    </Badge>
                     {imageMeta.isCdn && (
-                      <span
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 700,
-                          padding: '2px 7px',
-                          borderRadius: '6px',
-                          background: '#dcfce7',
-                          color: '#15803d',
-                          letterSpacing: '0.5px',
-                        }}
+                      <Badge
+                        variant="success"
+                        className="px-1.5 py-0 text-[10px] font-bold uppercase tracking-wide"
                       >
                         CDN
-                      </span>
+                      </Badge>
                     )}
                   </>
                 )}
               </div>
-              <h3 style={{ margin: '0 0 4px', fontSize: '16px', fontWeight: 700, color: '#1d2233' }}>
+              <h3 className="truncate text-base font-semibold text-[#181B2C]">
                 {product.name}
               </h3>
               {product.secondaryName && (
-                <span style={{ fontSize: '12px', color: 'var(--muted, #7c8498)', display: 'block' }}>
+                <span className="mt-0.5 block truncate text-xs text-[#68708A]">
                   {product.secondaryName}
                 </span>
               )}
@@ -249,89 +205,43 @@ export default function ProductDetailModal({
 
           {/* Image URL & Action Box (if image exists) */}
           {imageMeta && (
-            <div
-              style={{
-                padding: '10px 14px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flex: 1 }}>
-                <span style={{ color: '#8673ed', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <span className="flex shrink-0 items-center text-[#4C3FB8]">
                   <ImageIcon size={16} />
                 </span>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    color: 'var(--muted, #7c8498)',
-                    fontWeight: 600,
-                    whiteSpace: 'nowrap',
-                    flexShrink: 0,
-                  }}
-                >
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[#68708A]">
                   URL:
                 </span>
                 <a
                   href={imageMeta.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    fontSize: '12px',
-                    color: '#6859c1',
-                    textDecoration: 'none',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
+                  className="truncate font-mono text-xs text-[#4C3FB8] transition-colors duration-150 hover:text-[#3B3096] hover:underline"
                   title={imageMeta.url}
                 >
                   {imageMeta.url}
                 </a>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-                <button
+              <div className="flex shrink-0 items-center gap-1.5">
+                <Button
                   type="button"
+                  variant="secondary"
+                  size="sm"
                   onClick={() => setShowLightbox(true)}
-                  style={{
-                    border: '1px solid var(--line, #e8eaf2)',
-                    background: '#f8f9fd',
-                    color: '#4f46e5',
-                    borderRadius: '6px',
-                    padding: '4px 8px',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    cursor: 'pointer',
-                  }}
+                  className="h-7 px-2.5 text-[11px]"
                 >
                   <EyeIcon size={12} />
                   <span>{locale === 'vi' ? 'Xem ảnh' : 'View'}</span>
-                </button>
+                </Button>
                 <a
                   href={imageMeta.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    border: '1px solid var(--line, #e8eaf2)',
-                    background: '#f8f9fd',
-                    color: '#64748b',
-                    borderRadius: '6px',
-                    padding: '4px 8px',
-                    fontSize: '11px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    textDecoration: 'none',
-                  }}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D9DDE9] bg-[#ECEEF5] text-[#474D66] transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
                   title={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
+                  aria-label={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
                 >
                   <ExternalLinkIcon size={12} />
                 </a>
@@ -340,94 +250,55 @@ export default function ProductDetailModal({
           )}
 
           {/* 2-column Detail Specs Grid */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              gap: '12px',
-            }}
-          >
-            <div
-              style={{
-                padding: '12px 14px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-              }}
-            >
-              <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)', display: 'block', marginBottom: '4px' }}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.category}
               </span>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600 }}>
-                {renderCategoryIcon(product.category, { size: 16 })}
+              <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#181B2C]">
+                <span className="text-[#474D66]">
+                  {renderCategoryIcon(product.category, { size: 16 })}
+                </span>
                 <span>{product.category}</span>
               </div>
             </div>
 
-            <div
-              style={{
-                padding: '12px 14px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-              }}
-            >
-              <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)', display: 'block', marginBottom: '4px' }}>
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.unit}
               </span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text, #15203b)' }}>
+              <span className="text-[13px] font-semibold text-[#181B2C]">
                 {product.unit}
               </span>
             </div>
 
-            <div
-              style={{
-                padding: '12px 14px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-              }}
-            >
-              <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)', display: 'block', marginBottom: '4px' }}>
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {locale === 'vi' ? 'Giá vốn đơn vị' : 'Unit Cost Price'}
               </span>
-              <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text, #15203b)' }}>
+              <span className="font-mono tabular-nums text-sm font-semibold text-[#181B2C]">
                 {formatCurrency(product.price)}
               </span>
             </div>
 
-            <div
-              style={{
-                padding: '12px 14px',
-                background: '#ffffff',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-              }}
-            >
-              <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)', display: 'block', marginBottom: '4px' }}>
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
                 {t.common.stock} / {t.common.threshold}
               </span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text, #15203b)' }}>
-                <b>{formatNumber(product.stock)}</b> / {formatNumber(product.minimum)} {product.unit.toLowerCase()}
+              <span className="font-mono tabular-nums text-[13px] text-[#474D66]">
+                <b className="font-semibold text-[#181B2C]">{formatNumber(product.stock)}</b> /{' '}
+                {formatNumber(product.minimum)}{' '}
+                <span className="font-sans text-xs text-[#68708A]">
+                  {product.unit.toLowerCase()}
+                </span>
               </span>
             </div>
 
-            <div
-              style={{
-                gridColumn: '1 / -1',
-                padding: '14px',
-                background: '#f8f9fd',
-                borderRadius: '10px',
-                border: '1px solid var(--line, #e8eaf2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <span style={{ fontSize: '12px', color: 'var(--muted, #7c8498)', fontWeight: 500 }}>
+            <div className="sm:col-span-2 flex items-center justify-between rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] px-4 py-3.5">
+              <span className="text-xs font-medium text-[#474D66]">
                 {locale === 'vi' ? 'Tổng giá trị hàng tồn' : 'Total Inventory Valuation'}
               </span>
-              <strong style={{ fontSize: '16px', fontWeight: 800, color: '#6859c1' }}>
+              <strong className="font-mono tabular-nums text-base font-bold text-[#4C3FB8]">
                 {formatCurrency(totalValue)}
               </strong>
             </div>
@@ -441,50 +312,19 @@ export default function ProductDetailModal({
           role="dialog"
           aria-modal="true"
           aria-label={product.name}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 1000,
-            background: 'rgba(15, 23, 42, 0.9)',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '24px',
-          }}
+          className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#181B2C]/45 p-6 backdrop-blur-md"
           onClick={() => setShowLightbox(false)}
         >
           {/* Top Actions */}
           <div
-            style={{
-              position: 'absolute',
-              top: '20px',
-              right: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              zIndex: 1001,
-            }}
+            className="absolute right-6 top-5 z-[1001] flex items-center gap-2.5"
             onClick={(e) => e.stopPropagation()}
           >
             <a
               href={imageMeta.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                color: '#ffffff',
-                background: 'rgba(255, 255, 255, 0.15)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                borderRadius: '8px',
-                padding: '8px 14px',
-                fontSize: '12px',
-                fontWeight: 600,
-                textDecoration: 'none',
-              }}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#D9DDE9] bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#181B2C] shadow-sm transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
             >
               <ExternalLinkIcon size={14} />
               <span>{locale === 'vi' ? 'Mở tab mới' : 'Open in tab'}</span>
@@ -493,18 +333,7 @@ export default function ProductDetailModal({
               type="button"
               onClick={() => setShowLightbox(false)}
               aria-label={locale === 'vi' ? 'Đóng' : 'Close'}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '36px',
-                height: '36px',
-                borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.15)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                color: '#ffffff',
-                cursor: 'pointer',
-              }}
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#D9DDE9] bg-white/95 text-[#474D66] shadow-sm transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-white hover:text-[#181B2C]"
             >
               <CloseIcon size={18} />
             </button>
@@ -512,70 +341,29 @@ export default function ProductDetailModal({
 
           {/* Lightbox Image & Caption */}
           <div
-            style={{
-              maxWidth: '90vw',
-              maxHeight: '85vh',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+            className="flex max-h-[85vh] max-w-[90vw] flex-col items-center justify-center gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={imageMeta.url}
-              alt={product.name}
-              style={{
-                maxWidth: '90vw',
-                maxHeight: '75vh',
-                objectFit: 'contain',
-                borderRadius: '12px',
-                boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                background: '#ffffff',
-              }}
-            />
-            <div
-              style={{
-                marginTop: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                color: '#ffffff',
-                flexWrap: 'wrap',
-                justifyContent: 'center',
-              }}
-            >
-              <span className="mono" style={{ fontSize: '13px', color: '#94a3b8', fontWeight: 700 }}>
+            <div className="overflow-hidden rounded-lg border border-[#D9DDE9] bg-white p-2 shadow-xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imageMeta.url}
+                alt={product.name}
+                className="block max-h-[72vh] max-w-[85vw] rounded-md object-contain"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-md border border-[#D9DDE9] bg-white/95 px-4 py-2 text-[#181B2C] shadow-sm">
+              <span className="font-mono tabular-nums text-xs font-semibold text-[#474D66]">
                 {product.sku}
               </span>
-              <span style={{ fontSize: '15px', fontWeight: 600 }}>{product.name}</span>
-              <span
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 700,
-                  padding: '2px 8px',
-                  borderRadius: '6px',
-                  background: 'rgba(255, 255, 255, 0.2)',
-                  color: '#ffffff',
-                }}
-              >
+              <span className="text-sm font-semibold text-[#181B2C]">{product.name}</span>
+              <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold uppercase">
                 {imageMeta.format}
-              </span>
+              </Badge>
               {imageMeta.isCdn && (
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    padding: '2px 8px',
-                    borderRadius: '6px',
-                    background: 'rgba(16, 185, 129, 0.3)',
-                    color: '#6ee7b7',
-                  }}
-                >
+                <Badge variant="success" className="px-1.5 py-0 text-[10px] font-bold uppercase">
                   CDN
-                </span>
+                </Badge>
               )}
             </div>
           </div>

@@ -2,7 +2,25 @@
 
 import React, { useState, useMemo } from 'react';
 import type { Role } from '@/components/layout/Sidebar';
-import { StockBadge, EmptyState, ProductImage } from '@/components/ui';
+import {
+  StockBadge,
+  EmptyState,
+  ProductImage,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+  Input,
+  Button,
+  Badge,
+} from '@/components/ui';
 import {
   PlusIcon,
   SearchIcon,
@@ -63,145 +81,178 @@ export default function ProductsTab({
   }, [products, search, filter]);
 
   return (
-    <section className="panel">
-      <div className="panel-head">
-        <div>
-          <h2>{t.productsTab.title}</h2>
-          <p>{t.productsTab.desc}</p>
+    <Card className="overflow-hidden border-[#D9DDE9] bg-white">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <CardTitle className="text-base font-semibold text-[#181B2C]">
+            {t.productsTab.title}
+          </CardTitle>
+          <CardDescription className="mt-0.5 text-[13px] text-[#68708A]">
+            {t.productsTab.desc}
+          </CardDescription>
         </div>
         {role === 'admin' && (
-          <button
+          <Button
             type="button"
-            className="btn primary"
+            variant="primary"
+            size="default"
             onClick={onAddProduct}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            className="shrink-0"
           >
             <PlusIcon size={16} />
             <span>{t.productsTab.addBtn}</span>
-          </button>
+          </Button>
         )}
-      </div>
+      </CardHeader>
 
-      <div className="filters">
-        <div className="search-input-wrapper">
-          <SearchIcon size={16} className="search-icon-adornment" />
-          <input
-            placeholder={t.productsTab.searchPlaceholder}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      <CardContent className="p-0">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#D9DDE9] bg-[#ECEEF5] px-5 py-3">
+          <div className="search-input-wrapper min-w-[220px] flex-1">
+            <SearchIcon size={16} className="search-icon-adornment text-[#68708A]" />
+            <Input
+              placeholder={t.productsTab.searchPlaceholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="h-9 border-[#D9DDE9] bg-white pl-9 text-sm text-[#181B2C] placeholder:text-[#68708A]"
+            />
+          </div>
+          <select
+            value={filter}
+            onChange={(e) =>
+              setFilter(e.target.value as 'all' | 'in_stock' | 'low_stock' | 'out_of_stock')
+            }
+            aria-label={t.common.status}
+            className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+          >
+            <option value="all">{t.common.all}</option>
+            <option value="in_stock">{t.common.inStock}</option>
+            <option value="low_stock">{t.common.lowStock}</option>
+            <option value="out_of_stock">{t.common.outOfStock}</option>
+          </select>
+          <Badge variant="secondary" className="ml-auto font-mono tabular-nums text-[11px] font-medium text-[#474D66]">
+            {interpolate(t.productsTab.productCount, { count: formatNumber(visibleProducts.length) })}
+          </Badge>
         </div>
-        <select
-          value={filter}
-          onChange={(e) =>
-            setFilter(e.target.value as 'all' | 'in_stock' | 'low_stock' | 'out_of_stock')
-          }
-        >
-          <option value="all">{t.common.all}</option>
-          <option value="in_stock">{t.common.inStock}</option>
-          <option value="low_stock">{t.common.lowStock}</option>
-          <option value="out_of_stock">{t.common.outOfStock}</option>
-        </select>
-        <span className="result-count">
-          {interpolate(t.productsTab.productCount, { count: formatNumber(visibleProducts.length) })}
-        </span>
-      </div>
 
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>{t.common.productName}</th>
-              <th>{t.common.sku}</th>
-              <th>{t.common.category}</th>
-              <th>{t.common.stock}</th>
-              <th>{t.common.threshold}</th>
-              <th>{t.common.status}</th>
-              {role !== 'viewer' && <th>{t.common.action}</th>}
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-[#ECEEF5]">
+              <TableHead>{t.common.productName}</TableHead>
+              <TableHead>{t.common.sku}</TableHead>
+              <TableHead>{t.common.category}</TableHead>
+              <TableHead className="text-right">{t.common.stock}</TableHead>
+              <TableHead className="text-right">{t.common.threshold}</TableHead>
+              <TableHead>{t.common.status}</TableHead>
+              {role !== 'viewer' && <TableHead className="text-right">{t.common.action}</TableHead>}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {visibleProducts.map((p) => (
-              <tr
+              <TableRow
                 key={p.id}
                 onClick={() => setDetailProduct(p)}
-                style={{ cursor: 'pointer' }}
+                className="cursor-pointer transition-colors duration-150 hover:bg-[#ECEEF5]"
               >
-                <td>
-                  <div className="item-name">
-                    <ProductImage src={p.imageUrl} alt={p.name} category={p.category} size="md" />
-                    <div>
-                      <strong>{p.name}</strong>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    <ProductImage
+                      src={p.imageUrl}
+                      alt={p.name}
+                      category={p.category}
+                      size="md"
+                      className="item-avatar"
+                    />
+                    <div className="min-w-0">
+                      <strong className="block truncate text-[13px] font-semibold text-[#181B2C]">
+                        {p.name}
+                      </strong>
                       {p.secondaryName && (
-                        <span className="product-subtitle">
+                        <span className="block truncate text-xs text-[#68708A]">
                           {p.secondaryName}
                         </span>
                       )}
                     </div>
                   </div>
-                </td>
-                <td className="mono">{p.sku}</td>
-                <td>{p.category}</td>
-                <td>
-                  {formatNumber(p.stock)} {p.unit.toLowerCase()}
-                </td>
-                <td>{formatNumber(p.minimum)}</td>
-                <td>
+                </TableCell>
+                <TableCell className="font-mono tabular-nums text-xs font-medium text-[#474D66]">
+                  {p.sku}
+                </TableCell>
+                <TableCell>
+                  <Badge variant="outline" className="font-normal text-[#474D66]">
+                    {p.category}
+                  </Badge>
+                </TableCell>
+                <TableCell className="text-right font-mono tabular-nums text-[13px] font-semibold text-[#181B2C]">
+                  {formatNumber(p.stock)}{' '}
+                  <span className="font-sans text-xs font-normal text-[#68708A]">
+                    {p.unit.toLowerCase()}
+                  </span>
+                </TableCell>
+                <TableCell className="text-right font-mono tabular-nums text-[13px] text-[#474D66]">
+                  {formatNumber(p.minimum)}
+                </TableCell>
+                <TableCell>
                   <StockBadge stock={p.stock} minimum={p.minimum} />
-                </td>
+                </TableCell>
                 {role !== 'viewer' && (
-                  <td className="actions">
-                    <div style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+                  <TableCell className="text-right">
+                    <div className="inline-flex items-center justify-end gap-1.5">
                       {role === 'admin' && (
                         <>
-                          <button
+                          <Button
                             type="button"
-                            className="icon-action-btn"
+                            variant="outline"
+                            size="icon-sm"
                             title={t.common.edit}
                             aria-label={t.common.edit}
+                            className="border-[#D9DDE9] bg-white text-[#474D66] hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
                             onClick={(e) => {
                               e.stopPropagation();
                               onEditProduct(p);
                             }}
                           >
                             <EditIcon size={14} />
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
-                            className="icon-action-btn red"
+                            variant="outline"
+                            size="icon-sm"
                             title={t.common.delete}
                             aria-label={t.common.delete}
+                            className="border-[#D9DDE9] bg-white text-[#B91C1C] hover:border-[#F8C9C9] hover:bg-[#FEEEEE] hover:text-[#B91C1C]"
                             onClick={(e) => {
                               e.stopPropagation();
                               onDeleteProduct(p);
                             }}
                           >
                             <Trash2Icon size={14} />
-                          </button>
+                          </Button>
                         </>
                       )}
                       {role === 'staff' && (
-                        <button
+                        <Button
                           type="button"
-                          className="icon-action-btn"
+                          variant="outline"
+                          size="icon-sm"
                           title={t.productsTab.createTicket}
                           aria-label={t.productsTab.createTicket}
+                          className="border-[#D9DDE9] bg-white text-[#4C3FB8] hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#3B3096]"
                           onClick={(e) => {
                             e.stopPropagation();
                             onCreateStockTicket(p.sku);
                           }}
                         >
                           <ArrowLeftRightIcon size={14} />
-                        </button>
+                        </Button>
                       )}
                     </div>
-                  </td>
+                  </TableCell>
                 )}
-              </tr>
+              </TableRow>
             ))}
             {visibleProducts.length === 0 && (
-              <tr>
-                <td colSpan={role !== 'viewer' ? 7 : 6}>
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={role !== 'viewer' ? 7 : 6} className="py-10">
                   <EmptyState
                     message={t.productsTab.empty}
                     actionText={search || filter !== 'all' ? t.productsTab.clearFilters : undefined}
@@ -210,12 +261,12 @@ export default function ProductsTab({
                       setFilter('all');
                     }}
                   />
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             )}
-          </tbody>
-        </table>
-      </div>
+          </TableBody>
+        </Table>
+      </CardContent>
 
       <ProductDetailModal
         isOpen={Boolean(detailProduct)}
@@ -225,6 +276,6 @@ export default function ProductsTab({
         onEdit={onEditProduct}
         onCreateStockTicket={onCreateStockTicket}
       />
-    </section>
+    </Card>
   );
 }

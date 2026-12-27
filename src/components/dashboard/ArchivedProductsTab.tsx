@@ -2,7 +2,38 @@
 
 import React, { useEffect, useState } from 'react';
 import { apiRequest, type ArchivedProduct, type ArchivedResponse } from '@/lib/api/cloudstock';
-import { ProductImage } from '@/components/ui';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  EmptyState,
+  Input,
+  ProductImage,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  TableSkeleton,
+} from '@/components/ui';
+import {
+  AlertTriangleIcon,
+  CheckCircle2Icon,
+  RotateCcwIcon,
+  SearchIcon,
+} from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 
 export interface ArchivedProductsTabProps {
@@ -20,6 +51,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
   const [busyId, setBusyId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [reloadTrigger, setReloadTrigger] = useState(0);
+  const [restoreTarget, setRestoreTarget] = useState<ArchivedProduct | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -48,25 +80,17 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     };
   }, [page, query, reloadTrigger]);
 
-  const handleRestore = async (p: ArchivedProduct) => {
-    const displayName =
-      locale === 'vi'
-        ? p.name
-        : p.name_en?.trim() || p.name;
+  const confirmRestore = async () => {
+    const p = restoreTarget;
+    if (!p || busyId) return;
 
-    const confirmText = interpolate(t.archivedTab.restoreConfirm, {
-      name: displayName,
-      sku: p.sku,
-    });
-
-    if (busyId || !window.confirm(confirmText)) {
-      return;
-    }
+    setRestoreTarget(null);
     setBusyId(p.id);
     setError('');
     setMessage('');
     try {
       await apiRequest(`/products/${encodeURIComponent(p.id)}/restore`, { method: 'PATCH' });
+      setLoading(true);
       setReloadTrigger((v) => v + 1);
       if (onRestored) {
         await onRestored();
@@ -79,151 +103,263 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     }
   };
 
+  const handleRefresh = () => {
+    setLoading(true);
+    setError('');
+    setReloadTrigger((v) => v + 1);
+  };
+
   const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / 20));
+  const targetDisplayName = restoreTarget
+    ? locale === 'vi'
+      ? restoreTarget.name
+      : restoreTarget.name_en?.trim() || restoreTarget.name
+    : '';
 
   return (
-    <section className="panel">
-      <div className="panel-head">
-        <div>
-          <h2>{t.archivedTab.title}</h2>
-          <p>{t.archivedTab.desc}</p>
+    <Card>
+      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] pb-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <CardTitle>{t.archivedTab.title}</CardTitle>
+          <CardDescription className="mt-1">{t.archivedTab.desc}</CardDescription>
         </div>
-        <button
+        <Button
           type="button"
-          className="btn secondary"
-          onClick={() => setReloadTrigger((v) => v + 1)}
+          variant="outline"
+          size="sm"
+          onClick={handleRefresh}
           disabled={loading}
+          className="shrink-0"
         >
+          <RotateCcwIcon size={14} />
           {t.common.refresh}
-        </button>
-      </div>
+        </Button>
+      </CardHeader>
 
-      <form
-        className="filters"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setPage(1);
-          setQuery(search.trim());
+      <CardContent className="space-y-4 pt-5">
+        <form
+          className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setLoading(true);
+            setPage(1);
+            setQuery(search.trim());
+          }}
+        >
+          <div className="search-input-wrapper relative min-w-0 flex-1">
+            <SearchIcon
+              size={15}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#68708A]"
+            />
+            <Input
+              aria-label={t.archivedTab.searchPlaceholder}
+              placeholder={t.archivedTab.searchPlaceholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <div className="flex items-center gap-2.5">
+            <Button variant="secondary" size="default" type="submit">
+              {t.common.search}
+            </Button>
+            <span className="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-[#D9DDE9] bg-[#ECEEF5] px-3 font-mono text-xs font-medium tabular-nums text-[#474D66]">
+              {interpolate(t.archivedTab.archivedCount, {
+                count: formatNumber(data?.total ?? 0),
+              })}
+            </span>
+          </div>
+        </form>
+
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3.5 py-2.5 text-sm text-[#B91C1C]"
+          >
+            <AlertTriangleIcon size={16} className="mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {message && (
+          <div
+            role="status"
+            className="flex items-start gap-2.5 rounded-md border border-[#B4E3CE] bg-[#E8F7F0] px-3.5 py-2.5 text-sm text-[#0F6E4A]"
+          >
+            <CheckCircle2Icon size={16} className="mt-0.5 shrink-0" />
+            <span>{message}</span>
+          </div>
+        )}
+
+        {loading && !data ? (
+          <TableSkeleton rows={5} cols={6} hasAvatar />
+        ) : (
+          <div className="overflow-hidden rounded-lg border border-[#D9DDE9]">
+            <Table>
+              <TableHeader>
+                <TableRow className="hover:bg-[#ECEEF5]">
+                  <TableHead>{t.common.productName}</TableHead>
+                  <TableHead>{t.common.sku}</TableHead>
+                  <TableHead>{t.common.category}</TableHead>
+                  <TableHead className="text-right">{t.common.stock}</TableHead>
+                  <TableHead>{t.archivedTab.archivedAt}</TableHead>
+                  <TableHead className="text-right">{t.common.action}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {loading ? (
+                  <TableRow>
+                    <TableCell colSpan={6} className="p-0">
+                      <TableSkeleton rows={4} cols={6} hasAvatar />
+                    </TableCell>
+                  </TableRow>
+                ) : data?.items.length ? (
+                  data.items.map((p) => {
+                    const primaryName =
+                      locale === 'vi' ? p.name : p.name_en?.trim() || p.name;
+                    const secondaryName =
+                      locale === 'vi' ? p.name_en?.trim() : p.name;
+                    const catName =
+                      locale === 'vi'
+                        ? p.category_name
+                        : p.category_name_en?.trim() || p.category_name;
+                    const unitSymbol =
+                      locale === 'vi'
+                        ? p.unit_symbol
+                        : p.unit_symbol_en?.trim() || p.unit_symbol;
+
+                    return (
+                      <TableRow key={p.id}>
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            <ProductImage
+                              src={p.image_url}
+                              alt={primaryName}
+                              category={catName}
+                              size="md"
+                            />
+                            <div className="min-w-0">
+                              <strong className="block truncate text-[13px] font-semibold text-[#181B2C]">
+                                {primaryName}
+                              </strong>
+                              {secondaryName &&
+                                secondaryName.trim() !== primaryName.trim() && (
+                                  <span className="block truncate text-xs text-[#68708A]">
+                                    {secondaryName}
+                                  </span>
+                                )}
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#474D66]">
+                          {p.sku}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-[13px] text-[#474D66]">
+                          {catName}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-right font-mono text-[13px] font-medium tabular-nums text-[#181B2C]">
+                          {formatNumber(Number(p.stock_quantity))}{' '}
+                          <span className="font-sans text-xs font-normal text-[#68708A]">
+                            {unitSymbol.toLowerCase()}
+                          </span>
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-xs text-[#68708A]">
+                          {formatDate(p.deleted_at)}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-right">
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            disabled={busyId !== null}
+                            onClick={() => setRestoreTarget(p)}
+                          >
+                            <RotateCcwIcon size={13} />
+                            {busyId === p.id ? t.common.restoring : t.common.restore}
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                ) : (
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={6} className="p-0">
+                      <EmptyState message={t.archivedTab.empty} />
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#D9DDE9] pt-4">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading || page <= 1}
+            onClick={() => {
+              setLoading(true);
+              setPage((p) => Math.max(1, p - 1));
+            }}
+          >
+            {t.common.previous}
+          </Button>
+          <span className="px-2 font-mono text-xs tabular-nums text-[#474D66]">
+            {interpolate(t.common.pageOf, {
+              page: formatNumber(page),
+              total: formatNumber(totalPages),
+            })}
+          </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading || page >= totalPages}
+            onClick={() => {
+              setLoading(true);
+              setPage((p) => p + 1);
+            }}
+          >
+            {t.common.next}
+          </Button>
+        </div>
+      </CardContent>
+
+      <AlertDialog
+        open={restoreTarget !== null}
+        onOpenChange={(open) => {
+          if (!open && busyId === null) {
+            setRestoreTarget(null);
+          }
         }}
       >
-        <input
-          aria-label={t.archivedTab.searchPlaceholder}
-          placeholder={t.archivedTab.searchPlaceholder}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <button className="btn secondary" type="submit">
-          {t.common.search}
-        </button>
-        <span className="result-count">
-          {interpolate(t.archivedTab.archivedCount, {
-            count: formatNumber(data?.total ?? 0),
-          })}
-        </span>
-      </form>
-
-      {error && (
-        <div role="alert" className="form-error">
-          {error}
-        </div>
-      )}
-      {message && (
-        <p role="status" className="hint" style={{ color: 'var(--success, #10b981)' }}>
-          {message}
-        </p>
-      )}
-      {loading && <p className="hint">{t.archivedTab.loading}</p>}
-
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>{t.common.productName}</th>
-              <th>{t.common.sku}</th>
-              <th>{t.common.category}</th>
-              <th>{t.common.stock}</th>
-              <th>{t.archivedTab.archivedAt}</th>
-              <th style={{ textAlign: 'right' }}>{t.common.action}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data?.items.map((p) => {
-              const primaryName = locale === 'vi' ? p.name : p.name_en?.trim() || p.name;
-              const secondaryName = locale === 'vi' ? p.name_en?.trim() : p.name;
-              const catName =
-                locale === 'vi' ? p.category_name : p.category_name_en?.trim() || p.category_name;
-              const unitSymbol =
-                locale === 'vi' ? p.unit_symbol : p.unit_symbol_en?.trim() || p.unit_symbol;
-
-              return (
-                <tr key={p.id}>
-                  <td>
-                    <div className="item-name">
-                      <ProductImage src={p.image_url} alt={primaryName} category={catName} size="md" />
-                      <div>
-                        <strong>{primaryName}</strong>
-                        {secondaryName && secondaryName.trim() !== primaryName.trim() && (
-                          <span className="product-subtitle">
-                            {secondaryName}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </td>
-                  <td className="mono">{p.sku}</td>
-                  <td>{catName}</td>
-                  <td>
-                    {formatNumber(Number(p.stock_quantity))} {unitSymbol.toLowerCase()}
-                  </td>
-                  <td>{formatDate(p.deleted_at)}</td>
-                  <td style={{ textAlign: 'right' }}>
-                    <button
-                      type="button"
-                      className="small-btn"
-                      disabled={busyId !== null}
-                      onClick={() => void handleRestore(p)}
-                    >
-                      {busyId === p.id ? t.common.restoring : t.common.restore}
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-            {!loading && data?.items.length === 0 && (
-              <tr>
-                <td colSpan={6} className="empty" style={{ textAlign: 'center', padding: '32px 0' }}>
-                  {t.archivedTab.empty}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <div className="filters" style={{ justifyContent: 'flex-end', marginTop: 16 }}>
-        <button
-          type="button"
-          className="small-btn"
-          disabled={loading || page <= 1}
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-        >
-          {t.common.previous}
-        </button>
-        <span className="result-count">
-          {interpolate(t.common.pageOf, {
-            page: formatNumber(page),
-            total: formatNumber(totalPages),
-          })}
-        </span>
-        <button
-          type="button"
-          className="small-btn"
-          disabled={loading || page >= totalPages}
-          onClick={() => setPage((p) => p + 1)}
-        >
-          {t.common.next}
-        </button>
-      </div>
-    </section>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t.common.restore}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {restoreTarget
+                ? interpolate(t.archivedTab.restoreConfirm, {
+                    name: targetDisplayName,
+                    sku: restoreTarget.sku,
+                  })
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={busyId !== null}>
+              {t.common.cancel}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={busyId !== null}
+              onClick={() => void confirmRestore()}
+            >
+              {busyId !== null ? t.common.restoring : t.common.confirm}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Card>
   );
 }

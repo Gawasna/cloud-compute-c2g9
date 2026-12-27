@@ -14,7 +14,10 @@ export default function Image() {
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #151828 0%, #22263d 50%, #2f3455 100%)',
+          backgroundColor: '#23204A',
+          backgroundImage:
+            'linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -22,8 +25,9 @@ export default function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: 'sans-serif',
-          color: '#ffffff',
+          color: '#F6F7FB',
           padding: '60px',
+          border: '12px solid #191736',
         }}
       >
         <div
@@ -31,28 +35,28 @@ export default function Image() {
             display: 'flex',
             alignItems: 'center',
             gap: '20px',
-            marginBottom: '32px',
+            marginBottom: '28px',
           }}
         >
           <div
             style={{
               width: '84px',
               height: '84px',
-              borderRadius: '24px',
-              background: 'linear-gradient(140deg, #6c62e6, #af8afd)',
+              borderRadius: '20px',
+              backgroundColor: '#2E2A5E',
+              border: '2px solid #433E7E',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 12px 30px rgba(108, 98, 230, 0.45)',
             }}
           >
             <svg
-              width="48"
-              height="48"
+              width="46"
+              height="46"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#ffffff"
-              strokeWidth="2.5"
+              stroke="#F6F7FB"
+              strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -68,16 +72,16 @@ export default function Image() {
               display: 'flex',
             }}
           >
-            <span>Cloud</span>
-            <span style={{ color: '#8b7cf8' }}>Stock</span>
+            <span style={{ color: '#F6F7FB' }}>Cloud</span>
+            <span style={{ color: '#C7CCF4' }}>Stock</span>
           </div>
         </div>
 
         <div
           style={{
-            fontSize: '32px',
+            fontSize: '30px',
             fontWeight: 600,
-            color: '#e2e8f0',
+            color: '#C4C8E2',
             textAlign: 'center',
             maxWidth: '900px',
             lineHeight: 1.4,
@@ -95,36 +99,39 @@ export default function Image() {
         >
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
+              backgroundColor: '#2E2A5E',
+              border: '1px solid #433E7E',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
-              color: '#cbd5e1',
+              fontWeight: 500,
+              color: '#E7E9F1',
             }}
           >
             Role-Based Access Control
           </div>
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
+              backgroundColor: '#2E2A5E',
+              border: '1px solid #433E7E',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
-              color: '#cbd5e1',
+              fontWeight: 500,
+              color: '#E7E9F1',
             }}
           >
             Real-Time Audit & Tracking
           </div>
           <div
             style={{
-              background: 'rgba(108, 98, 230, 0.25)',
-              border: '1px solid rgba(139, 124, 248, 0.4)',
+              backgroundColor: '#4C3FB8',
+              border: '1px solid #6358D4',
               borderRadius: '999px',
               padding: '10px 24px',
               fontSize: '20px',
-              color: '#c4b5fd',
+              fontWeight: 600,
+              color: '#F6F7FB',
             }}
           >
             Serverless & Edge Ready

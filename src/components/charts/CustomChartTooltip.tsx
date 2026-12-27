@@ -36,7 +36,8 @@ export default function CustomChartTooltip({
     return null;
   }
 
-  const headerTitle = title || (label !== undefined && label !== null && String(label).length > 0 ? String(label) : null);
+  const headerTitle =
+    title || (label !== undefined && label !== null && String(label).length > 0 ? String(label) : null);
 
   return (
     <div
@@ -44,10 +45,10 @@ export default function CustomChartTooltip({
         backgroundColor: 'rgba(255, 255, 255, 0.96)',
         backdropFilter: 'blur(8px)',
         border: `1px solid ${THEME_COLORS.border}`,
-        borderRadius: '10px',
-        padding: '10px 14px',
-        boxShadow: '0 10px 25px -5px rgba(21, 32, 59, 0.12), 0 4px 10px -2px rgba(21, 32, 59, 0.05)',
-        minWidth: '140px',
+        borderRadius: '8px',
+        padding: '10px 12px',
+        boxShadow: '0 8px 20px -4px rgba(24, 27, 44, 0.08), 0 2px 6px -1px rgba(24, 27, 44, 0.04)',
+        minWidth: '148px',
         fontSize: '12px',
         color: THEME_COLORS.textPrimary,
         pointerEvents: 'none',
@@ -60,16 +61,15 @@ export default function CustomChartTooltip({
             fontWeight: 600,
             fontSize: '12px',
             color: THEME_COLORS.textPrimary,
-            marginBottom: '8px',
+            marginBottom: '6px',
             paddingBottom: '6px',
-            borderBottom: `1px solid #eff0f6`,
-            letterSpacing: '-0.2px',
+            borderBottom: `1px solid ${THEME_COLORS.border}`,
           }}
         >
           {headerTitle}
         </div>
       )}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
         {payload.map((entry, index) => {
           const color = entry.color || entry.fill || THEME_COLORS.brand;
           const rawValue = entry.value ?? 0;
@@ -92,7 +92,7 @@ export default function CustomChartTooltip({
                 gap: '12px',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <span
                   style={{
                     display: 'inline-block',
@@ -107,10 +107,36 @@ export default function CustomChartTooltip({
                   {entry.name || 'Value'}
                 </span>
               </div>
-              <div style={{ fontWeight: 600, color: THEME_COLORS.textPrimary }}>
-                {displayValue} {valueSuffix ? <span style={{ fontWeight: 400, color: THEME_COLORS.textMuted, fontSize: '11px' }}>{valueSuffix}</span> : null}
+              <div
+                style={{
+                  fontWeight: 600,
+                  color: THEME_COLORS.textPrimary,
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {displayValue}
+                {valueSuffix ? (
+                  <span
+                    style={{
+                      marginLeft: '4px',
+                      fontFamily: 'inherit',
+                      fontWeight: 400,
+                      color: THEME_COLORS.textMuted,
+                      fontSize: '11px',
+                    }}
+                  >
+                    {valueSuffix}
+                  </span>
+                ) : null}
                 {percentText && (
-                  <span style={{ color: THEME_COLORS.textMuted, fontSize: '11px', fontWeight: 400 }}>
+                  <span
+                    style={{
+                      color: THEME_COLORS.textMuted,
+                      fontSize: '11px',
+                      fontWeight: 400,
+                    }}
+                  >
                     {percentText}
                   </span>
                 )}

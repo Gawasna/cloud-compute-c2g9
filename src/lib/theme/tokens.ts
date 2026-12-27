@@ -1,43 +1,65 @@
 /**
- * CloudStock Design System Tokens
+ * CloudStock Design System Tokens — Dusk Indigo & Slate Paper (P2)
  * Unified tokens for Icons, Data Visualization, and Color Semantics
  */
 
 export const THEME_COLORS = {
-  // Brand
-  brand: '#7769e8',
-  brandHover: '#6556db',
-  brandLight: '#f2eefe',
+  // Brand / Accent (Dusk Indigo)
+  brand: '#4C3FB8',
+  brandHover: '#3B3096',
+  brandLight: '#EEF0FC',
+  brandBorder: '#C7CCF4',
+  focusRing: '#6358D4',
+
+  // Showcase Surface (Dusk Indigo — /login right panel & brand anchors)
+  showcase: '#23204A',
+  showcaseText: '#F6F7FB',
+  showcaseTextSecondary: '#C4C8E2',
+  showcaseCard: '#2E2A5E',
+  showcaseCardBorder: '#433E7E',
 
   // Semantic Status
-  success: '#10b981',
-  successLight: '#eaf8f0',
-  warning: '#f59e0b',
-  warningLight: '#fff6e6',
-  danger: '#ef4444',
-  dangerLight: '#fff0ee',
+  success: '#0F766E',
+  successText: '#0F6E4A',
+  successLight: '#E8F7F0',
+  successBorder: '#B4E3CE',
+
+  warning: '#D97706',
+  warningText: '#9A5508',
+  warningLight: '#FEF6E6',
+  warningBorder: '#F6DB9E',
+
+  danger: '#DC2626',
+  dangerText: '#B91C1C',
+  dangerLight: '#FEEEEE',
+  dangerBorder: '#F8C9C9',
 
   // Charts
-  inbound: '#8673ed',
-  outbound: '#ff938d',
-  chartGrid: '#eff0f5',
-  chartAxis: '#94a3b8',
+  inbound: '#4C3FB8',
+  outbound: '#D97706',
+  chartGrid: '#D9DDE9',
+  chartAxis: '#68708A',
 
-  // Neutrals
-  textPrimary: '#1d2233',
-  textSecondary: '#64748b',
-  textMuted: '#94a3b8',
-  border: '#e8eaf2',
-  background: '#f5f6fb',
-  surface: '#ffffff',
+  // Neutrals (Slate Paper — 3-tier surfaces)
+  textPrimary: '#181B2C',
+  textSecondary: '#474D66',
+  textMuted: '#68708A',
+  border: '#D9DDE9',
+  borderStrong: '#BAC1D6',
+  background: '#F4F5F8',
+  rail: '#E7E9F1',
+  railBorder: '#CFD4E3',
+  railHover: '#DCE0EC',
+  surface: '#FFFFFF',
+  surfaceMuted: '#ECEEF5',
 } as const;
 
 export const CHART_COLORS = {
-  inbound: THEME_COLORS.inbound,
-  outbound: THEME_COLORS.outbound,
-  inStock: THEME_COLORS.success,
-  lowStock: THEME_COLORS.warning,
-  outOfStock: THEME_COLORS.danger,
+  inbound: '#4C3FB8',
+  outbound: '#D97706',
+  inStock: '#0F766E',
+  lowStock: '#D97706',
+  outOfStock: '#DC2626',
 } as const;
 
 export const ICON_DEFAULTS = {

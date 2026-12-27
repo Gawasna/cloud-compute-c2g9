@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ImageIcon, renderCategoryIcon } from './Icons';
 import { captureLooseError } from '@/lib/observability';
+import { cn } from '@/lib/utils/cn';
 
 export interface ProductImageProps {
   src?: string | null;
@@ -13,10 +14,10 @@ export interface ProductImageProps {
 }
 
 const SIZES = {
-  sm: { dimension: 32, iconSize: 16, radius: 8 },
-  md: { dimension: 38, iconSize: 18, radius: 9 },
-  lg: { dimension: 64, iconSize: 28, radius: 12 },
-  xl: { dimension: 88, iconSize: 36, radius: 14 },
+  sm: { boxClass: 'h-8 w-8', iconSize: 16 },
+  md: { boxClass: 'h-[38px] w-[38px]', iconSize: 18 },
+  lg: { boxClass: 'h-16 w-16', iconSize: 28 },
+  xl: { boxClass: 'h-[88px] w-[88px]', iconSize: 36 },
 };
 
 export default function ProductImage({
@@ -33,28 +34,15 @@ export default function ProductImage({
   const normalizedSrc = typeof src === 'string' ? src.trim() : null;
   const hasError = !normalizedSrc || erroredSrc === normalizedSrc;
 
-  const baseStyle: React.CSSProperties = {
-    width: `${config.dimension}px`,
-    height: `${config.dimension}px`,
-    borderRadius: `${config.radius}px`,
-    overflow: 'hidden',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
-    position: 'relative',
-    userSelect: 'none',
-    border: '1px solid var(--line, #e8eaf2)',
-    background: 'linear-gradient(135deg, #f8f9fd 0%, #ebeef7 100%)',
-    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-  };
+  const baseClass = cn(
+    'product-image-wrap relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-[6px] border border-[#D9DDE9] bg-[#ECEEF5] text-[#68708A] transition-colors duration-150',
+    config.boxClass,
+    className
+  );
 
   if (normalizedSrc && !hasError) {
     return (
-      <span
-        className={`product-image-wrap ${className}`.trim()}
-        style={baseStyle}
-      >
+      <span className={baseClass}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={normalizedSrc}
@@ -72,12 +60,7 @@ export default function ProductImage({
               // resilient
             }
           }}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-          }}
+          className="block h-full w-full object-cover"
         />
       </span>
     );
@@ -86,17 +69,16 @@ export default function ProductImage({
   // Fallback placeholder rendering with category icon or default image placeholder
   return (
     <span
-      className={`product-image-wrap product-placeholder ${className}`.trim()}
-      style={baseStyle}
+      className={cn(baseClass, 'product-placeholder')}
       title={alt}
       aria-label={alt}
     >
       {category ? (
-        <span style={{ color: '#7a6bcc', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span className="inline-flex items-center justify-center text-[#68708A]">
           {renderCategoryIcon(category, { size: config.iconSize })}
         </span>
       ) : (
-        <span style={{ color: 'rgba(134, 115, 237, 0.55)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+        <span className="inline-flex items-center justify-center text-[#68708A]">
           <ImageIcon size={config.iconSize} />
         </span>
       )}
