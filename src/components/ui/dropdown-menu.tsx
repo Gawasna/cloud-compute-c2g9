@@ -19,7 +19,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      'flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-[#475569] outline-none transition-colors duration-150 focus:bg-[#EFF6FF] focus:text-[#2563EB] data-[state=open]:bg-[#EFF6FF]',
+      'flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm text-[#3B5258] outline-none transition-colors duration-150 focus:bg-[#E3F1F2] focus:text-[#0F6A73] data-[state=open]:bg-[#E3F1F2]',
       inset && 'pl-8',
       className
     )}
@@ -71,7 +71,7 @@ const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm text-[#475569] outline-none transition-colors duration-150 focus:bg-[#EFF6FF] focus:text-[#2563EB] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+      'relative flex cursor-pointer select-none items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm text-[#3B5258] outline-none transition-colors duration-150 focus:bg-[#E3F1F2] focus:text-[#0F6A73] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       inset && 'pl-8',
       className
     )}
@@ -87,7 +87,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   <DropdownMenuPrimitive.CheckboxItem
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-[#475569] outline-none transition-colors duration-150 focus:bg-[#EFF6FF] focus:text-[#2563EB] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
+      'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-[#3B5258] outline-none transition-colors duration-150 focus:bg-[#E3F1F2] focus:text-[#0F6A73] data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className
     )}
     checked={checked}
@@ -95,7 +95,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <DropdownMenuPrimitive.ItemIndicator>
-        <Check className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+        <Check className="h-3.5 w-3.5 text-[#0F6A73]" aria-hidden="true" />
       </DropdownMenuPrimitive.ItemIndicator>
     </span>
     {children}

@@ -278,7 +278,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
               <span>Tiếng Việt</span>
               <span
                 className={`font-mono text-[11px] ${
-                  locale === 'vi' ? 'text-[#2563EB]' : 'text-[#64748B]'
+                  locale === 'vi' ? 'text-[#0F6A73]' : 'text-[#5E747A]'
                 }`}
               >
                 (VI)
@@ -307,7 +307,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
               <span>English</span>
               <span
                 className={`font-mono text-[11px] ${
-                  locale === 'en' ? 'text-[#2563EB]' : 'text-[#64748B]'
+                  locale === 'en' ? 'text-[#0F6A73]' : 'text-[#5E747A]'
                 }`}
               >
                 (EN)
