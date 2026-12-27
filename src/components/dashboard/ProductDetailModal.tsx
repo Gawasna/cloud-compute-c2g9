@@ -94,11 +94,7 @@ export default function ProductDetailModal({
         isOpen={isOpen}
         onClose={handleClose}
         title={product.name}
-        description={
-          product.nameOriginal && product.nameOriginal !== product.name
-            ? product.nameOriginal
-            : undefined
-        }
+        description={product.secondaryName}
         actions={
           <>
             <button
@@ -243,9 +239,9 @@ export default function ProductDetailModal({
               <h3 style={{ margin: '0 0 4px', fontSize: '16px', fontWeight: 700, color: '#1d2233' }}>
                 {product.name}
               </h3>
-              {product.nameOriginal && product.nameOriginal !== product.name && (
+              {product.secondaryName && (
                 <span style={{ fontSize: '12px', color: 'var(--muted, #7c8498)', display: 'block' }}>
-                  {product.nameOriginal}
+                  {product.secondaryName}
                 </span>
               )}
             </div>

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { UploadCloud, RefreshCw, Trash2 } from 'lucide-react';
 import { Modal, ProductImage } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
+import { generateOpaqueSku, isValidSku } from '@/lib/utils/normalize';
 import {
   processProductImage,
   uploadProductImage,
@@ -174,8 +175,8 @@ export default function ProductModal({
 
   const handleConfirm = async () => {
     const trimmedName = name.trim();
-    const trimmedNameEn = (nameAlreadyEnglish ? trimmedName : nameEn.trim()) || trimmedName;
-    const trimmedSku = sku.trim().toUpperCase();
+    const trimmedNameEn = nameAlreadyEnglish ? trimmedName : (nameEn.trim() || undefined);
+    const trimmedSku = sku.trim();
     const targetCategory = categories.find((c) => c.id === categoryId) || categories[0];
     const targetUnit = units.find((u) => u.id === unitId) || units[0];
     const numPrice = Number(price);
@@ -184,6 +185,11 @@ export default function ProductModal({
 
     if (!trimmedName || !trimmedSku || !targetCategory || !targetUnit) {
       setError(t.productModal.errRequired);
+      return;
+    }
+
+    if (!isValidSku(trimmedSku)) {
+      setError(t.productModal.errSkuFormat);
       return;
     }
 
@@ -714,12 +720,24 @@ export default function ProductModal({
 
         <label>
           {t.productModal.skuLabel}
-          <input
-            value={sku}
-            maxLength={40}
-            onChange={(e) => setSku(e.target.value)}
-            placeholder={t.productModal.skuPlaceholder}
-          />
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'stretch' }}>
+            <input
+              value={sku}
+              maxLength={8}
+              inputMode="numeric"
+              onChange={(e) => setSku(e.target.value)}
+              placeholder={t.productModal.skuPlaceholder}
+              style={{ flex: 1, minWidth: 0 }}
+            />
+            <button
+              type="button"
+              className="btn secondary"
+              onClick={() => setSku(generateOpaqueSku())}
+              style={{ padding: '0 10px', fontSize: '12px', whiteSpace: 'nowrap' }}
+            >
+              {t.productModal.generateSku}
+            </button>
+          </div>
         </label>
 
         <label>

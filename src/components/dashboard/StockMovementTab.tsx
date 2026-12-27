@@ -57,12 +57,12 @@ export default function StockMovementTab({
                 <tr key={p.id}>
                   <td>
                     <div className="item-name">
-                      <ProductImage alt={p.name} category={p.category} size="md" />
+                      <ProductImage src={p.imageUrl} alt={p.name} category={p.category} size="md" />
                       <div>
                         <strong>{p.name}</strong>
-                        {p.nameOriginal && p.nameOriginal !== p.name && (
+                        {p.secondaryName && (
                           <span className="product-subtitle">
-                            {p.nameOriginal}
+                            {p.secondaryName}
                           </span>
                         )}
                       </div>

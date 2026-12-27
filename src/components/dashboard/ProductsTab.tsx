@@ -41,6 +41,7 @@ export default function ProductsTab({
       const matchSearch = (
         (p.name || '') + ' ' +
         (p.nameOriginal || '') + ' ' +
+        (p.nameEn || '') + ' ' +
         (p.sku || '') + ' ' +
         (p.category || '')
       )
@@ -131,9 +132,9 @@ export default function ProductsTab({
                     <ProductImage src={p.imageUrl} alt={p.name} category={p.category} size="md" />
                     <div>
                       <strong>{p.name}</strong>
-                      {p.nameOriginal && p.nameOriginal !== p.name && (
+                      {p.secondaryName && (
                         <span className="product-subtitle">
-                          {p.nameOriginal}
+                          {p.secondaryName}
                         </span>
                       )}
                     </div>

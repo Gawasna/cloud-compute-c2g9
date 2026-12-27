@@ -16,6 +16,7 @@ import { AppShell, type Page, type Role, ROLE_PERMISSIONS } from '@/components/l
 import { Toast, SafeBoundary } from '@/components/ui';
 import { withClientHandler } from '@/lib/api/client-handler';
 import { captureLooseError } from '@/lib/observability';
+import { useI18n } from '@/lib/i18n';
 import UserManagement from '@/components/UserManagement';
 
 import {
@@ -48,6 +49,7 @@ const ROLE_DISPLAY_NAMES: Record<string, string> = {
 function DashboardContent({ identity }: DashboardProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale } = useI18n();
 
   const role: Role = identity.role;
   const allowedPages = ROLE_PERMISSIONS[role] || ROLE_PERMISSIONS.viewer;
@@ -67,7 +69,11 @@ function DashboardContent({ identity }: DashboardProps) {
     router.replace(query ? `?${query}` : '/', { scroll: false });
   };
 
-  const [products, setProducts] = useState<Product[]>([]);
+  const [rawProducts, setRawProducts] = useState<ApiProduct[]>([]);
+  const products = useMemo(
+    () => rawProducts.map((p) => mapProductFromApi(p, locale)),
+    [rawProducts, locale]
+  );
   const [transactions, setTransactions] = useState<MovementTx[]>([]);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [units, setUnits] = useState<ApiUnit[]>([]);
@@ -102,7 +108,7 @@ function DashboardContent({ identity }: DashboardProps) {
           : apiRequest<ApiMovement[]>('/movements?limit=100'),
       ]);
 
-      setProducts(list.items.map(mapProductFromApi));
+      setRawProducts(list.items);
       setCategories(cats);
       setUnits(measure);
       setDashboardStats(stats);
@@ -144,7 +150,7 @@ function DashboardContent({ identity }: DashboardProps) {
     ])
       .then(([list, cats, measure, stats, moves]) => {
         if (!active) return;
-        setProducts(list.items.map(mapProductFromApi));
+        setRawProducts(list.items);
         setCategories(cats);
         setUnits(measure);
         setDashboardStats(stats);

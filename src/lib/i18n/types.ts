@@ -190,12 +190,14 @@ export interface Dictionary {
     nameEnPlaceholder: string;
     skuLabel: string;
     skuPlaceholder: string;
+    generateSku: string;
     categoryLabel: string;
     unitLabel: string;
     priceLabel: string;
     initialStockLabel: string;
     thresholdLabel: string;
     errRequired: string;
+    errSkuFormat: string;
     errNumbers: string;
     errInitialStock: string;
     errSave: string;

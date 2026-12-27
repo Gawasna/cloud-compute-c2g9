@@ -20,7 +20,7 @@ type Summary = ApiDashboard['summary'];
 
 export default function ReportsTab(_props?: ReportsTabProps) {
   void _props;
-  const { t, formatCurrency, formatNumber } = useI18n();
+  const { t, locale, formatCurrency, formatNumber } = useI18n();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [alerts, setAlerts] = useState<LowStockItem[]>([]);
   const [error, setError] = useState('');
@@ -54,7 +54,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
     setDownloading(kind);
     setError('');
     try {
-      await downloadReportCsv(kind);
+      await downloadReportCsv(kind, locale);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to export CSV');
     } finally {
@@ -173,7 +173,7 @@ export default function ReportsTab(_props?: ReportsTabProps) {
                 {alerts.map((p) => (
                   <tr key={p.id}>
                     <td className="mono">{p.sku}</td>
-                    <td>{p.name}</td>
+                    <td>{locale === 'vi' ? p.name : (p.name_en?.trim() || p.name)}</td>
                     <td>{formatNumber(p.stock_quantity)}</td>
                     <td>{formatNumber(p.minimum_stock)}</td>
                     <td>{formatNumber(p.shortage)}</td>
