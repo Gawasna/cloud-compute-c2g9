@@ -67,78 +67,133 @@ function LoginForm() {
   }
 
   return (
-    <main className="auth-screen">
-      <div style={{ position: 'absolute', top: 20, right: 24, zIndex: 10 }}>
+    <main className="relative min-h-screen bg-[#F6F8FB] grid grid-cols-1 lg:grid-cols-[minmax(400px,1fr)_minmax(380px,0.95fr)]">
+      <div className="absolute top-5 right-6 z-10">
         <LanguageSwitcher />
       </div>
 
-      <section className="auth-card">
-        <div className="auth-brand">
-          <span className="auth-brand-icon">
-            <BoxesIcon size={24} />
-          </span>{' '}
-          Cloud<span>Stock</span>
-        </div>
-        <div className="auth-eyebrow">{t.login.eyebrow}</div>
-        <h1>{t.login.title}</h1>
-        <p>{t.login.welcome}</p>
-        <form onSubmit={submit}>
-          <label htmlFor="cloud-email">{t.login.email}</label>
-          <input
-            id="cloud-email"
-            type="email"
-            autoComplete="username"
-            placeholder={t.login.emailPlaceholder}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <label htmlFor="cloud-password">{t.login.password}</label>
-          <div className="auth-password">
-            <input
-              id="cloud-password"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={1}
-              placeholder={t.login.passwordPlaceholder}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? t.login.hideAria : t.login.showAria}
-              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+      <div className="flex items-center justify-center p-6 sm:p-10">
+        <section className="w-full max-w-[440px] bg-white border border-[#E6EBF2] rounded-[10px] p-8 shadow-sm">
+          <div className="flex items-center gap-3 mb-7">
+            <span
+              className="w-10 h-10 rounded-[10px] bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] inline-flex items-center justify-center shrink-0"
+              aria-hidden="true"
             >
-              {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
-            </button>
+              <BoxesIcon size={22} />
+            </span>
+            <span className="text-[22px] font-bold tracking-[-0.03em] text-[#1E293B]">
+              Cloud<span className="text-[#2563EB]">Stock</span>
+            </span>
           </div>
-          {error && (
-            <div className="auth-error" role="alert">
-              {error}
+
+          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2563EB] mb-2">
+            {t.login.eyebrow}
+          </div>
+          <h1 className="text-[24px] font-bold tracking-[-0.02em] text-[#1E293B] leading-tight mb-2">
+            {t.login.title}
+          </h1>
+          <p className="text-sm text-[#64748B] leading-relaxed mb-6">
+            {t.login.welcome}
+          </p>
+
+          <form onSubmit={submit} className="space-y-4">
+            <div>
+              <label
+                htmlFor="cloud-email"
+                className="block text-[13px] font-medium text-[#475569] mb-1.5"
+              >
+                {t.login.email}
+              </label>
+              <input
+                id="cloud-email"
+                type="email"
+                autoComplete="username"
+                placeholder={t.login.emailPlaceholder}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full h-11 px-3.5 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#1E293B] placeholder:text-[#94A3B8] transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#2563EB] focus:ring-[3px] focus:ring-[#60A5FA]/30"
+              />
             </div>
-          )}
-          <button className="auth-submit" type="submit" disabled={busy || checking}>
-            {busy ? (
-              t.login.submitting
-            ) : checking ? (
-              t.login.checking
-            ) : (
-              <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                <span>{t.login.submit}</span>
-                <ArrowRightIcon size={16} />
-              </span>
+
+            <div>
+              <label
+                htmlFor="cloud-password"
+                className="block text-[13px] font-medium text-[#475569] mb-1.5"
+              >
+                {t.login.password}
+              </label>
+              <div className="relative">
+                <input
+                  id="cloud-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  minLength={1}
+                  placeholder={t.login.passwordPlaceholder}
+                  className="w-full h-11 pl-3.5 pr-11 rounded-lg border border-[#E6EBF2] bg-white text-sm text-[#1E293B] placeholder:text-[#94A3B8] transition-[border-color,box-shadow] duration-150 focus:outline-none focus:border-[#2563EB] focus:ring-[3px] focus:ring-[#60A5FA]/30"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? t.login.hideAria : t.login.showAria}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md inline-flex items-center justify-center text-[#64748B] hover:text-[#1E293B] hover:bg-[#F8FAFC] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/50 cursor-pointer"
+                >
+                  {showPassword ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <div
+                className="bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug"
+                role="alert"
+              >
+                {error}
+              </div>
             )}
-          </button>
-        </form>
-        <div className="auth-note">{t.login.needAccount}</div>
-      </section>
-      <aside className="auth-aside">
-        <div className="auth-aside-mark">
-          <BoxesIcon size={36} />
+
+            <button
+              className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/40 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              type="submit"
+              disabled={busy || checking}
+            >
+              {busy ? (
+                t.login.submitting
+              ) : checking ? (
+                t.login.checking
+              ) : (
+                <span className="inline-flex items-center justify-center gap-1.5">
+                  <span>{t.login.submit}</span>
+                  <ArrowRightIcon size={16} />
+                </span>
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-[#E6EBF2] text-xs text-[#64748B] leading-relaxed">
+            {t.login.needAccount}
+          </div>
+        </section>
+      </div>
+
+      <aside
+        className="hidden lg:flex flex-col justify-center px-12 xl:px-16 py-12 bg-[#F1F6FD] border-l border-[#DBEAFE]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.06) 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+        }}
+      >
+        <div
+          className="w-14 h-14 rounded-xl bg-white border border-[#DBEAFE] text-[#2563EB] inline-flex items-center justify-center shadow-[0_1px_2px_rgba(37,99,235,0.08)] mb-6"
+          aria-hidden="true"
+        >
+          <BoxesIcon size={30} />
         </div>
-        <h2>
+        <h2 className="text-[30px] font-bold tracking-[-0.03em] text-[#1E293B] leading-[1.2] mb-4">
           {locale === 'vi' ? (
             <>
               Kiểm soát tồn kho chặt chẽ.
@@ -153,17 +208,22 @@ function LoginForm() {
             </>
           )}
         </h2>
-        <p>{t.login.asideDesc}</p>
-        <div className="auth-aside-features">
-          <span>
-            <CheckCircle2Icon size={16} /> {t.login.feature1}
-          </span>
-          <span>
-            <CheckCircle2Icon size={16} /> {t.login.feature2}
-          </span>
-          <span>
-            <CheckCircle2Icon size={16} /> {t.login.feature3}
-          </span>
+        <p className="text-[15px] text-[#475569] leading-relaxed max-w-[460px] mb-8">
+          {t.login.asideDesc}
+        </p>
+        <div className="flex flex-col gap-3 max-w-[460px]">
+          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
+            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
+            <span>{t.login.feature1}</span>
+          </div>
+          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
+            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
+            <span>{t.login.feature2}</span>
+          </div>
+          <div className="flex items-center gap-3 bg-white border border-[#DBEAFE] rounded-[10px] px-4 py-3 text-sm font-medium text-[#1E293B] shadow-[0_1px_2px_rgba(37,99,235,0.04)]">
+            <CheckCircle2Icon size={16} className="text-[#2563EB] shrink-0" />
+            <span>{t.login.feature3}</span>
+          </div>
         </div>
       </aside>
     </main>
