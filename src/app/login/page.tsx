@@ -8,6 +8,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   ArrowRightIcon,
+  CheckCircle2Icon,
 } from '@/components/ui/Icons';
 import { I18nProvider, useI18n, LanguageSwitcher } from '@/lib/i18n';
 
@@ -18,13 +19,12 @@ const MIMIC_CHART_BARS = [
   { inbound: 92, outbound: 42 },
   { inbound: 70, outbound: 60 },
   { inbound: 86, outbound: 52 },
-  { inbound: 62, outbound: 38 },
 ];
 
 const MIMIC_LEDGER_ROWS = [
-  { dot: 'bg-[#0F6E4A]', pillBg: 'bg-[#E8F7F0] border-[#B4E3CE]', skuWidth: 'w-28', nameWidth: 'w-36', qtyWidth: 'w-12' },
-  { dot: 'bg-[#9A5508]', pillBg: 'bg-[#FEF6E6] border-[#F6DB9E]', skuWidth: 'w-24', nameWidth: 'w-44', qtyWidth: 'w-10' },
-  { dot: 'bg-[#B91C1C]', pillBg: 'bg-[#FEEEEE] border-[#F8C9C9]', skuWidth: 'w-32', nameWidth: 'w-28', qtyWidth: 'w-8' },
+  { dot: 'bg-[#0F6E4A]', pillBg: 'bg-[#E8F7F0] border-[#B4E3CE]', skuWidth: 'w-16', qtyWidth: 'w-6' },
+  { dot: 'bg-[#9A5508]', pillBg: 'bg-[#FEF6E6] border-[#F6DB9E]', skuWidth: 'w-14', qtyWidth: 'w-5' },
+  { dot: 'bg-[#B91C1C]', pillBg: 'bg-[#FEEEEE] border-[#F8C9C9]', skuWidth: 'w-18', qtyWidth: 'w-4' },
 ];
 
 function LoginForm() {
@@ -195,133 +195,156 @@ function LoginForm() {
       </div>
 
       <aside
-        className="hidden lg:flex flex-col justify-between pt-12 xl:pt-14 pl-10 xl:pl-14 bg-[#23204A] text-[#F6F7FB] overflow-hidden"
+        className="hidden lg:flex flex-col justify-center px-12 xl:px-16 py-12 bg-[#23204A] text-[#F6F7FB] relative overflow-hidden"
         style={{
           backgroundImage:
             'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px)',
           backgroundSize: '32px 32px',
         }}
       >
-        <div className="pr-10 pb-8">
-          <h2 className="text-[28px] xl:text-[32px] font-bold tracking-tight leading-[1.18] text-[#F6F7FB]">
-            {locale === 'vi' ? 'Sổ cái tồn kho CloudStock' : 'CloudStock Inventory Ledger'}
-          </h2>
-        </div>
-
-        {/* Abstracted Cropped Mimic UI Window */}
-        <div
-          className="ml-0 -mr-16 -mb-16 min-w-[640px] flex-1 max-h-[560px] rounded-tl-[14px] bg-[#FFFFFF] border-t border-l border-white/25 shadow-2xl overflow-hidden flex flex-col"
-          aria-hidden="true"
-        >
-          {/* Thin top chrome bar */}
-          <div className="h-10 shrink-0 bg-[#F4F5F8] border-b border-[#D9DDE9] flex items-center justify-between px-4">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
-            </div>
-            <div className="h-5 w-44 rounded-md bg-white border border-[#D9DDE9]" />
-            <div className="w-6 h-6 rounded-full bg-[#EEF0FC] border border-[#C7CCF4]" />
+        <div className="max-w-[520px] w-full mx-auto flex flex-col gap-6">
+          {/* Tier 1: Headline + concise subtitle */}
+          <div>
+            <h2 className="text-[32px] xl:text-[36px] font-bold tracking-tight leading-[1.15] text-[#F6F7FB] whitespace-pre-line">
+              {t.login.asideTitle}
+            </h2>
+            <p className="mt-3 text-[15px] text-[#C4C8E2] leading-relaxed">
+              {t.login.asideDesc}
+            </p>
           </div>
 
-          {/* App body: rail + canvas */}
-          <div className="flex flex-1 min-h-[400px]">
-            {/* Narrow sidebar rail */}
-            <div className="w-[116px] shrink-0 bg-[#E7E9F1] border-r border-[#CFD4E3] p-3.5 flex flex-col gap-2.5">
-              <div className="w-7 h-7 rounded-[6px] bg-[#23204A] mb-2" />
-              <div className="h-8 rounded-[6px] bg-white border border-[#CFD4E3] border-l-[3px] border-l-[#4C3FB8] flex items-center px-2.5">
-                <div className="h-2 w-12 rounded-full bg-[#4C3FB8]/35" />
+          {/* Tier 2: Bounded Mimic UI Card */}
+          <div
+            className="w-full h-[236px] rounded-[12px] bg-[#FFFFFF] border border-white/15 shadow-2xl overflow-hidden flex flex-col"
+            aria-hidden="true"
+          >
+            {/* Thin top chrome bar */}
+            <div className="h-8 shrink-0 bg-[#F4F5F8] border-b border-[#D9DDE9] px-3 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
+                <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
+                <span className="w-2 h-2 rounded-full bg-[#CBD5E1]" />
               </div>
-              <div className="h-2.5 w-16 rounded-full bg-[#C7CEDF] ml-2 mt-1.5" />
-              <div className="h-2.5 w-14 rounded-full bg-[#C7CEDF] ml-2 mt-2" />
-              <div className="h-2.5 w-[72px] rounded-full bg-[#C7CEDF] ml-2 mt-2" />
-              <div className="h-2.5 w-12 rounded-full bg-[#C7CEDF] ml-2 mt-2" />
+              <div className="h-4 w-32 rounded bg-white border border-[#D9DDE9]" />
+              <div className="w-4 h-4 rounded-full bg-[#EEF0FC] border border-[#C7CCF4]" />
             </div>
 
-            {/* Main canvas */}
-            <div className="flex-1 bg-[#F4F5F8] p-5 flex flex-col gap-4">
-              {/* 2 KPI tiles */}
-              <div className="grid grid-cols-2 gap-3.5">
-                <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div className="h-2 w-16 rounded bg-[#D9DDE9]" />
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#E8F7F0] border border-[#B4E3CE]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F6E4A]" />
-                    </span>
-                  </div>
-                  <div className="text-[26px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
-                    1,248
-                  </div>
+            {/* App body: rail + canvas */}
+            <div className="flex flex-1 min-h-0">
+              {/* Narrow sidebar rail */}
+              <div className="w-[88px] shrink-0 bg-[#E7E9F1] border-r border-[#CFD4E3] p-2.5 flex flex-col gap-2">
+                <div className="w-5 h-5 rounded-[4px] bg-[#23204A] mb-1" />
+                <div className="h-6 rounded-[5px] bg-white border border-[#CFD4E3] border-l-[3px] border-l-[#4C3FB8] flex items-center px-2">
+                  <div className="h-1.5 w-10 rounded-full bg-[#4C3FB8]/40" />
                 </div>
-
-                <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div className="h-2 w-16 rounded bg-[#D9DDE9]" />
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FEF6E6] border border-[#F6DB9E]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#9A5508]" />
-                    </span>
-                  </div>
-                  <div className="text-[26px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
-                    14
-                  </div>
-                </div>
+                <div className="h-1.5 w-11 rounded-full bg-[#C7CEDF] ml-1.5" />
+                <div className="h-1.5 w-9 rounded-full bg-[#C7CEDF] ml-1.5" />
+                <div className="h-1.5 w-12 rounded-full bg-[#C7CEDF] ml-1.5" />
               </div>
 
-              {/* Inbound / Outbound bar-chart card */}
-              <div className="rounded-[8px] border border-[#D9DDE9] bg-white p-4">
-                <div className="flex items-center justify-between mb-3.5">
-                  <div className="h-2.5 w-28 rounded bg-[#D9DDE9]" />
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-[#4C3FB8]" />
-                    <span className="w-2 h-2 rounded-full bg-[#D97706]" />
-                  </div>
-                </div>
-                <div
-                  className="h-[132px] flex items-end justify-between gap-4 px-2 pt-2"
-                  style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(to top, #ECEEF5 0, #ECEEF5 1px, transparent 1px, transparent 33px)',
-                  }}
-                >
-                  {MIMIC_CHART_BARS.map((pair, idx) => (
-                    <div key={idx} className="flex-1 h-full flex items-end justify-center gap-1.5">
-                      <div
-                        className="w-3.5 rounded-t-[3px] bg-[#4C3FB8]"
-                        style={{ height: `${pair.inbound}%` }}
-                      />
-                      <div
-                        className="w-3.5 rounded-t-[3px] bg-[#D97706]"
-                        style={{ height: `${pair.outbound}%` }}
-                      />
+              {/* Main canvas */}
+              <div className="flex-1 bg-[#F4F5F8] p-2.5 flex flex-col gap-2 min-w-0 overflow-hidden">
+                {/* 2 compact KPI tiles */}
+                <div className="grid grid-cols-2 gap-2 shrink-0">
+                  <div className="rounded-[6px] border border-[#D9DDE9] bg-white px-2.5 py-2">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <div className="h-1.5 w-12 rounded bg-[#D9DDE9]" />
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#E8F7F0] border border-[#B4E3CE]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0F6E4A]" />
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <div className="text-[18px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
+                      1,248
+                    </div>
+                  </div>
 
-              {/* Simplified ledger rows card */}
-              <div className="rounded-[8px] border border-[#D9DDE9] bg-white overflow-hidden">
-                <div className="h-7 bg-[#ECEEF5] border-b border-[#D9DDE9] px-4 flex items-center justify-between">
-                  <div className="h-2 w-20 rounded bg-[#CFD4E3]" />
-                  <div className="h-2 w-12 rounded bg-[#CFD4E3]" />
+                  <div className="rounded-[6px] border border-[#D9DDE9] bg-white px-2.5 py-2">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <div className="h-1.5 w-12 rounded bg-[#D9DDE9]" />
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#FEF6E6] border border-[#F6DB9E]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#9A5508]" />
+                      </span>
+                    </div>
+                    <div className="text-[18px] leading-none font-mono font-bold text-[#181B2C] tabular-nums">
+                      14
+                    </div>
+                  </div>
                 </div>
-                <div className="divide-y divide-[#D9DDE9]">
-                  {MIMIC_LEDGER_ROWS.map((row, idx) => (
-                    <div key={idx} className="h-11 px-4 flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`inline-flex items-center justify-center px-2 py-1 rounded-full border ${row.pillBg}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${row.dot}`} />
-                        </span>
-                        <div className={`h-2.5 ${row.skuWidth} rounded bg-[#CFD4E3]`} />
-                        <div className={`h-2 ${row.nameWidth} rounded bg-[#ECEEF5]`} />
+
+                {/* Bottom row: Bar chart + Ledger status rows */}
+                <div className="grid grid-cols-[1.35fr_1fr] gap-2 flex-1 min-h-0">
+                  {/* Bar chart sub-card */}
+                  <div className="rounded-[6px] border border-[#D9DDE9] bg-white p-2.5 flex flex-col min-h-0">
+                    <div className="flex items-center justify-between mb-1.5 shrink-0">
+                      <div className="h-1.5 w-16 rounded bg-[#D9DDE9]" />
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#4C3FB8]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" />
                       </div>
-                      <div className={`h-2.5 ${row.qtyWidth} rounded bg-[#D9DDE9]`} />
                     </div>
-                  ))}
+                    <div
+                      className="flex-1 min-h-0 flex items-end justify-between gap-2 px-1 pt-2"
+                      style={{
+                        backgroundImage:
+                          'repeating-linear-gradient(to top, #ECEEF5 0, #ECEEF5 1px, transparent 1px, transparent 22px)',
+                      }}
+                    >
+                      {MIMIC_CHART_BARS.map((pair, idx) => (
+                        <div key={idx} className="flex-1 h-full flex items-end justify-center gap-1">
+                          <div
+                            className="w-2 rounded-t-[2px] bg-[#4C3FB8]"
+                            style={{ height: `${pair.inbound}%` }}
+                          />
+                          <div
+                            className="w-2 rounded-t-[2px] bg-[#D97706]"
+                            style={{ height: `${pair.outbound}%` }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Ledger status rows sub-card */}
+                  <div className="rounded-[6px] border border-[#D9DDE9] bg-white overflow-hidden flex flex-col min-h-0">
+                    <div className="h-5 shrink-0 bg-[#ECEEF5] border-b border-[#D9DDE9] px-2 flex items-center justify-between">
+                      <div className="h-1.5 w-12 rounded bg-[#CFD4E3]" />
+                      <div className="h-1.5 w-6 rounded bg-[#CFD4E3]" />
+                    </div>
+                    <div className="flex flex-1 flex-col min-h-0">
+                      {MIMIC_LEDGER_ROWS.map((row, idx) => (
+                        <div
+                          key={idx}
+                          className="flex-1 flex items-center justify-between px-2 border-b last:border-b-0 border-[#ECEEF5]"
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded-full border ${row.pillBg}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${row.dot}`} />
+                            </span>
+                            <div className={`h-1.5 ${row.skuWidth} rounded bg-[#CFD4E3]`} />
+                          </div>
+                          <div className={`h-1.5 ${row.qtyWidth} rounded bg-[#D9DDE9] shrink-0`} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Tier 3: 3 Capability Pills */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {[t.login.feature1, t.login.feature2, t.login.feature3].map((feature) => (
+              <span
+                key={feature}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#433E7E] bg-[#2E2A5E]/80 px-3 py-1.5 text-xs font-medium text-[#E4E7F5]"
+              >
+                <CheckCircle2Icon size={14} className="text-[#9FA8FF] shrink-0" />
+                <span>{feature}</span>
+              </span>
+            ))}
           </div>
         </div>
       </aside>
