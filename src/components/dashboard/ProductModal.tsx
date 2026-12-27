@@ -34,7 +34,7 @@ export interface ProductModalProps {
 }
 
 const SELECT_CLASS =
-  'h-9 w-full rounded-md border border-[#E6EBF2] bg-white px-3 text-sm text-[#1E293B] transition-colors duration-150 hover:border-[#CBD5E1] focus-visible:border-[#60A5FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]';
+  'h-9 w-full rounded-md border border-[#CDD9DC] bg-white px-3 text-sm text-[#13262A] transition-colors duration-150 hover:border-[#A7BCC2] focus-visible:border-[#148590] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590]';
 
 export default function ProductModal({
   isOpen,
@@ -329,21 +329,21 @@ export default function ProductModal({
 
         {/* Dynamic Image Upload & Preview Interactive Box */}
         {isProcessingImage ? (
-          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#BFDBFE] bg-[#EFF6FF] px-4 py-5">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#BFDBFE] border-t-[#2563EB]" />
-            <span className="text-[13px] font-semibold text-[#1E293B]">
+          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#A9D2D6] bg-[#E3F1F2] px-4 py-5">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#A9D2D6] border-t-[#0F6A73]" />
+            <span className="text-[13px] font-semibold text-[#13262A]">
               {locale === 'vi'
                 ? 'Đang tiền xử lý & tối ưu hoá WebP...'
                 : 'Pre-processing & optimizing WebP image...'}
             </span>
-            <span className="text-[11px] text-[#64748B]">
+            <span className="text-[11px] text-[#5E747A]">
               {locale === 'vi'
                 ? 'Đang nén client-side bằng HTML5 Canvas...'
                 : 'Compressing client-side via HTML5 Canvas...'}
             </span>
           </div>
         ) : processedImage ? (
-          <div className="sm:col-span-2 flex flex-wrap items-center gap-3.5 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF]/60 p-3">
+          <div className="sm:col-span-2 flex flex-wrap items-center gap-3.5 rounded-lg border border-[#A9D2D6] bg-[#E3F1F2]/60 p-3">
             <ProductImage
               src={processedImage.previewUrl}
               alt={name || editProduct?.name || 'Product'}
@@ -352,22 +352,22 @@ export default function ProductModal({
             />
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="text-[13px] font-semibold text-[#1E293B]">
+                <span className="text-[13px] font-semibold text-[#13262A]">
                   {locale === 'vi' ? 'Ảnh đã xử lý' : 'Optimized Image'}
                 </span>
                 <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold tracking-wide">
                   WEBP
                 </Badge>
-                <span className="font-mono tabular-nums text-[11px] text-[#64748B]">
+                <span className="font-mono tabular-nums text-[11px] text-[#5E747A]">
                   {processedImage.width} × {processedImage.height}px
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
-                <span className="text-[#64748B]">
+                <span className="text-[#5E747A]">
                   {formatFileSize(processedImage.originalSize)}
                 </span>
-                <span className="text-[#64748B]">→</span>
-                <span className="font-semibold text-[#047857]">
+                <span className="text-[#5E747A]">→</span>
+                <span className="font-semibold text-[#0F6E4A]">
                   {formatFileSize(processedImage.compressedSize)}
                 </span>
                 <Badge variant="success" className="px-1.5 py-0 text-[10px] font-mono tabular-nums">
@@ -399,7 +399,7 @@ export default function ProductModal({
             </div>
           </div>
         ) : existingImageUrl ? (
-          <div className="sm:col-span-2 flex items-center gap-3.5 rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] p-3">
+          <div className="sm:col-span-2 flex items-center gap-3.5 rounded-lg border border-[#CDD9DC] bg-[#E8EFF1] p-3">
             <ProductImage
               src={existingImageUrl}
               alt={name || editProduct?.name || 'Product'}
@@ -407,10 +407,10 @@ export default function ProductModal({
               size="lg"
             />
             <div className="min-w-0 flex-1">
-              <div className="mb-0.5 text-[13px] font-semibold text-[#1E293B]">
+              <div className="mb-0.5 text-[13px] font-semibold text-[#13262A]">
                 {locale === 'vi' ? 'Ảnh sản phẩm hiện tại' : 'Current Product Image'}
               </div>
-              <span className="block break-all font-mono text-[11px] text-[#64748B]">
+              <span className="block break-all font-mono text-[11px] text-[#5E747A]">
                 {existingImageUrl}
               </span>
             </div>
@@ -446,29 +446,29 @@ export default function ProductModal({
             onClick={() => fileInputRef.current?.click()}
             className={`sm:col-span-2 flex cursor-pointer items-center gap-3.5 rounded-lg border border-dashed px-4 py-3.5 transition-colors duration-150 ${
               isDragging
-                ? 'border-[#2563EB] bg-[#EFF6FF]'
-                : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#2563EB]/60 hover:bg-[#EFF6FF]/40'
+                ? 'border-[#0F6A73] bg-[#E3F1F2]'
+                : 'border-[#A7BCC2] bg-[#E8EFF1] hover:border-[#0F6A73]/60 hover:bg-[#E3F1F2]/40'
             }`}
           >
             <div
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ${
                 isDragging
-                  ? 'border-[#BFDBFE] bg-white text-[#2563EB]'
-                  : 'border-[#E6EBF2] bg-white text-[#2563EB]'
+                  ? 'border-[#A9D2D6] bg-white text-[#0F6A73]'
+                  : 'border-[#CDD9DC] bg-white text-[#0F6A73]'
               }`}
             >
               <UploadCloud size={20} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[13px] font-semibold text-[#1E293B]">
+                <span className="text-[13px] font-semibold text-[#13262A]">
                   {locale === 'vi' ? 'Tải lên ảnh sản phẩm' : 'Upload Product Image'}
                 </span>
-                <span className="text-[11px] font-medium text-[#2563EB]">
+                <span className="text-[11px] font-medium text-[#0F6A73]">
                   {locale === 'vi' ? '(Nhấp hoặc kéo thả)' : '(Click or drag & drop)'}
                 </span>
               </div>
-              <span className="mt-0.5 block text-[11px] text-[#64748B]">
+              <span className="mt-0.5 block text-[11px] text-[#5E747A]">
                 {locale === 'vi'
                   ? 'Hỗ trợ JPEG, PNG, WebP (Tối đa 10MB - Tự động nén WebP max 800px)'
                   : 'Supports JPEG, PNG, WebP (Max 10MB - Auto WebP 800px)'}
@@ -478,12 +478,12 @@ export default function ProductModal({
         )}
 
         {imageError && (
-          <div className="sm:col-span-2 rounded-md border border-[#FEE2E2] bg-[#FEF2F2] px-3 py-2 text-xs text-[#DC2626]">
+          <div className="sm:col-span-2 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3 py-2 text-xs text-[#B91C1C]">
             {imageError}
           </div>
         )}
 
-        <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.nameLabel}</span>
           <Input
             value={name}
@@ -498,16 +498,16 @@ export default function ProductModal({
         </label>
 
         <div className="sm:col-span-2 py-0.5">
-          <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#1E293B]">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#13262A]">
             <input
               type="checkbox"
               checked={nameAlreadyEnglish}
               onChange={(e) => toggleNameAlreadyEnglish(e.target.checked)}
-              className="h-4 w-4 shrink-0 rounded border-[#CBD5E1] accent-[#2563EB]"
+              className="h-4 w-4 shrink-0 rounded border-[#A7BCC2] accent-[#0F6A73]"
             />
             <span>{t.productModal.alreadyEnglish}</span>
           </label>
-          <p className="ml-6 mt-1 text-xs text-[#64748B]">
+          <p className="ml-6 mt-1 text-xs text-[#5E747A]">
             {nameAlreadyEnglish
               ? t.productModal.alreadyEnglishHint
               : t.productModal.needEnglishHint}
@@ -515,7 +515,7 @@ export default function ProductModal({
         </div>
 
         {!nameAlreadyEnglish && (
-          <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+          <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
             <span>{t.productModal.nameEnLabel}</span>
             <Input
               value={nameEn}
@@ -526,7 +526,7 @@ export default function ProductModal({
           </label>
         )}
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.skuLabel}</span>
           <div className="flex items-stretch gap-1.5">
             <Input
@@ -549,7 +549,7 @@ export default function ProductModal({
           </div>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.categoryLabel}</span>
           <select
             value={categoryId}
@@ -567,7 +567,7 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.unitLabel}</span>
           <select
             value={unitId}
@@ -586,7 +586,7 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.priceLabel}</span>
           <Input
             type="number"
@@ -597,7 +597,7 @@ export default function ProductModal({
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.initialStockLabel}</span>
           <Input
             type="number"
@@ -609,7 +609,7 @@ export default function ProductModal({
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#475569]">
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#3B5258]">
           <span>{t.productModal.thresholdLabel}</span>
           <Input
             type="number"
@@ -622,15 +622,15 @@ export default function ProductModal({
       </div>
 
       {saving && statusText && (
-        <div className="mt-3 flex items-center gap-2 rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2 text-[13px] text-[#2563EB]">
-          <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#BFDBFE] border-t-[#2563EB]" />
+        <div className="mt-3 flex items-center gap-2 rounded-md border border-[#A9D2D6] bg-[#E3F1F2] px-3 py-2 text-[13px] text-[#0F6A73]">
+          <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#A9D2D6] border-t-[#0F6A73]" />
           <span>{statusText}</span>
         </div>
       )}
 
       {error && (
         <div
-          className="mt-3 rounded-md border border-[#FEE2E2] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#DC2626]"
+          className="mt-3 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3 py-2 text-xs font-medium text-[#B91C1C]"
           role="alert"
         >
           {error}

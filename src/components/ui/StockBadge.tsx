@@ -26,15 +26,15 @@ export function getStockStatus(stock: number, minimum: number, lang: 'en' | 'vi'
 }
 
 const VARIANT_STYLES: Record<'danger' | 'warning' | 'success', string> = {
-  danger: 'bg-[#FEF2F2] text-[#DC2626] border border-[#FEE2E2]',
-  warning: 'bg-[#FFFBEB] text-[#B45309] border border-[#FEF3C7]',
-  success: 'bg-[#ECFDF5] text-[#047857] border border-[#D1FAE5]',
+  danger: 'bg-[#FEEEEE] text-[#B91C1C] border border-[#F8C9C9]',
+  warning: 'bg-[#FEF6E6] text-[#9A5508] border border-[#F6DB9E]',
+  success: 'bg-[#E8F7F0] text-[#0F6E4A] border border-[#B4E3CE]',
 };
 
 const DOT_STYLES: Record<'danger' | 'warning' | 'success', string> = {
-  danger: 'bg-[#DC2626]',
-  warning: 'bg-[#F59E0B]',
-  success: 'bg-[#10B981]',
+  danger: 'bg-[#B91C1C]',
+  warning: 'bg-[#9A5508]',
+  success: 'bg-[#0F6E4A]',
 };
 
 export default function StockBadge({ stock, minimum, lang, className = '' }: StockBadgeProps) {

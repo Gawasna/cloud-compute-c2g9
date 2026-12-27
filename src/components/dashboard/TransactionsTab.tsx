@@ -32,7 +32,7 @@ export default function TransactionsTab({
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="border-b border-[#E6EBF2] pb-4">
+      <CardHeader className="border-b border-[#CDD9DC] pb-4">
         <CardTitle>{t.transactionsTab.title}</CardTitle>
         <CardDescription>{t.transactionsTab.desc}</CardDescription>
       </CardHeader>
@@ -40,7 +40,7 @@ export default function TransactionsTab({
       <CardContent className="p-0">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-[#F8FAFC]">
+            <TableRow className="hover:bg-[#E8EFF1]">
               <TableHead>{t.common.timestamp}</TableHead>
               <TableHead>{t.common.ticketId}</TableHead>
               <TableHead>{t.common.type}</TableHead>
@@ -55,10 +55,10 @@ export default function TransactionsTab({
               const isInbound = tItem.type === 'IN';
               return (
                 <TableRow key={tItem.id}>
-                  <TableCell className="whitespace-nowrap tabular-nums text-[#64748B]">
+                  <TableCell className="whitespace-nowrap tabular-nums text-[#5E747A]">
                     {formatDate(tItem.date)}
                   </TableCell>
-                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#475569] whitespace-nowrap">
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#3B5258] whitespace-nowrap">
                     {tItem.id.slice(0, 8)}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
@@ -66,28 +66,28 @@ export default function TransactionsTab({
                       variant={isInbound ? 'success' : 'warning'}
                       className={
                         isInbound
-                          ? 'border-[#D1FAE5] bg-[#ECFDF5] text-[#047857]'
-                          : 'border-[#FEF3C7] bg-[#FFFBEB] text-[#B45309]'
+                          ? 'border-[#B4E3CE] bg-[#E8F7F0] text-[#0F6E4A]'
+                          : 'border-[#F6DB9E] bg-[#FEF6E6] text-[#9A5508]'
                       }
                     >
                       {isInbound ? t.common.inbound : t.common.outbound}
                     </Badge>
                   </TableCell>
-                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#1E293B] whitespace-nowrap">
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#13262A] whitespace-nowrap">
                     {tItem.sku}
                   </TableCell>
                   <TableCell
                     className={`text-right font-mono tabular-nums font-medium whitespace-nowrap ${
-                      isInbound ? 'text-[#047857]' : 'text-[#B45309]'
+                      isInbound ? 'text-[#0F6E4A]' : 'text-[#9A5508]'
                     }`}
                   >
                     {isInbound ? '+' : '-'}
                     {formatNumber(tItem.quantity)}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-[#475569]">
+                  <TableCell className="whitespace-nowrap text-[#3B5258]">
                     {tItem.actor}
                   </TableCell>
-                  <TableCell className="max-w-[260px] truncate text-[#64748B]">
+                  <TableCell className="max-w-[260px] truncate text-[#5E747A]">
                     {tItem.note || '—'}
                   </TableCell>
                 </TableRow>
