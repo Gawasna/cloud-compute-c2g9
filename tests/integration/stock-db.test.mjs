@@ -63,7 +63,7 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
   });
 
   it("RACE: 25 parallel OUT(1) on stock=10 → exactly 10 succeed, stock ends at 0, never negative", async () => {
-    const pid = await newProduct("RACE-1", 10);
+    const pid = await newProduct("10000001", 10);
     const results = await Promise.allSettled(Array.from({ length: 25 }, () => move(pid, "OUT", 1)));
     const ok = results.filter((r) => r.status === "fulfilled");
     const rejected = results.filter((r) => r.status === "rejected");
@@ -78,7 +78,7 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
   });
 
   it("RACE: mixed parallel IN/OUT keeps ledger and stock consistent", async () => {
-    const pid = await newProduct("RACE-2", 50);
+    const pid = await newProduct("10000002", 50);
     const ops = Array.from({ length: 60 }, (_, i) => [i % 3 === 0 ? "IN" : "OUT", (i % 4) + 1]);
     const results = await Promise.allSettled(ops.map(([t, q]) => move(pid, t, q)));
     const accepted = ops.filter((_, i) => results[i].status === "fulfilled");
@@ -92,44 +92,46 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
   });
 
   it("failed movement rolls back: no stock change and no ledger row", async () => {
-    const pid = await newProduct("ROLL-1", 2);
+    const pid = await newProduct("10000003", 2);
     await assert.rejects(move(pid, "OUT", 3), (e) => e.statusCode === 400);
     assert.equal((await admin.query("select stock_quantity from public.products where id=$1", [pid])).rows[0].stock_quantity, 2);
     assert.equal((await admin.query("select count(*)::int n from public.stock_movements where product_id=$1", [pid])).rows[0].n, 0);
   });
 
   it("soft-deleted product cannot be moved (404)", async () => {
-    const pid = await newProduct("DEL-1", 5);
+    const pid = await newProduct("10000004", 5);
     await admin.query("update public.products set deleted_at=now() where id=$1", [pid]);
     await assert.rejects(move(pid, "IN", 1), (e) => e.statusCode === 404);
   });
 
   it("SKU can be re-used after soft delete, but not by two ACTIVE products (partial unique index)", async () => {
-    const a = await newProduct("SKU-REUSE", 0);
-    await assert.rejects(newProduct("SKU-REUSE", 0), (e) => e.code === "23505");
+    const a = await newProduct("10000005", 0);
+    await assert.rejects(newProduct("10000005", 0), (e) => e.code === "23505");
     await admin.query("update public.products set deleted_at=now() where id=$1", [a]);
-    const b = await newProduct("SKU-REUSE", 0);
+    const b = await newProduct("10000005", 0);
     assert.notEqual(a, b);
   });
 
   it("stock_movements is append-only (UPDATE and DELETE are rejected)", async () => {
-    const pid = await newProduct("LEDGER-1", 3);
+    const pid = await newProduct("10000006", 3);
     await move(pid, "IN", 1);
     await assert.rejects(admin.query("update public.stock_movements set quantity=999 where product_id=$1", [pid]), /append-only/);
     await assert.rejects(admin.query("delete from public.stock_movements where product_id=$1", [pid]), /append-only/);
   });
 
-  it("database CHECK constraints reject negative stock and non-positive quantities even if app code is bypassed", async () => {
-    const pid = await newProduct("CHK-1", 1);
+  it("database CHECK constraints reject negative stock, non-positive quantities, and non-opaque SKUs", async () => {
+    const pid = await newProduct("10000007", 1);
     await assert.rejects(admin.query("update public.products set stock_quantity=-1 where id=$1", [pid]), (e) => e.code === "23514");
     await assert.rejects(
       admin.query("insert into public.stock_movements(product_id,type,quantity,balance_after,performed_by) values($1,'IN',0,1,$2)", [pid, USER]),
       (e) => e.code === "23514"
     );
+    await assert.rejects(newProduct("ELE-001", 0), (e) => e.code === "23514");
+    await assert.rejects(newProduct("IP18", 0), (e) => e.code === "23514");
   });
 
   it("updated_at trigger advances on update", async () => {
-    const pid = await newProduct("UPD-1", 0);
+    const pid = await newProduct("10000008", 0);
     const before = (await admin.query("select updated_at from public.products where id=$1", [pid])).rows[0].updated_at;
     await new Promise((r) => setTimeout(r, 15));
     await admin.query("update public.products set minimum_stock=9 where id=$1", [pid]);
@@ -138,8 +140,8 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
   });
 
   it("search: '%' and '_' are matched literally, not as wildcards", async () => {
-    await newProduct("LIKE-A", 0, { name: "Giảm giá 100% hôm nay" });
-    await newProduct("LIKE-B", 0, { name: "Bút bi xanh" });
+    await newProduct("10000009", 0, { name: "Giảm giá 100% hôm nay" });
+    await newProduct("10000010", 0, { name: "Bút bi xanh" });
     const search = async (term) =>
       (await admin.query("select name from public.products where deleted_at is null and (name ilike $1 or sku ilike $1)", [toSearchPattern(term)])).rows.map((r) => r.name);
     assert.deepEqual(await search("%"), ["Giảm giá 100% hôm nay"]);
