@@ -1,71 +1,52 @@
 #!/usr/bin/env node
 /**
  * Automated CLI Setup Script for Sentry Internal Integration & Alert Rules
- * 
+ *
  * Usage:
- *   node scripts/ops/setup-sentry-integration.mjs [--token <sentry_user_or_admin_token>]
- * 
- * Required Token Scopes:
- *   - org:admin (or org:write) -> To create / manage Internal Integrations (Sentry Apps)
- *   - alerts:write (or project:admin) -> To create / manage Project Alert Rules
+ *   node --env-file=.env.local scripts/ops/setup-sentry-integration.mjs [--token <sentry_admin_token>] [--webhook-url <url>]
+ *
+ * Required Environment Variables (or CLI flags):
+ *   - SENTRY_MOD_TOKEN / SENTRY_ADMIN_TOKEN / SENTRY_AUTH_TOKEN (org:admin + alerts:write)
+ *   - SENTRY_WEBHOOK_URL (full webhook URL including secret query token if used)
  */
-
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
-
-function loadEnvToken() {
-  const envPath = resolve(process.cwd(), ".env.local");
-  let foundMod = "";
-  let foundAdmin = "";
-  let foundAuth = "";
-
-  if (existsSync(envPath)) {
-    const content = readFileSync(envPath, "utf8");
-    for (const line of content.split("\n")) {
-      const trimmed = line.trim();
-      if (trimmed.startsWith("SENTRY_MOD_TOKEN=")) {
-        foundMod = trimmed.replace("SENTRY_MOD_TOKEN=", "").trim();
-      } else if (trimmed.startsWith("SENTRY_ADMIN_TOKEN=")) {
-        foundAdmin = trimmed.replace("SENTRY_ADMIN_TOKEN=", "").trim();
-      } else if (trimmed.startsWith("SENTRY_AUTH_TOKEN=")) {
-        foundAuth = trimmed.replace("SENTRY_AUTH_TOKEN=", "").trim();
-      }
-    }
-  }
-
-  return (
-    process.env.SENTRY_MOD_TOKEN ||
-    foundMod ||
-    process.env.SENTRY_ADMIN_TOKEN ||
-    foundAdmin ||
-    process.env.SENTRY_AUTH_TOKEN ||
-    foundAuth
-  );
-}
 
 const args = process.argv.slice(2);
 let token = "";
+let webhookUrlArg = "";
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--token" && args[i + 1]) {
     token = args[i + 1].trim();
+    i++;
+  } else if (args[i] === "--webhook-url" && args[i + 1]) {
+    webhookUrlArg = args[i + 1].trim();
     i++;
   }
 }
 
 if (!token) {
-  token = loadEnvToken();
+  token =
+    process.env.SENTRY_MOD_TOKEN ||
+    process.env.SENTRY_ADMIN_TOKEN ||
+    process.env.SENTRY_AUTH_TOKEN ||
+    "";
 }
 
 if (!token) {
   console.error("Error: Missing Sentry Auth Token.");
-  console.error("Please supply via --token <token> or define SENTRY_ADMIN_TOKEN in .env.local.");
+  console.error("Supply via --token <token> or set SENTRY_ADMIN_TOKEN in your environment (e.g. node --env-file=.env.local).");
   process.exit(1);
 }
 
 const ORG_SLUG = process.env.SENTRY_ORG || "gawasu";
 const PROJECT_SLUG = process.env.SENTRY_PROJECT || "cloudstock";
-const WEBHOOK_URL =
-  "https://cc-cloud-watchdog.hunglepy05.workers.dev/api/sentry-webhook?token=sentry_wh_c2g9_7a8b9c0d1e2f3a4b";
+const WEBHOOK_URL = webhookUrlArg || process.env.SENTRY_WEBHOOK_URL || "";
+
+if (!WEBHOOK_URL) {
+  console.error("Error: Missing Sentry Webhook URL.");
+  console.error("Supply via --webhook-url <url> or set SENTRY_WEBHOOK_URL in your environment.");
+  process.exit(1);
+}
+
 
 async function requestSentry(endpoint, options = {}) {
   const url = `https://sentry.io/api/0${endpoint}`;

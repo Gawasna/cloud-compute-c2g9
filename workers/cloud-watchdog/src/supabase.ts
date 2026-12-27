@@ -116,7 +116,7 @@ export function formatSupabaseWebhookAlert(payload: SupabaseWebhookPayload): str
 export async function evaluateSupabaseLatency(
   latencyMs: number,
   dbStatus: string | undefined,
-  kv?: { get: (k: string, t?: any) => Promise<any>; put: (k: string, v: string) => Promise<void> } | null,
+  kv?: { get: (k: string, t: "json") => Promise<unknown>; put: (k: string, v: string) => Promise<void> } | null,
   thresholdMs: number = 2500,
   recoveryThresholdMs: number = 1000
 ): Promise<SupabaseLatencyResult> {
@@ -254,7 +254,7 @@ export async function handleSupabaseWebhook(
   // Rate limit: 1 alert / 10 phút (TTL 600s) per-table and per-action
   const kv = env.WATCHDOG_KV as
     | {
-        get: (k: string, t?: any) => Promise<any>;
+        get: (k: string) => Promise<unknown>;
         put: (k: string, v: string, opts?: { expirationTtl?: number }) => Promise<void>;
       }
     | undefined;

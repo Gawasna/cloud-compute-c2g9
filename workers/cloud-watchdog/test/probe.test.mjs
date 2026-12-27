@@ -163,14 +163,14 @@ describe("Cloud Watchdog Worker Probe & Notifier Tests", () => {
 
     // Mock target endpoint returning 200 with DB disconnected, and Telegram API
     globalThis.fetch = async (url, options) => {
-      const urlStr = String(url);
-      if (urlStr.includes("api/health")) {
+      const parsedUrl = new URL(String(url));
+      if (parsedUrl.pathname.endsWith("/api/health")) {
         return new Response(
           JSON.stringify({ status: "degraded", database: { status: "disconnected" } }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       }
-      if (urlStr.includes("api.telegram.org")) {
+      if (parsedUrl.hostname === "api.telegram.org") {
         dispatchedMessages.push(JSON.parse(String(options.body)));
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
@@ -201,14 +201,14 @@ describe("Cloud Watchdog Worker Probe & Notifier Tests", () => {
     const dispatchedMessages = [];
 
     globalThis.fetch = async (url, options) => {
-      const urlStr = String(url);
-      if (urlStr.includes("api/health")) {
+      const parsedUrl = new URL(String(url));
+      if (parsedUrl.pathname.endsWith("/api/health")) {
         return new Response(
           JSON.stringify({ status: "error", database: { status: "disconnected" } }),
           { status: 503, headers: { "Content-Type": "application/json" } }
         );
       }
-      if (urlStr.includes("api.telegram.org")) {
+      if (parsedUrl.hostname === "api.telegram.org") {
         dispatchedMessages.push(JSON.parse(String(options.body)));
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }
@@ -237,14 +237,14 @@ describe("Cloud Watchdog Worker Probe & Notifier Tests", () => {
     const dispatchedMessages = [];
 
     globalThis.fetch = async (url, options) => {
-      const urlStr = String(url);
-      if (urlStr.includes("api/health")) {
+      const parsedUrl = new URL(String(url));
+      if (parsedUrl.pathname.endsWith("/api/health")) {
         return new Response(
           JSON.stringify({ status: "healthy", database: { status: "connected" } }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       }
-      if (urlStr.includes("api.telegram.org")) {
+      if (parsedUrl.hostname === "api.telegram.org") {
         dispatchedMessages.push(JSON.parse(String(options.body)));
         return new Response(JSON.stringify({ ok: true }), { status: 200 });
       }

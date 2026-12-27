@@ -58,8 +58,10 @@ export function getBugsinkIssueUrl(issueId: string | number): string {
 }
 
 export interface SimpleKV {
-  get: (key: string, type?: any) => Promise<any>;
-  put: (key: string, value: string, options?: { expirationTtl?: number }) => Promise<void>;
+  get(key: string): Promise<string | null>;
+  get(key: string, type: "text"): Promise<string | null>;
+  get(key: string, type: "json"): Promise<unknown>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 
 /**

@@ -479,7 +479,7 @@ export async function handleTelegramCommand(
     console.log(`[Commands] Executing /ping for chat ${chatId}`);
     const start = Date.now();
     let edgeLatency = 0;
-    let endpointStatus = "Unreachable (Connection Failed)";
+    let endpointStatus: string;
 
     try {
       const probeRes = await fetch(target, {
