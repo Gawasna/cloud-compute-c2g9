@@ -94,13 +94,13 @@ function MovementChartInner({ title }: { title?: string }) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#E6EBF2] sm:flex-row sm:items-center sm:justify-between">
+      <CardHeader className="flex flex-col gap-3 border-b border-[#CDD9DC] sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <CardTitle>{resolvedTitle}</CardTitle>
           <CardDescription className="text-xs">{metaText}</CardDescription>
         </div>
         <div
-          className="inline-flex w-fit items-center rounded-md border border-[#E6EBF2] bg-[#F8FAFC] p-0.5"
+          className="inline-flex w-fit items-center rounded-md border border-[#CDD9DC] bg-[#E8EFF1] p-0.5"
           role="group"
           aria-label={locale === 'vi' ? 'Chọn chu kỳ báo cáo' : 'Select report period'}
         >
@@ -112,10 +112,10 @@ function MovementChartInner({ title }: { title?: string }) {
                 key={p}
                 aria-pressed={active}
                 className={
-                  'cursor-pointer rounded-[5px] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA] ' +
+                  'cursor-pointer rounded-[5px] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#148590] ' +
                   (active
-                    ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#2563EB]'
-                    : 'border-transparent text-[#64748B] hover:text-[#1E293B]')
+                    ? 'border-[#A9D2D6] bg-[#E3F1F2] text-[#0F6A73]'
+                    : 'border-transparent text-[#5E747A] hover:text-[#13262A]')
                 }
                 onClick={() => {
                   if (period !== p) {
@@ -132,20 +132,20 @@ function MovementChartInner({ title }: { title?: string }) {
       </CardHeader>
 
       <CardContent className="p-5">
-        <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-medium text-[#475569]">
+        <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-medium text-[#3B5258]">
           <span className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0F6A73]" aria-hidden="true" />
             {t.common.inbound}
           </span>
           <span className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FB7185]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#D97706]" aria-hidden="true" />
             {t.common.outbound}
           </span>
         </div>
 
         {error ? (
           <div
-            className="flex flex-col gap-3 rounded-lg border border-[#FEE2E2] bg-[#FEF2F2] px-4 py-3 text-sm text-[#DC2626] sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-lg border border-[#F8C9C9] bg-[#FEEEEE] px-4 py-3 text-sm text-[#B91C1C] sm:flex-row sm:items-center sm:justify-between"
             role="alert"
           >
             <span>{error}</span>
@@ -153,7 +153,7 @@ function MovementChartInner({ title }: { title?: string }) {
               type="button"
               variant="outline"
               size="sm"
-              className="w-fit border-[#FECACA] bg-white text-[#DC2626] hover:bg-[#FEF2F2] hover:border-[#FCA5A5]"
+              className="w-fit border-[#F8C9C9] bg-white text-[#B91C1C] hover:border-[#E5A3A3] hover:bg-[#FEEEEE]"
               onClick={() => {
                 setData(null);
                 setError('');
@@ -177,16 +177,16 @@ function MovementChartInner({ title }: { title?: string }) {
                   : 'No movement transactions recorded for this period.'
               }
             />
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6EBF2] pt-3 text-xs text-[#64748B]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#CDD9DC] pt-3 text-xs text-[#5E747A]">
               <span>
                 {locale === 'vi' ? 'Tổng trong kỳ:' : 'Period Total:'}{' '}
                 {t.common.inbound}{' '}
-                <b className="font-mono font-semibold tabular-nums text-[#1E293B]">
+                <b className="font-mono font-semibold tabular-nums text-[#13262A]">
                   {formatNumber(inboundTotal)}
                 </b>
                 {' · '}
                 {t.common.outbound}{' '}
-                <b className="font-mono font-semibold tabular-nums text-[#1E293B]">
+                <b className="font-mono font-semibold tabular-nums text-[#13262A]">
                   {formatNumber(outboundTotal)}
                 </b>
               </span>
