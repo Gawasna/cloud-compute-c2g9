@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { cn } from '@/lib/utils/cn';
 
 export interface SkeletonProps {
   width?: string | number;
@@ -19,7 +20,7 @@ export default function Skeleton({
 }: SkeletonProps) {
   return (
     <div
-      className={`skeleton-shimmer ${className}`.trim()}
+      className={cn('skeleton-shimmer rounded-md', className)}
       style={{
         width,
         height,
@@ -47,17 +48,17 @@ export function TableSkeleton({
   const widths = ['75%', '50%', '85%', '60%', '40%'];
 
   return (
-    <div className={`table-scroll ${className}`.trim()} aria-busy="true">
-      <table>
+    <div className={cn('table-scroll w-full overflow-x-auto', className)} aria-busy="true">
+      <table className="w-full border-collapse">
         <tbody>
           {Array.from({ length: rows }).map((_, rIdx) => (
-            <tr key={`skel-row-${rIdx}`}>
+            <tr key={`skel-row-${rIdx}`} className="border-b border-[#E6EBF2]">
               {Array.from({ length: cols }).map((_, cIdx) => (
-                <td key={`skel-col-${cIdx}`}>
+                <td key={`skel-col-${cIdx}`} className="px-4 py-3">
                   {cIdx === 0 && hasAvatar ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div className="flex items-center gap-2.5">
                       <Skeleton width={32} height={32} borderRadius={8} />
-                      <div style={{ flex: 1 }}>
+                      <div className="flex-1">
                         <Skeleton
                           width={widths[(rIdx + cIdx) % widths.length]}
                           height={14}
@@ -88,7 +89,13 @@ export interface MetricCardSkeletonProps {
 
 export function MetricCardSkeleton({ className = '' }: MetricCardSkeletonProps) {
   return (
-    <div className={`metric ${className}`.trim()} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }} aria-busy="true">
+    <div
+      className={cn(
+        'metric flex flex-col gap-3 rounded-lg border border-[#E6EBF2] bg-white p-5',
+        className
+      )}
+      aria-busy="true"
+    >
       <Skeleton width="45%" height={13} borderRadius={4} />
       <Skeleton width="70%" height={28} borderRadius={6} />
       <Skeleton width="30%" height={12} borderRadius={4} />
@@ -109,77 +116,32 @@ export function ChartSkeleton({
 }: ChartSkeletonProps) {
   return (
     <div
-      className={className}
-      style={{
-        height: `${height}px`,
-        width: '100%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#fafbff',
-        borderRadius: '14px',
-        border: '1px solid var(--line, #e8eaf2)',
-        padding: '20px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+      className={cn(
+        'relative flex w-full items-center justify-center overflow-hidden rounded-lg border border-[#E6EBF2] bg-[#F8FAFC] p-5',
+        className
+      )}
+      style={{ height: `${height}px` }}
       aria-busy="true"
     >
       {type === 'donut' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
-          <div
-            style={{
-              width: '120px',
-              height: '120px',
-              borderRadius: '50%',
-              border: '12px solid #edf0f7',
-              position: 'relative',
-              animation: 'pulse 1.8s ease-in-out infinite',
-            }}
-          />
-          <div style={{ display: 'flex', gap: '12px' }}>
+        <div className="flex flex-col items-center gap-3.5">
+          <div className="h-[120px] w-[120px] rounded-full border-[12px] border-[#E6EBF2] animate-pulse" />
+          <div className="flex gap-3">
             <Skeleton width={60} height={12} borderRadius={4} />
             <Skeleton width={60} height={12} borderRadius={4} />
           </div>
         </div>
       ) : (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            width: '100%',
-            height: '100%',
-            gap: '12px',
-            padding: '10px 0',
-          }}
-        >
+        <div className="flex h-full w-full items-end justify-between gap-3 py-2.5">
           {[40, 75, 55, 90, 65, 80, 50].map((h, i) => (
-            <div
-              key={`skel-bar-${i}`}
-              style={{
-                flex: 1,
-                display: 'flex',
-                gap: '4px',
-                alignItems: 'flex-end',
-                height: '100%',
-              }}
-            >
+            <div key={`skel-bar-${i}`} className="flex h-full flex-1 items-end gap-1">
               <div
-                className="skeleton-shimmer"
-                style={{
-                  width: '50%',
-                  height: `${h}%`,
-                  borderRadius: '4px 4px 0 0',
-                }}
+                className="skeleton-shimmer w-1/2 rounded-t-sm"
+                style={{ height: `${h}%` }}
               />
               <div
-                className="skeleton-shimmer"
-                style={{
-                  width: '50%',
-                  height: `${Math.round(h * 0.7)}%`,
-                  borderRadius: '4px 4px 0 0',
-                }}
+                className="skeleton-shimmer w-1/2 rounded-t-sm"
+                style={{ height: `${Math.round(h * 0.7)}%` }}
               />
             </div>
           ))}
