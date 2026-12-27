@@ -2,8 +2,9 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { UploadCloud, RefreshCw, Trash2 } from 'lucide-react';
-import { Modal, ProductImage } from '@/components/ui';
+import { Modal, ProductImage, Button, Input, Badge } from '@/components/ui';
 import { useI18n } from '@/lib/i18n';
+import { generateOpaqueSku, isValidSku } from '@/lib/utils/normalize';
 import {
   processProductImage,
   uploadProductImage,
@@ -31,6 +32,9 @@ export interface ProductModalProps {
   units: ApiUnit[];
   editProduct?: Product | null;
 }
+
+const SELECT_CLASS =
+  'h-9 w-full rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]';
 
 export default function ProductModal({
   isOpen,
@@ -174,8 +178,8 @@ export default function ProductModal({
 
   const handleConfirm = async () => {
     const trimmedName = name.trim();
-    const trimmedNameEn = (nameAlreadyEnglish ? trimmedName : nameEn.trim()) || trimmedName;
-    const trimmedSku = sku.trim().toUpperCase();
+    const trimmedNameEn = nameAlreadyEnglish ? trimmedName : (nameEn.trim() || undefined);
+    const trimmedSku = sku.trim();
     const targetCategory = categories.find((c) => c.id === categoryId) || categories[0];
     const targetUnit = units.find((u) => u.id === unitId) || units[0];
     const numPrice = Number(price);
@@ -184,6 +188,11 @@ export default function ProductModal({
 
     if (!trimmedName || !trimmedSku || !targetCategory || !targetUnit) {
       setError(t.productModal.errRequired);
+      return;
+    }
+
+    if (!isValidSku(trimmedSku)) {
+      setError(t.productModal.errSkuFormat);
       return;
     }
 
@@ -286,364 +295,180 @@ export default function ProductModal({
       onClose={handleModalClose}
       title={editProduct ? t.productModal.editTitle : t.productModal.addTitle}
       description={editProduct ? t.productModal.editDesc : t.productModal.addDesc}
+      className="max-w-xl"
       actions={
         <>
-          <button
+          <Button
             type="button"
-            className="btn secondary"
+            variant="outline"
             onClick={handleModalClose}
             disabled={saving}
           >
             {t.common.cancel}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="btn primary"
+            variant="primary"
             disabled={saving || isProcessingImage}
             onClick={handleConfirm}
           >
             {saving ? (statusText || t.common.saving) : t.common.confirm}
-          </button>
+          </Button>
         </>
       }
     >
-      <div className="form-grid">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Hidden native file input */}
         <input
           ref={fileInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          style={{ display: 'none' }}
+          className="hidden"
           onChange={handleFileChange}
         />
 
         {/* Dynamic Image Upload & Preview Interactive Box */}
         {isProcessingImage ? (
-          <div
-            className="wide"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '20px 16px',
-              background: '#fafbff',
-              border: '1px dashed #7569eb',
-              borderRadius: '12px',
-              marginBottom: '4px',
-              gap: '8px',
-            }}
-          >
-            <div
-              style={{
-                width: '26px',
-                height: '26px',
-                border: '3px solid #e0e7ff',
-                borderTopColor: '#7569eb',
-                borderRadius: '50%',
-                animation: 'spin 0.8s linear infinite',
-              }}
-            />
-            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text, #15203b)' }}>
+          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[#C7CCF4] bg-[#EEF0FC] px-4 py-5">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#C7CCF4] border-t-[#4C3FB8]" />
+            <span className="text-[13px] font-semibold text-[#181B2C]">
               {locale === 'vi'
                 ? 'Đang tiền xử lý & tối ưu hoá WebP...'
                 : 'Pre-processing & optimizing WebP image...'}
             </span>
-            <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)' }}>
+            <span className="text-[11px] text-[#68708A]">
               {locale === 'vi'
                 ? 'Đang nén client-side bằng HTML5 Canvas...'
                 : 'Compressing client-side via HTML5 Canvas...'}
             </span>
-            <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
           </div>
         ) : processedImage ? (
-          <div
-            className="wide"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              padding: '12px 14px',
-              background: '#fafbff',
-              border: '1px solid #7569eb44',
-              borderRadius: '12px',
-              marginBottom: '4px',
-            }}
-          >
+          <div className="sm:col-span-2 flex flex-wrap items-center gap-3.5 rounded-lg border border-[#C7CCF4] bg-[#EEF0FC]/60 p-3">
             <ProductImage
               src={processedImage.previewUrl}
               alt={name || editProduct?.name || 'Product'}
               category={categories.find((c) => c.id === categoryId)?.name}
               size="lg"
             />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '2px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: 'var(--text, #15203b)',
-                  }}
-                >
+            <div className="min-w-0 flex-1">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <span className="text-[13px] font-semibold text-[#181B2C]">
                   {locale === 'vi' ? 'Ảnh đã xử lý' : 'Optimized Image'}
                 </span>
-                <span
-                  style={{
-                    fontSize: '10px',
-                    fontWeight: 700,
-                    background: '#ede9fe',
-                    color: '#5b21b6',
-                    padding: '1px 6px',
-                    borderRadius: '4px',
-                    letterSpacing: '0.5px',
-                  }}
-                >
+                <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold tracking-wide">
                   WEBP
-                </span>
-                <span style={{ fontSize: '11px', color: 'var(--muted, #7c8498)' }}>
+                </Badge>
+                <span className="font-mono tabular-nums text-[11px] text-[#68708A]">
                   {processedImage.width} × {processedImage.height}px
                 </span>
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  flexWrap: 'wrap',
-                }}
-              >
-                <span style={{ color: 'var(--muted, #7c8498)' }}>
+              <div className="flex flex-wrap items-center gap-1.5 font-mono tabular-nums text-xs">
+                <span className="text-[#68708A]">
                   {formatFileSize(processedImage.originalSize)}
                 </span>
-                <span style={{ color: 'var(--muted, #7c8498)' }}>→</span>
-                <span style={{ fontWeight: 600, color: '#059669' }}>
+                <span className="text-[#68708A]">→</span>
+                <span className="font-semibold text-[#0F6E4A]">
                   {formatFileSize(processedImage.compressedSize)}
                 </span>
-                <span
-                  style={{
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    color: '#059669',
-                    background: '#ecfdf5',
-                    padding: '1px 6px',
-                    borderRadius: '4px',
-                  }}
-                >
+                <Badge variant="success" className="px-1.5 py-0 text-[10px] font-mono tabular-nums">
                   -{savingsPercent}%
-                </span>
+                </Badge>
               </div>
             </div>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                flexShrink: 0,
-              }}
-            >
-              <button
+            <div className="flex shrink-0 items-center gap-2">
+              <Button
                 type="button"
-                className="btn secondary"
+                variant="outline"
+                size="sm"
                 onClick={handleChangeImage}
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '12px',
-                  height: 'auto',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                }}
                 title={locale === 'vi' ? 'Đổi ảnh khác' : 'Change image'}
               >
                 <RefreshCw size={13} />
                 <span>{locale === 'vi' ? 'Đổi ảnh' : 'Change'}</span>
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="destructive"
+                size="sm"
                 onClick={handleRemoveImage}
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '12px',
-                  height: 'auto',
-                  background: '#fff',
-                  border: '1px solid #fee2e2',
-                  color: '#dc2626',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  transition: 'all 0.15s ease',
-                }}
                 title={locale === 'vi' ? 'Xóa ảnh' : 'Remove image'}
               >
                 <Trash2 size={13} />
                 <span>{locale === 'vi' ? 'Xóa' : 'Remove'}</span>
-              </button>
+              </Button>
             </div>
           </div>
         ) : existingImageUrl ? (
-          <div
-            className="wide"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              padding: '12px 14px',
-              background: '#fafbff',
-              border: '1px solid #7569eb44',
-              borderRadius: '12px',
-              marginBottom: '4px',
-            }}
-          >
+          <div className="sm:col-span-2 flex items-center gap-3.5 rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-3">
             <ProductImage
               src={existingImageUrl}
               alt={name || editProduct?.name || 'Product'}
               category={categories.find((c) => c.id === categoryId)?.name}
               size="lg"
             />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div
-                style={{
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  color: 'var(--text, #15203b)',
-                  marginBottom: '2px',
-                }}
-              >
+            <div className="min-w-0 flex-1">
+              <div className="mb-0.5 text-[13px] font-semibold text-[#181B2C]">
                 {locale === 'vi' ? 'Ảnh sản phẩm hiện tại' : 'Current Product Image'}
               </div>
-              <span
-                style={{
-                  fontSize: '11px',
-                  color: 'var(--muted, #7c8498)',
-                  display: 'block',
-                  wordBreak: 'break-all',
-                }}
-              >
+              <span className="block break-all font-mono text-[11px] text-[#68708A]">
                 {existingImageUrl}
               </span>
             </div>
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px',
-                flexShrink: 0,
-              }}
-            >
-              <button
+            <div className="flex shrink-0 flex-col gap-1.5">
+              <Button
                 type="button"
-                className="btn secondary"
+                variant="outline"
+                size="sm"
                 onClick={handleChangeImage}
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '12px',
-                  height: 'auto',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                }}
                 title={locale === 'vi' ? 'Đổi ảnh khác' : 'Change image'}
               >
                 <RefreshCw size={13} />
                 <span>{locale === 'vi' ? 'Đổi ảnh' : 'Change'}</span>
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="destructive"
+                size="sm"
                 onClick={() => setExistingImageUrl(null)}
-                style={{
-                  padding: '5px 10px',
-                  fontSize: '12px',
-                  height: 'auto',
-                  background: '#fff',
-                  border: '1px solid #fee2e2',
-                  color: '#dc2626',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                  transition: 'all 0.15s ease',
-                }}
                 title={locale === 'vi' ? 'Xóa ảnh' : 'Remove image'}
               >
                 <Trash2 size={13} />
                 <span>{locale === 'vi' ? 'Xóa' : 'Remove'}</span>
-              </button>
+              </Button>
             </div>
           </div>
         ) : (
           <div
-            className="wide"
             onDragOver={handleDragOver}
             onDragEnter={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              padding: '14px 16px',
-              background: isDragging ? '#f5f3ff' : '#fafbff',
-              border: isDragging
-                ? '2px dashed #7569eb'
-                : '1px dashed var(--line, #e8eaf2)',
-              borderRadius: '12px',
-              marginBottom: '4px',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-            }}
+            className={`sm:col-span-2 flex cursor-pointer items-center gap-3.5 rounded-lg border border-dashed px-4 py-3.5 transition-colors duration-150 ${
+              isDragging
+                ? 'border-[#4C3FB8] bg-[#EEF0FC]'
+                : 'border-[#BAC1D6] bg-[#ECEEF5] hover:border-[#4C3FB8]/60 hover:bg-[#EEF0FC]/40'
+            }`}
           >
             <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                background: isDragging ? '#ede9fe' : '#f0f2fa',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#7569eb',
-                flexShrink: 0,
-                transition: 'background 0.2s ease',
-              }}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-150 ${
+                isDragging
+                  ? 'border-[#C7CCF4] bg-white text-[#4C3FB8]'
+                  : 'border-[#D9DDE9] bg-white text-[#4C3FB8]'
+              }`}
             >
               <UploadCloud size={20} />
             </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: 'var(--text, #15203b)',
-                  }}
-                >
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[13px] font-semibold text-[#181B2C]">
                   {locale === 'vi' ? 'Tải lên ảnh sản phẩm' : 'Upload Product Image'}
                 </span>
-                <span style={{ fontSize: '11px', color: '#7569eb', fontWeight: 500 }}>
+                <span className="text-[11px] font-medium text-[#4C3FB8]">
                   {locale === 'vi' ? '(Nhấp hoặc kéo thả)' : '(Click or drag & drop)'}
                 </span>
               </div>
-              <span
-                style={{
-                  fontSize: '11px',
-                  color: 'var(--muted, #7c8498)',
-                  display: 'block',
-                  marginTop: '2px',
-                }}
-              >
+              <span className="mt-0.5 block text-[11px] text-[#68708A]">
                 {locale === 'vi'
                   ? 'Hỗ trợ JPEG, PNG, WebP (Tối đa 10MB - Tự động nén WebP max 800px)'
                   : 'Supports JPEG, PNG, WebP (Max 10MB - Auto WebP 800px)'}
@@ -653,25 +478,14 @@ export default function ProductModal({
         )}
 
         {imageError && (
-          <div
-            className="wide"
-            style={{
-              color: '#dc2626',
-              fontSize: '12px',
-              background: '#fef2f2',
-              border: '1px solid #fee2e2',
-              borderRadius: '8px',
-              padding: '8px 12px',
-              marginBottom: '4px',
-            }}
-          >
+          <div className="sm:col-span-2 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3 py-2 text-xs text-[#B91C1C]">
             {imageError}
           </div>
         )}
 
-        <label className="wide">
-          {t.productModal.nameLabel}
-          <input
+        <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.nameLabel}</span>
+          <Input
             value={name}
             maxLength={160}
             onChange={(e) => {
@@ -683,17 +497,17 @@ export default function ProductModal({
           />
         </label>
 
-        <div className="wide" style={{ padding: '2px 0 4px' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontWeight: 500 }}>
+        <div className="sm:col-span-2 py-0.5">
+          <label className="flex cursor-pointer items-center gap-2.5 text-[13px] font-medium text-[#181B2C]">
             <input
               type="checkbox"
               checked={nameAlreadyEnglish}
               onChange={(e) => toggleNameAlreadyEnglish(e.target.checked)}
-              style={{ width: 17, height: 17, flex: 'none', accentColor: '#7569eb' }}
+              className="h-4 w-4 shrink-0 rounded border-[#BAC1D6] accent-[#4C3FB8]"
             />
             <span>{t.productModal.alreadyEnglish}</span>
           </label>
-          <p className="form-hint" style={{ margin: '4px 0 0 27px' }}>
+          <p className="ml-6 mt-1 text-xs text-[#68708A]">
             {nameAlreadyEnglish
               ? t.productModal.alreadyEnglishHint
               : t.productModal.needEnglishHint}
@@ -701,9 +515,9 @@ export default function ProductModal({
         </div>
 
         {!nameAlreadyEnglish && (
-          <label className="wide">
-            {t.productModal.nameEnLabel}
-            <input
+          <label className="sm:col-span-2 flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+            <span>{t.productModal.nameEnLabel}</span>
+            <Input
               value={nameEn}
               maxLength={160}
               placeholder={t.productModal.nameEnPlaceholder}
@@ -712,21 +526,35 @@ export default function ProductModal({
           </label>
         )}
 
-        <label>
-          {t.productModal.skuLabel}
-          <input
-            value={sku}
-            maxLength={40}
-            onChange={(e) => setSku(e.target.value)}
-            placeholder={t.productModal.skuPlaceholder}
-          />
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.skuLabel}</span>
+          <div className="flex items-stretch gap-1.5">
+            <Input
+              value={sku}
+              maxLength={8}
+              inputMode="numeric"
+              onChange={(e) => setSku(e.target.value)}
+              placeholder={t.productModal.skuPlaceholder}
+              className="min-w-0 flex-1 font-mono tabular-nums"
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              size="default"
+              onClick={() => setSku(generateOpaqueSku())}
+              className="shrink-0 whitespace-nowrap px-2.5 text-xs"
+            >
+              {t.productModal.generateSku}
+            </Button>
+          </div>
         </label>
 
-        <label>
-          {t.productModal.categoryLabel}
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.categoryLabel}</span>
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
+            className={SELECT_CLASS}
           >
             {categories.map((c) => {
               const catName = locale === 'vi' ? c.name : (c.name_en?.trim() || c.name);
@@ -739,11 +567,12 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label>
-          {t.productModal.unitLabel}
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.unitLabel}</span>
           <select
             value={unitId}
             onChange={(e) => setUnitId(e.target.value)}
+            className={SELECT_CLASS}
           >
             {units.map((u) => {
               const unitName = locale === 'vi' ? u.name : (u.name_en?.trim() || u.name);
@@ -757,67 +586,56 @@ export default function ProductModal({
           </select>
         </label>
 
-        <label>
-          {t.productModal.priceLabel}
-          <input
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.priceLabel}</span>
+          <Input
             type="number"
             min="0"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
+            className="font-mono tabular-nums"
           />
         </label>
 
-        <label>
-          {t.productModal.initialStockLabel}
-          <input
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.initialStockLabel}</span>
+          <Input
             type="number"
             min="0"
             disabled={Boolean(editProduct)}
             value={stock}
             onChange={(e) => setStock(e.target.value)}
+            className="font-mono tabular-nums"
           />
         </label>
 
-        <label>
-          {t.productModal.thresholdLabel}
-          <input
+        <label className="flex flex-col gap-1.5 text-xs font-medium text-[#474D66]">
+          <span>{t.productModal.thresholdLabel}</span>
+          <Input
             type="number"
             min="0"
             value={minimum}
             onChange={(e) => setMinimum(e.target.value)}
+            className="font-mono tabular-nums"
           />
         </label>
       </div>
 
       {saving && statusText && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontSize: '13px',
-            color: '#4f46e5',
-            background: '#eef2ff',
-            padding: '8px 12px',
-            borderRadius: '8px',
-            marginTop: '12px',
-          }}
-        >
-          <div
-            style={{
-              width: '14px',
-              height: '14px',
-              border: '2px solid #c7d2fe',
-              borderTopColor: '#4f46e5',
-              borderRadius: '50%',
-              animation: 'spin 0.8s linear infinite',
-            }}
-          />
+        <div className="mt-3 flex items-center gap-2 rounded-md border border-[#C7CCF4] bg-[#EEF0FC] px-3 py-2 text-[13px] text-[#4C3FB8]">
+          <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#C7CCF4] border-t-[#4C3FB8]" />
           <span>{statusText}</span>
         </div>
       )}
 
-      {error && <div className="form-error" role="alert" style={{ marginTop: '12px' }}>{error}</div>}
+      {error && (
+        <div
+          className="mt-3 rounded-md border border-[#F8C9C9] bg-[#FEEEEE] px-3 py-2 text-xs font-medium text-[#B91C1C]"
+          role="alert"
+        >
+          {error}
+        </div>
+      )}
     </Modal>
   );
 }

@@ -1,7 +1,22 @@
 'use client';
 
 import React from 'react';
-import { StockBadge, ProductImage } from '@/components/ui';
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  ProductImage,
+  StockBadge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui';
 import { PlusIcon } from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 import type { Product } from './types';
@@ -18,78 +33,90 @@ export default function StockMovementTab({
   const { t, formatNumber } = useI18n();
 
   return (
-    <>
-      <div className="inline-heading">
-        <p>{t.stockTab.intro}</p>
-        <button
-          type="button"
-          className="btn primary"
-          onClick={onCreateTicket}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-        >
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm leading-relaxed text-[#68708A]">{t.stockTab.intro}</p>
+        <Button type="button" onClick={onCreateTicket} className="shrink-0">
           <PlusIcon size={16} />
           <span>{t.stockTab.createBtn}</span>
-        </button>
+        </Button>
       </div>
 
-      <section className="panel">
-        <div className="panel-head">
-          <div>
-            <h2>{t.stockTab.panelTitle}</h2>
-            <p>{t.stockTab.panelDesc}</p>
-          </div>
-        </div>
+      <Card className="overflow-hidden">
+        <CardHeader className="border-b border-[#D9DDE9] pb-4">
+          <CardTitle>{t.stockTab.panelTitle}</CardTitle>
+          <CardDescription>{t.stockTab.panelDesc}</CardDescription>
+        </CardHeader>
 
-        <div className="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>{t.common.productName}</th>
-                <th>{t.common.sku}</th>
-                <th>{t.common.category}</th>
-                <th>{t.common.stock}</th>
-                <th>{t.common.threshold}</th>
-                <th>{t.common.status}</th>
-              </tr>
-            </thead>
-            <tbody>
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-[#ECEEF5]">
+                <TableHead>{t.common.productName}</TableHead>
+                <TableHead>{t.common.sku}</TableHead>
+                <TableHead>{t.common.category}</TableHead>
+                <TableHead className="text-right">{t.common.stock}</TableHead>
+                <TableHead className="text-right">{t.common.threshold}</TableHead>
+                <TableHead className="text-right">{t.common.status}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {products.map((p) => (
-                <tr key={p.id}>
-                  <td>
-                    <div className="item-name">
-                      <ProductImage alt={p.name} category={p.category} size="md" />
-                      <div>
-                        <strong>{p.name}</strong>
-                        {p.nameOriginal && p.nameOriginal !== p.name && (
-                          <span className="product-subtitle">
-                            {p.nameOriginal}
-                          </span>
+                <TableRow key={p.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3 min-w-[200px]">
+                      <ProductImage
+                        src={p.imageUrl}
+                        alt={p.name}
+                        category={p.category}
+                        size="md"
+                      />
+                      <div className="min-w-0">
+                        <div className="truncate font-medium text-[#181B2C]">
+                          {p.name}
+                        </div>
+                        {p.secondaryName && (
+                          <div className="truncate text-xs text-[#68708A]">
+                            {p.secondaryName}
+                          </div>
                         )}
                       </div>
                     </div>
-                  </td>
-                  <td className="mono">{p.sku}</td>
-                  <td>{p.category}</td>
-                  <td>
-                    {formatNumber(p.stock)} {p.unit.toLowerCase()}
-                  </td>
-                  <td>{formatNumber(p.minimum)}</td>
-                  <td>
+                  </TableCell>
+                  <TableCell className="font-mono tabular-nums text-xs font-medium text-[#474D66] whitespace-nowrap">
+                    {p.sku}
+                  </TableCell>
+                  <TableCell className="text-[#474D66] whitespace-nowrap">
+                    {p.category}
+                  </TableCell>
+                  <TableCell className="text-right font-mono tabular-nums font-medium text-[#181B2C] whitespace-nowrap">
+                    {formatNumber(p.stock)}{' '}
+                    <span className="font-sans text-xs font-normal text-[#68708A]">
+                      {p.unit.toLowerCase()}
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right font-mono tabular-nums text-[#68708A] whitespace-nowrap">
+                    {formatNumber(p.minimum)}
+                  </TableCell>
+                  <TableCell className="text-right whitespace-nowrap">
                     <StockBadge stock={p.stock} minimum={p.minimum} />
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
               {products.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="empty">
+                <TableRow className="hover:bg-transparent">
+                  <TableCell
+                    colSpan={6}
+                    className="py-10 text-center text-sm text-[#68708A]"
+                  >
                     {t.overview.noProducts}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </>
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

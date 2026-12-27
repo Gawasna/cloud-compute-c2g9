@@ -1,3 +1,5 @@
+import { normalizeOptionalText } from "../../lib/utils/normalize.ts";
+
 /**
  * Stock movement domain logic. Kept free of `next/*` so it can be exercised directly by the
  * Node test runner (unit tests with a fake client + integration tests against real PostgreSQL).
@@ -34,7 +36,7 @@ const MAX_QUANTITY = 1_000_000; // stock_quantity is a 32-bit integer; keep a wi
 export function parseMovementInput(body: unknown): MovementInput {
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const productId = String(b.productId ?? "").trim();
-  const note = b.note ? String(b.note).trim() : null;
+  const note = normalizeOptionalText(b.note);
   const quantity = typeof b.quantity === "string" && b.quantity.trim() !== "" ? Number(b.quantity) : b.quantity;
 
   if (!UUID_REGEX.test(productId)) {

@@ -14,8 +14,19 @@ import {
 
 import { AppShell, type Page, type Role, ROLE_PERMISSIONS } from '@/components/layout';
 import { Toast, SafeBoundary } from '@/components/ui';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { withClientHandler } from '@/lib/api/client-handler';
 import { captureLooseError } from '@/lib/observability';
+import { useI18n } from '@/lib/i18n';
 import UserManagement from '@/components/UserManagement';
 
 import {
@@ -48,6 +59,7 @@ const ROLE_DISPLAY_NAMES: Record<string, string> = {
 function DashboardContent({ identity }: DashboardProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale } = useI18n();
 
   const role: Role = identity.role;
   const allowedPages = ROLE_PERMISSIONS[role] || ROLE_PERMISSIONS.viewer;
@@ -67,7 +79,11 @@ function DashboardContent({ identity }: DashboardProps) {
     router.replace(query ? `?${query}` : '/', { scroll: false });
   };
 
-  const [products, setProducts] = useState<Product[]>([]);
+  const [rawProducts, setRawProducts] = useState<ApiProduct[]>([]);
+  const products = useMemo(
+    () => rawProducts.map((p) => mapProductFromApi(p, locale)),
+    [rawProducts, locale]
+  );
   const [transactions, setTransactions] = useState<MovementTx[]>([]);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [units, setUnits] = useState<ApiUnit[]>([]);
@@ -80,6 +96,8 @@ function DashboardContent({ identity }: DashboardProps) {
   const [modalType, setModalType] = useState<'product' | 'stock' | null>(null);
   const [editProduct, setEditProduct] = useState<Product | null>(null);
   const [stockInitialSku, setStockInitialSku] = useState('');
+  const [pendingDeleteProduct, setPendingDeleteProduct] = useState<Product | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -102,7 +120,7 @@ function DashboardContent({ identity }: DashboardProps) {
           : apiRequest<ApiMovement[]>('/movements?limit=100'),
       ]);
 
-      setProducts(list.items.map(mapProductFromApi));
+      setRawProducts(list.items);
       setCategories(cats);
       setUnits(measure);
       setDashboardStats(stats);
@@ -144,7 +162,7 @@ function DashboardContent({ identity }: DashboardProps) {
     ])
       .then(([list, cats, measure, stats, moves]) => {
         if (!active) return;
-        setProducts(list.items.map(mapProductFromApi));
+        setRawProducts(list.items);
         setCategories(cats);
         setUnits(measure);
         setDashboardStats(stats);
@@ -178,9 +196,19 @@ function DashboardContent({ identity }: DashboardProps) {
     };
   }, [role]);
 
-  const lowStockCount = useMemo(() => {
-    return products.filter((p) => p.stock < p.minimum).length;
+  const alertItems = useMemo(() => {
+    return products
+      .filter((p) => p.stock < p.minimum)
+      .map((p) => ({
+        id: p.id,
+        sku: p.sku,
+        name: p.name,
+        stock: p.stock,
+        minimum: p.minimum,
+      }));
   }, [products]);
+
+  const lowStockCount = alertItems.length;
 
   const handleLogout = async () => {
     try {
@@ -203,15 +231,23 @@ function DashboardContent({ identity }: DashboardProps) {
     setModalType('product');
   };
 
-  const handleDeleteProduct = withClientHandler(
-    async (prod: Product) => {
-      if (role !== 'admin') return;
-      if (!window.confirm(`Are you sure you want to delete "${prod.name}" (${prod.sku})?`)) {
-        return;
+  const handleDeleteProduct = (prod: Product) => {
+    if (role !== 'admin') return;
+    setPendingDeleteProduct(prod);
+  };
+
+  const confirmDeleteProduct = withClientHandler(
+    async () => {
+      if (role !== 'admin' || !pendingDeleteProduct) return;
+      setDeleting(true);
+      try {
+        await apiRequest(`/products/${pendingDeleteProduct.id}`, { method: 'DELETE' });
+        setPendingDeleteProduct(null);
+        await refreshData();
+        showToast('Product removed successfully.');
+      } finally {
+        setDeleting(false);
       }
-      await apiRequest(`/products/${prod.id}`, { method: 'DELETE' });
-      await refreshData();
-      showToast('Product removed successfully.');
     },
     {
       source: 'dashboard.delete_product',
@@ -302,14 +338,18 @@ function DashboardContent({ identity }: DashboardProps) {
       role={role}
       userEmail={identity.email}
       lowStockCount={lowStockCount}
+      alertItems={alertItems}
       onLogout={handleLogout}
     >
       {dataError && (
-        <div className="form-error" role="alert" style={{ marginBottom: 16 }}>
-          {dataError}{' '}
+        <div
+          role="alert"
+          className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#F8C9C9] bg-[#FEEEEE] px-4 py-3 text-sm text-[#B91C1C]"
+        >
+          <span>{dataError}</span>
           <button
             type="button"
-            className="small-btn"
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-md border border-[#F8C9C9] bg-white px-2.5 text-xs font-medium text-[#B91C1C] transition-colors duration-150 hover:bg-[#FEEEEE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
             onClick={() => void refreshData()}
           >
             Reload
@@ -403,6 +443,46 @@ function DashboardContent({ identity }: DashboardProps) {
         initialSku={stockInitialSku}
       />
 
+      <AlertDialog
+        open={Boolean(pendingDeleteProduct)}
+        onOpenChange={(open) => {
+          if (!open && !deleting) {
+            setPendingDeleteProduct(null);
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete product?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {pendingDeleteProduct ? (
+                <>
+                  This will remove{' '}
+                  <span className="font-medium text-[#181B2C]">
+                    {pendingDeleteProduct.name}
+                  </span>{' '}
+                  (<span className="font-mono tabular-nums">{pendingDeleteProduct.sku}</span>)
+                  from the active catalog.
+                </>
+              ) : null}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={deleting}
+              onClick={(event) => {
+                event.preventDefault();
+                void confirmDeleteProduct();
+              }}
+              className="border border-[#F8C9C9] bg-[#FEEEEE] text-[#B91C1C] hover:bg-[#F8C9C9]"
+            >
+              {deleting ? 'Deleting…' : 'Delete product'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <Toast message={toastMessage} onClose={() => setToastMessage('')} />
     </AppShell>
   );
@@ -410,7 +490,15 @@ function DashboardContent({ identity }: DashboardProps) {
 
 export default function Dashboard(props: DashboardProps) {
   return (
-    <Suspense fallback={<div className="panel" style={{ padding: 24 }}>Loading workspace…</div>}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F4F5F8] p-6">
+          <div className="mx-auto max-w-[1440px] rounded-lg border border-[#D9DDE9] bg-white p-6 text-sm text-[#68708A]">
+            Loading workspace…
+          </div>
+        </div>
+      }
+    >
       <DashboardContent {...props} />
     </Suspense>
   );

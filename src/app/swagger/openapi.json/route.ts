@@ -61,6 +61,8 @@ export async function GET() {
               example: "loose",
             },
             eventId: { type: "string", example: "4a28f89c629f45df90209ab47a95b871" },
+            fingerprint: { type: "string", nullable: true, example: "debug-1731835900000" },
+            forceSentry: { type: "boolean", example: false },
             error: {
               type: "object",
               properties: {
@@ -112,7 +114,7 @@ export async function GET() {
           type: "object",
           properties: {
             id: { type: "string", format: "uuid" },
-            sku: { type: "string", example: "WH-APP-001" },
+            sku: { type: "string", pattern: "^[1-9][0-9]{7}$", example: "48291604" },
             name: { type: "string", example: "Industrial Router 5G" },
             categoryId: { type: "string", format: "uuid" },
             unitId: { type: "string", format: "uuid" },
@@ -160,6 +162,20 @@ export async function GET() {
               required: false,
               schema: { type: "string" },
               description: "Optional custom message for telemetry event",
+            },
+            {
+              name: "fingerprint",
+              in: "query",
+              required: false,
+              schema: { type: "string" },
+              description: "Optional custom fingerprint to prevent Sentry issue grouping / alert cooldown debounce",
+            },
+            {
+              name: "force_sentry",
+              in: "query",
+              required: false,
+              schema: { type: "boolean", default: false },
+              description: "Force event routing to Sentry Cloud even for loose errors",
             },
             {
               name: "secret",

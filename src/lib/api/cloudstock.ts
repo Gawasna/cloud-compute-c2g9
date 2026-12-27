@@ -153,14 +153,18 @@ export interface LowStockItem {
   id: string;
   sku: string;
   name: string;
+  name_en?: string | null;
   stock_quantity: number;
   minimum_stock: number;
   shortage: number;
   status: 'OUT' | 'LOW';
 }
 
-export async function downloadReportCsv(kind: 'inventory' | 'low-stock' | 'movements') {
-  const path = `/reports/export?kind=${encodeURIComponent(kind)}`;
+export async function downloadReportCsv(
+  kind: 'inventory' | 'low-stock' | 'movements',
+  locale: 'vi' | 'en' = 'en'
+) {
+  const path = `/reports/export?kind=${encodeURIComponent(kind)}&locale=${encodeURIComponent(locale)}`;
   let response: Response;
   try {
     response = await authedFetch(`${BASE}${path}`);

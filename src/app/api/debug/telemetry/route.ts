@@ -1,22 +1,42 @@
 import { withScope, captureException, flush } from "@sentry/core";
-import { resolveTelemetryConfig } from "@/lib/observability/multiplexed-transport";
-import { RateLimiter, getClientIp } from "@/lib/security/rate-limit";
+import { resolveTelemetryConfig } from "../../../../lib/observability/multiplexed-transport.ts";
+import { RateLimiter, getClientIp } from "../../../../lib/security/rate-limit.ts";
 
 export const dynamic = "force-dynamic";
 
-function captureLoose(error: unknown, context?: Record<string, unknown>): string {
+function captureLoose(
+  error: unknown,
+  context?: Record<string, unknown>,
+  fingerprint?: string,
+  forceSentry?: boolean
+): string {
   return withScope((scope) => {
-    scope.setTag("telemetry.strict", "false");
-    scope.setLevel("error");
+    if (forceSentry) {
+      scope.setTag("telemetry.strict", "true");
+      scope.setLevel("fatal");
+    } else {
+      scope.setTag("telemetry.strict", "false");
+      scope.setLevel("error");
+    }
+    if (fingerprint) {
+      scope.setFingerprint([fingerprint]);
+    }
     if (context) scope.setExtras(context);
     return captureException(error);
   });
 }
 
-function captureStrict(error: unknown, context?: Record<string, unknown>): string {
+function captureStrict(
+  error: unknown,
+  context?: Record<string, unknown>,
+  fingerprint?: string
+): string {
   return withScope((scope) => {
     scope.setTag("telemetry.strict", "true");
     scope.setLevel("fatal");
+    if (fingerprint) {
+      scope.setFingerprint([fingerprint]);
+    }
     if (context) scope.setExtras(context);
     return captureException(error);
   });
@@ -49,6 +69,8 @@ async function handleMockTelemetry(req: Request) {
   const { searchParams } = new URL(req.url);
   const rawMode = (searchParams.get("mode") || "loose").toLowerCase();
   const customMessage = searchParams.get("message");
+  const customFingerprint = searchParams.get("fingerprint")?.trim();
+  const forceSentry = searchParams.get("force_sentry") === "true";
 
   const validModes: TelemetryErrorMode[] = [
     "loose",
@@ -94,6 +116,12 @@ async function handleMockTelemetry(req: Request) {
     nodeEnv: process.env.NODE_ENV || "development",
   };
 
+  const dynamicDefaultFingerprint =
+    mode === "strict" || mode === "api_500" || forceSentry
+      ? `debug-${Date.now()}`
+      : undefined;
+  const fingerprint = customFingerprint || dynamicDefaultFingerprint;
+
   // Branch by Mode
   if (mode === "unhandled") {
     throw new Error(
@@ -108,7 +136,11 @@ async function handleMockTelemetry(req: Request) {
         `[Mock Telemetry] Simulated internal server 500 error at ${timestamp}`
     );
     err.name = "MockInternalServerError";
-    captureStrict(err, { source: "api/debug/telemetry.api_500", statusCode: 500 });
+    captureStrict(
+      err,
+      { source: "api/debug/telemetry.api_500", statusCode: 500 },
+      fingerprint
+    );
     await flush(3000);
     return Response.json({ message: "Internal server error" }, { status: 500 });
   }
@@ -119,7 +151,12 @@ async function handleMockTelemetry(req: Request) {
         `[Mock Telemetry] Simulated client validation 400 error at ${timestamp}`
     );
     err.name = "MockValidationError";
-    captureLoose(err, { source: "api/debug/telemetry.api_4xx", statusCode: 400 });
+    captureLoose(
+      err,
+      { source: "api/debug/telemetry.api_4xx", statusCode: 400 },
+      fingerprint,
+      forceSentry
+    );
     await flush(3000);
     return Response.json({ message: err.message }, { status: 400 });
   }
@@ -129,13 +166,15 @@ async function handleMockTelemetry(req: Request) {
       `[Mock Telemetry] Triggered ${mode.toUpperCase()} error event at ${timestamp}`
   );
   error.name =
-    mode === "strict" ? "MockStrictTelemetryError" : "MockLooseTelemetryError";
+    mode === "strict" || forceSentry
+      ? "MockStrictTelemetryError"
+      : "MockLooseTelemetryError";
 
   let eventId: string;
-  if (mode === "strict") {
-    eventId = captureStrict(error, context);
+  if (mode === "strict" || forceSentry) {
+    eventId = captureStrict(error, context, fingerprint);
   } else {
-    eventId = captureLoose(error, context);
+    eventId = captureLoose(error, context, fingerprint, forceSentry);
   }
 
   // Ensure envelope is dispatched through transport before returning response
@@ -148,6 +187,8 @@ async function handleMockTelemetry(req: Request) {
       status: "dispatched",
       mode,
       eventId,
+      fingerprint: fingerprint || null,
+      forceSentry,
       error: {
         name: error.name,
         message: error.message,
@@ -160,7 +201,9 @@ async function handleMockTelemetry(req: Request) {
         bugsinkConfigured: config.isBugsinkValid,
         sentryConfigured: config.isSentryValid,
         expectedDestination:
-          mode === "strict" ? "Sentry Cloud + Bugsink" : "Bugsink Only",
+          mode === "strict" || forceSentry
+            ? "Sentry Cloud + Bugsink"
+            : "Bugsink Only",
       },
     },
     {
