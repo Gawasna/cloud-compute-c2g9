@@ -29,8 +29,8 @@ export default function AuthGate() {
 
   if (error)
     return (
-      <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-white border border-[#E6EBF2] rounded-[10px] p-8 shadow-sm text-center space-y-4">
+      <div className="min-h-screen bg-[#F0F4F5] flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-white border border-[#CDD9DC] rounded-[10px] p-8 shadow-sm text-center space-y-4">
           <div
             className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] mx-auto flex items-center justify-center"
             aria-hidden="true"
@@ -50,7 +50,7 @@ export default function AuthGate() {
               <path d="M12 17h.01" />
             </svg>
           </div>
-          <h1 className="text-lg font-semibold text-[#1E293B]">
+          <h1 className="text-lg font-semibold text-[#13262A]">
             Authentication Failed
           </h1>
           <p
@@ -63,13 +63,13 @@ export default function AuthGate() {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/40 cursor-pointer"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg bg-[#0F6A73] hover:bg-[#0B5259] text-white text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 cursor-pointer"
             >
               Retry
             </button>
             <a
               href="/login"
-              className="w-full h-10 inline-flex items-center justify-center rounded-lg border border-[#E6EBF2] bg-white hover:bg-[#F8FAFC] text-[#475569] text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/30"
+              className="w-full h-10 inline-flex items-center justify-center rounded-lg border border-[#CDD9DC] bg-white hover:bg-[#E8EFF1] text-[#3B5258] text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/25"
             >
               Back to Sign In
             </a>

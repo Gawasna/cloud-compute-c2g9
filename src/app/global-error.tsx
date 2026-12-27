@@ -20,12 +20,12 @@ export default function GlobalError({
   return (
     <html lang="vi">
       <body
-        className="min-h-screen bg-[#F6F8FB] text-[#1E293B] flex items-center justify-center p-6"
-        style={{ backgroundColor: "#F6F8FB", color: "#1E293B", margin: 0 }}
+        className="min-h-screen bg-[#F0F4F5] text-[#13262A] flex items-center justify-center p-6"
+        style={{ backgroundColor: "#F0F4F5", color: "#13262A", margin: 0 }}
       >
         <div
-          className="max-w-md w-full bg-white border border-[#E6EBF2] rounded-[10px] p-8 shadow-sm text-center space-y-5"
-          style={{ backgroundColor: "#FFFFFF", borderColor: "#E6EBF2" }}
+          className="max-w-md w-full bg-white border border-[#CDD9DC] rounded-[10px] p-8 shadow-sm text-center space-y-5"
+          style={{ backgroundColor: "#FFFFFF", borderColor: "#CDD9DC" }}
         >
           <div
             className="w-12 h-12 rounded-full bg-[#FEF2F2] border border-[#FEE2E2] text-[#DC2626] mx-auto flex items-center justify-center"
@@ -48,23 +48,23 @@ export default function GlobalError({
             </svg>
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-semibold text-[#1E293B]">
+            <h2 className="text-xl font-semibold text-[#13262A]">
               Đã xảy ra sự cố hệ thống nghiêm trọng
             </h2>
-            <p className="text-sm text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#3B5258] leading-relaxed">
               Hệ thống đã tự động ghi nhận báo cáo sự cố kỹ thuật. Vui lòng thử tải lại trang hoặc liên hệ quản trị viên nếu sự cố tiếp diễn.
             </p>
           </div>
           {error.digest && (
-            <p className="text-xs font-mono tabular-nums text-[#475569] bg-[#F8FAFC] border border-[#E6EBF2] px-3 py-2 rounded-lg break-all">
+            <p className="text-xs font-mono tabular-nums text-[#3B5258] bg-[#E8EFF1] border border-[#CDD9DC] px-3 py-2 rounded-lg break-all">
               Mã lỗi: {error.digest}
             </p>
           )}
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full py-2.5 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#60A5FA]/40 cursor-pointer"
-            style={{ backgroundColor: "#2563EB", color: "#FFFFFF" }}
+            className="w-full py-2.5 px-4 bg-[#0F6A73] hover:bg-[#0B5259] text-white rounded-lg text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-[3px] focus:ring-[#148590]/35 cursor-pointer"
+            style={{ backgroundColor: "#0F6A73", color: "#FFFFFF" }}
           >
             Thử lại
           </button>

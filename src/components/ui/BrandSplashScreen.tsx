@@ -9,14 +9,14 @@ export default function BrandSplashScreen({
 }: BrandSplashScreenProps) {
   return (
     <div
-      className="splash-container min-h-screen bg-[#F6F8FB] text-[#1E293B]"
+      className="splash-container min-h-screen bg-[#F0F4F5] text-[#13262A]"
       role="status"
       aria-live="polite"
     >
       <div className="splash-card">
         <div className="splash-logo-wrap">
           <div
-            className="splash-logo-icon bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] shadow-[0_1px_2px_rgba(37,99,235,0.08)]"
+            className="splash-logo-icon bg-[#114B54] text-[#F4F8F9] border border-[#185E69] shadow-[0_2px_6px_rgba(17,75,84,0.18)]"
             aria-hidden="true"
           >
             <svg
@@ -34,18 +34,18 @@ export default function BrandSplashScreen({
             </svg>
           </div>
         </div>
-        <h1 className="splash-title text-[#1E293B]">
+        <h1 className="splash-title text-[#13262A]">
           {title === 'CloudStock' ? (
             <>
-              Cloud<span className="text-[#2563EB]">Stock</span>
+              Cloud<span className="text-[#0F6A73]">Stock</span>
             </>
           ) : (
             title
           )}
         </h1>
-        <p className="splash-message text-[#64748B]">{message}</p>
-        <div className="splash-progress-track bg-[#E6EBF2]" aria-hidden="true">
-          <div className="splash-progress-bar bg-[#2563EB]" />
+        <p className="splash-message text-[#5E747A]">{message}</p>
+        <div className="splash-progress-track bg-[#CDD9DC]" aria-hidden="true">
+          <div className="splash-progress-bar bg-[#0F6A73]" />
         </div>
       </div>
     </div>
