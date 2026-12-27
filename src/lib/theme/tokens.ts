@@ -1,35 +1,47 @@
 /**
- * CloudStock Design System Tokens
+ * CloudStock Design System Tokens — Calm Daylight Ledger
  * Unified tokens for Icons, Data Visualization, and Color Semantics
  */
 
 export const THEME_COLORS = {
-  // Brand
-  brand: '#7769e8',
-  brandHover: '#6556db',
-  brandLight: '#f2eefe',
+  // Brand / Accent (Enterprise Blue)
+  brand: '#2563EB',
+  brandHover: '#1D4ED8',
+  brandLight: '#EFF6FF',
+  brandBorder: '#BFDBFE',
+  focusRing: '#60A5FA',
 
   // Semantic Status
-  success: '#10b981',
-  successLight: '#eaf8f0',
-  warning: '#f59e0b',
-  warningLight: '#fff6e6',
-  danger: '#ef4444',
-  dangerLight: '#fff0ee',
+  success: '#10B981',
+  successText: '#047857',
+  successLight: '#ECFDF5',
+  successBorder: '#D1FAE5',
+
+  warning: '#F59E0B',
+  warningText: '#B45309',
+  warningLight: '#FFFBEB',
+  warningBorder: '#FEF3C7',
+
+  danger: '#EF4444',
+  dangerText: '#DC2626',
+  dangerLight: '#FEF2F2',
+  dangerBorder: '#FEE2E2',
 
   // Charts
-  inbound: '#8673ed',
-  outbound: '#ff938d',
-  chartGrid: '#eff0f5',
-  chartAxis: '#94a3b8',
+  inbound: '#3B82F6',
+  outbound: '#FB7185',
+  chartGrid: '#E6EBF2',
+  chartAxis: '#64748B',
 
-  // Neutrals
-  textPrimary: '#1d2233',
-  textSecondary: '#64748b',
-  textMuted: '#94a3b8',
-  border: '#e8eaf2',
-  background: '#f5f6fb',
-  surface: '#ffffff',
+  // Neutrals (Light-first, no harsh #0F172A dark chrome)
+  textPrimary: '#1E293B',
+  textSecondary: '#475569',
+  textMuted: '#64748B',
+  border: '#E6EBF2',
+  borderStrong: '#CBD5E1',
+  background: '#F6F8FB',
+  surface: '#FFFFFF',
+  surfaceMuted: '#F8FAFC',
 } as const;
 
 export const CHART_COLORS = {
