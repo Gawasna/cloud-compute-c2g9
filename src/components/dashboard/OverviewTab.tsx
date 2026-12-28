@@ -41,10 +41,19 @@ export default function OverviewTab({
   const [periodDays, setPeriodDays] = useState<7 | 14 | 30>(7);
   const [movementType, setMovementType] = useState<'all' | 'in' | 'out'>('all');
 
-  const lowCount = products.filter((p) => p.stock > 0 && p.stock < p.minimum).length;
-  const outCount = products.filter((p) => p.stock === 0).length;
-  const inStockCount = Math.max(0, products.length - lowCount - outCount);
-  const totalUnits = products.reduce((sum, p) => sum + p.stock, 0);
+  const totalProductsCount = dashboardStats
+    ? Number(dashboardStats.summary.total_products)
+    : products.length;
+  const lowCount = dashboardStats
+    ? Number(dashboardStats.summary.low_stock)
+    : products.filter((p) => p.stock > 0 && p.stock < p.minimum).length;
+  const outCount = dashboardStats
+    ? Number(dashboardStats.summary.out_of_stock)
+    : products.filter((p) => p.stock === 0).length;
+  const inStockCount = Math.max(0, totalProductsCount - lowCount - outCount);
+  const totalUnits = dashboardStats
+    ? Number(dashboardStats.summary.total_units)
+    : products.reduce((sum, p) => sum + p.stock, 0);
 
   const recentProducts = products.slice(0, 6);
 
@@ -98,7 +107,7 @@ export default function OverviewTab({
           <>
             <MetricCard
               title={t.overview.totalProducts}
-              value={formatNumber(products.length)}
+              value={formatNumber(totalProductsCount)}
               changeText={t.overview.totalProductsSub}
               changeType="positive"
               icon={<PackageIcon size={18} />}
@@ -218,7 +227,7 @@ export default function OverviewTab({
                 inStockCount={inStockCount}
                 lowStockCount={lowCount}
                 outOfStockCount={outCount}
-                totalProducts={products.length}
+                totalProducts={totalProductsCount}
                 height={180}
                 showLegend={true}
               />

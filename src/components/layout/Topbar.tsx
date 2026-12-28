@@ -6,7 +6,6 @@ import {
   type Page,
   type Role,
   PAGE_NAMES,
-  ROLE_NAMES,
 } from './Sidebar';
 import { BellIcon, LogOutIcon, AlertTriangleIcon, BanIcon } from '@/components/ui/Icons';
 import {
@@ -48,24 +47,39 @@ export default function Topbar({
 }: TopbarProps) {
   const { t } = useI18n();
 
-  const getSubtext = (r: Role) => {
-    return t.topbar.subtext[r] || t.topbar.subtext.viewer;
-  };
-
-  const getPageHeading = (p: Page) => {
-    if (p === 'dashboard') {
-      return t.topbar.welcomeGreeting;
+  const getPageMeta = (p: Page, r: Role): { title: string; subtitle: string } => {
+    switch (p) {
+      case 'dashboard':
+        return {
+          title: t.topbar.welcomeGreeting,
+          subtitle: t.topbar.subtext[r] || t.topbar.subtext.viewer,
+        };
+      case 'products':
+        return { title: t.productsTab.title, subtitle: t.productsTab.desc };
+      case 'archived':
+        return { title: t.archivedTab.title, subtitle: t.archivedTab.desc };
+      case 'categories':
+        return { title: t.categoriesTab.title, subtitle: t.categoriesTab.desc };
+      case 'stock':
+        return { title: t.navigation.stock, subtitle: t.stockTab.intro };
+      case 'transactions':
+        return { title: t.transactionsTab.title, subtitle: t.transactionsTab.desc };
+      case 'reports':
+        return { title: t.reportsTab.title, subtitle: t.reportsTab.desc };
+      case 'users':
+        return { title: t.userManagement.title, subtitle: t.userManagement.desc };
+      default:
+        return { title: t.navigation[p] || PAGE_NAMES[p], subtitle: '' };
     }
-    return t.navigation[p] || PAGE_NAMES[p];
   };
 
-  const pageNavName = (t.navigation[currentPage] || PAGE_NAMES[currentPage] || '').toUpperCase();
+  const pageMeta = getPageMeta(currentPage, role);
   const effectiveAlertCount = alertItems.length > 0 ? alertItems.length : lowStockCount;
   const visibleAlerts = alertItems.slice(0, 6);
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#D9DDE9] bg-white">
-      <div className="mx-auto flex min-h-[68px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3 md:px-6 lg:px-8">
+      <div className="flex min-h-[60px] w-full items-center justify-between gap-3 px-3 py-2.5 md:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -77,29 +91,19 @@ export default function Topbar({
           </button>
 
           <div className="min-w-0">
-            <div className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#68708A]">
-              {t.topbar.systemTitle} / {pageNavName}
-            </div>
-            <h1 className="truncate text-[24px] font-bold leading-tight tracking-tight text-[#181B2C]">
-              {getPageHeading(currentPage)}
+            <h1 className="truncate text-lg font-semibold leading-tight tracking-tight text-[#181B2C]">
+              {pageMeta.title}
             </h1>
-            <p className="hidden truncate text-xs text-[#68708A] sm:block">
-              {getSubtext(role)}
-            </p>
+            {pageMeta.subtitle && (
+              <p className="hidden truncate text-xs text-[#68708A] sm:block">
+                {pageMeta.subtitle}
+              </p>
+            )}
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <LanguageSwitcher />
-
-          <div className="hidden flex-col items-end border-r border-[#D9DDE9] pr-3 leading-tight md:flex">
-            <span className="text-[10px] font-medium uppercase tracking-wider text-[#68708A]">
-              {t.topbar.roleLabel}
-            </span>
-            <strong className="text-xs font-semibold text-[#181B2C]">
-              {t.roles[role] || ROLE_NAMES[role]}
-            </strong>
-          </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

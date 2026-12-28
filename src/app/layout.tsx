@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import { I18nProvider } from '@/lib/i18n';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin', 'vietnamese'],
@@ -37,7 +38,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#F4F5F8] text-[#181B2C]">{children}</body>
+      <body className="font-sans antialiased bg-[#F4F5F8] text-[#181B2C]">
+        <I18nProvider>{children}</I18nProvider>
+      </body>
     </html>
   );
 }

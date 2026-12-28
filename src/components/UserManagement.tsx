@@ -10,16 +10,14 @@ import {
   Unlock,
 } from 'lucide-react';
 import { apiRequest } from '@/lib/api/cloudstock';
+import { paginateArray } from '@/lib/utils/pagination';
 import { useI18n } from '@/lib/i18n';
 import {
   Badge,
   Button,
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -28,6 +26,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  Pagination,
   Table,
   TableBody,
   TableCell,
@@ -53,6 +52,8 @@ const selectClassName =
 export default function UserManagement({ ownId }: { ownId: string }) {
   const { t, formatDate, interpolate } = useI18n();
   const [rows, setRows] = useState<UserRow[]>([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -64,6 +65,8 @@ export default function UserManagement({ ownId }: { ownId: string }) {
     password: '',
     role: 'staff' as Role,
   });
+
+  const paginatedUsers = paginateArray(rows, page, pageSize);
 
   const roleLabels: Record<Role, string> = {
     admin: t.roles.admin,
@@ -127,17 +130,13 @@ export default function UserManagement({ ownId }: { ownId: string }) {
 
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <CardTitle>{t.userManagement.title}</CardTitle>
-            {!loading && (
-              <Badge variant="secondary" className="font-mono tabular-nums">
-                {interpolate(t.userManagement.totalCount, { count: rows.length })}
-              </Badge>
-            )}
-          </div>
-          <CardDescription>{t.userManagement.desc}</CardDescription>
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#D9DDE9] bg-[#ECEEF5] px-4 py-2.5">
+        <div>
+          {!loading && (
+            <Badge variant="secondary" className="font-mono tabular-nums">
+              {interpolate(t.userManagement.totalCount, { count: rows.length })}
+            </Badge>
+          )}
         </div>
 
         <Button
@@ -153,9 +152,9 @@ export default function UserManagement({ ownId }: { ownId: string }) {
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>{t.userManagement.addBtn}</span>
         </Button>
-      </CardHeader>
+      </div>
 
-      <CardContent className="space-y-4 p-5">
+      <CardContent className="space-y-4 p-4">
         {error && (
           <div
             role="alert"
@@ -191,7 +190,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.map((u) => {
+                {paginatedUsers.items.map((u) => {
                   const isOwn = u.id === ownId;
                   const displayName = u.display_name || t.userManagement.notProvided;
                   return (
@@ -311,6 +310,18 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                 )}
               </TableBody>
             </Table>
+            <Pagination
+              page={paginatedUsers.page}
+              pageSize={pageSize}
+              total={paginatedUsers.total}
+              loading={loading}
+              itemLabel={t.userManagement.unitLabel}
+              onPageChange={setPage}
+              onPageSizeChange={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
           </div>
         )}
       </CardContent>

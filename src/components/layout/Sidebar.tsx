@@ -209,14 +209,6 @@ function SidebarContent({
       </nav>
 
       <div className="border-t border-[#CFD4E3] p-3">
-        <div className="mb-2.5 flex items-center gap-2 rounded-md border border-[#B4E3CE] bg-[#E8F7F0] px-2.5 py-1.5 text-[11px] font-medium text-[#0F6E4A]">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#15803D]"
-          />
-          <span className="truncate">{t.common.systemOnline}</span>
-        </div>
-
         <div className="flex items-center gap-2.5 rounded-md border border-[#CFD4E3] bg-white px-2.5 py-2">
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C7CCF4] bg-[#EEF0FC] text-xs font-semibold text-[#4C3FB8]">
             {getAvatarChar(role)}
