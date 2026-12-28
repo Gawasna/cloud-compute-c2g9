@@ -54,6 +54,9 @@ export type { BrandSplashScreenProps } from './BrandSplashScreen';
 export { default as ProductImage } from './ProductImage';
 export type { ProductImageProps } from './ProductImage';
 
+export { default as Pagination } from './Pagination';
+export type { PaginationProps } from './Pagination';
+
 /* shadcn/ui primitives (Calm Daylight Ledger) */
 export { Button, buttonVariants } from './button';
 export type { ButtonProps } from './button';

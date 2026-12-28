@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import MovementChart from '@/components/MovementChart';
 import { apiRequest, downloadReportCsv, type LowStockItem, type ApiDashboard } from '@/lib/api/cloudstock';
+import { paginateArray } from '@/lib/utils/pagination';
 import {
   Badge,
   Button,
@@ -12,6 +13,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Pagination,
   Skeleton,
   Table,
   TableBody,
@@ -26,10 +28,12 @@ import { useI18n } from '@/lib/i18n';
 
 type Summary = ApiDashboard['summary'];
 
-export default function Phase6Reports() {
+export default function InventoryReports() {
   const { t, locale, formatCurrency, formatNumber } = useI18n();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [alerts, setAlerts] = useState<LowStockItem[]>([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState<string | null>(null);
@@ -85,6 +89,7 @@ export default function Phase6Reports() {
 
   const lowStockCount = summary?.low_stock ?? 0;
   const outOfStockCount = summary?.out_of_stock ?? 0;
+  const paginatedAlerts = paginateArray(alerts, page, pageSize);
 
   return (
     <div className="flex flex-col gap-6">
@@ -246,7 +251,7 @@ export default function Phase6Reports() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {alerts.map((p) => (
+                {paginatedAlerts.items.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#474D66]">
                       {p.sku}
@@ -284,6 +289,19 @@ export default function Phase6Reports() {
                 )}
               </TableBody>
             </Table>
+          )}
+          {!loading && (
+            <Pagination
+              page={paginatedAlerts.page}
+              pageSize={pageSize}
+              total={paginatedAlerts.total}
+              itemLabel={t.common.products}
+              onPageChange={setPage}
+              onPageSizeChange={(nextSize) => {
+                setPageSize(nextSize);
+                setPage(1);
+              }}
+            />
           )}
         </CardContent>
       </Card>

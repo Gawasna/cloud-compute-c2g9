@@ -1,15 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Modal, StockBadge, ProductImage, Button, Badge } from '@/components/ui';
+import { Modal, StockBadge, ProductImage, Button } from '@/components/ui';
 import {
   ArrowLeftRightIcon,
   EditIcon,
   renderCategoryIcon,
   EyeIcon,
-  ExternalLinkIcon,
   CloseIcon,
-  ImageIcon,
 } from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 import type { Role } from '@/components/layout/Sidebar';
@@ -24,36 +22,6 @@ export interface ProductDetailModalProps {
   onCreateStockTicket?: (sku: string) => void;
 }
 
-function getImageMeta(url: string | null | undefined) {
-  if (!url) return null;
-  const trimmed = url.trim();
-  if (!trimmed) return null;
-
-  const lower = trimmed.toLowerCase();
-  let format = 'IMAGE';
-  if (lower.includes('.webp') || lower.startsWith('data:image/webp')) {
-    format = 'WEBP';
-  } else if (lower.includes('.png') || lower.startsWith('data:image/png')) {
-    format = 'PNG';
-  } else if (lower.includes('.jpg') || lower.includes('.jpeg') || lower.startsWith('data:image/jpeg')) {
-    format = 'JPEG';
-  } else if (lower.includes('.svg') || lower.startsWith('data:image/svg')) {
-    format = 'SVG';
-  } else if (lower.includes('.avif') || lower.startsWith('data:image/avif')) {
-    format = 'AVIF';
-  } else if (lower.includes('.gif') || lower.startsWith('data:image/gif')) {
-    format = 'GIF';
-  }
-
-  const isCdn = lower.startsWith('http://') || lower.startsWith('https://');
-
-  return {
-    url: trimmed,
-    format,
-    isCdn,
-  };
-}
-
 export default function ProductDetailModal({
   isOpen,
   onClose,
@@ -62,7 +30,7 @@ export default function ProductDetailModal({
   onEdit,
   onCreateStockTicket,
 }: ProductDetailModalProps) {
-  const { t, locale, formatCurrency, formatNumber } = useI18n();
+  const { t, formatCurrency, formatNumber } = useI18n();
   const [showLightbox, setShowLightbox] = useState(false);
 
   // Close lightbox on Escape key press
@@ -85,16 +53,16 @@ export default function ProductDetailModal({
   };
 
   const totalValue = Number(product.stock) * Number(product.price);
-  const imageMeta = getImageMeta(product.imageUrl);
-  const isLightboxVisible = isOpen && showLightbox && !!imageMeta;
+  const imageUrl = product.imageUrl?.trim() || null;
+  const isLightboxVisible = isOpen && showLightbox && Boolean(imageUrl);
 
   return (
     <>
       <Modal
         isOpen={isOpen}
         onClose={handleClose}
-        title={product.name}
-        description={product.secondaryName}
+        closeOnEscape={!isLightboxVisible}
+        title={t.productDetail.title}
         className="max-w-xl"
         actions={
           <>
@@ -103,7 +71,7 @@ export default function ProductDetailModal({
               variant="outline"
               onClick={handleClose}
             >
-              {t.common.cancel}
+              {t.common.close}
             </Button>
 
             {role !== 'viewer' && onCreateStockTicket && (
@@ -138,59 +106,48 @@ export default function ProductDetailModal({
       >
         <div className="flex flex-col gap-4">
           {/* Top Summary Banner */}
-          <div className="flex items-center gap-4 rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] p-4">
-            <div
-              className={`group relative shrink-0 overflow-hidden rounded-[6px] ${
-                imageMeta ? 'cursor-pointer' : 'cursor-default'
-              }`}
-              onClick={() => {
-                if (imageMeta) setShowLightbox(true);
-              }}
-              title={
-                imageMeta
-                  ? locale === 'vi'
-                    ? 'Bấm để xem ảnh kích thước lớn'
-                    : 'Click to view full image'
-                  : undefined
-              }
-            >
-              <ProductImage
-                src={product.imageUrl}
-                alt={product.name}
-                category={product.category}
-                size="xl"
-              />
-              {imageMeta && (
+          <div className="flex items-center gap-4 rounded-lg border border-[#D9DDE9] bg-[#F7F8FB] p-4">
+            {imageUrl ? (
+              <button
+                type="button"
+                onClick={() => setShowLightbox(true)}
+                aria-label={t.productDetail.clickToEnlarge}
+                title={t.productDetail.clickToEnlarge}
+                className="group relative shrink-0 cursor-pointer overflow-hidden rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+              >
+                <ProductImage
+                  src={imageUrl}
+                  alt={product.name}
+                  category={product.category}
+                  size="xl"
+                />
                 <div className="absolute inset-0 flex items-center justify-center bg-[#181B2C]/35 text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-                  <EyeIcon size={22} />
+                  <EyeIcon size={20} />
                 </div>
-              )}
-            </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded bg-[#181B2C]/70 text-white transition-colors duration-150 group-hover:bg-[#4C3FB8]"
+                >
+                  <EyeIcon size={11} />
+                </span>
+              </button>
+            ) : (
+              <div className="shrink-0 overflow-hidden rounded-[6px]">
+                <ProductImage
+                  src={null}
+                  alt={product.name}
+                  category={product.category}
+                  size="xl"
+                />
+              </div>
+            )}
 
             <div className="min-w-0 flex-1">
-              <div className="mb-1.5 flex flex-wrap items-center gap-2">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
                 <span className="font-mono tabular-nums text-xs font-semibold text-[#474D66]">
                   {product.sku}
                 </span>
                 <StockBadge stock={product.stock} minimum={product.minimum} />
-                {imageMeta && (
-                  <>
-                    <Badge
-                      variant="default"
-                      className="px-1.5 py-0 text-[10px] font-bold uppercase tracking-wide"
-                    >
-                      {imageMeta.format}
-                    </Badge>
-                    {imageMeta.isCdn && (
-                      <Badge
-                        variant="success"
-                        className="px-1.5 py-0 text-[10px] font-bold uppercase tracking-wide"
-                      >
-                        CDN
-                      </Badge>
-                    )}
-                  </>
-                )}
               </div>
               <h3 className="truncate text-base font-semibold text-[#181B2C]">
                 {product.name}
@@ -202,52 +159,6 @@ export default function ProductDetailModal({
               )}
             </div>
           </div>
-
-          {/* Image URL & Action Box (if image exists) */}
-          {imageMeta && (
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-2.5">
-              <div className="flex min-w-0 flex-1 items-center gap-2">
-                <span className="flex shrink-0 items-center text-[#4C3FB8]">
-                  <ImageIcon size={16} />
-                </span>
-                <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[#68708A]">
-                  URL:
-                </span>
-                <a
-                  href={imageMeta.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="truncate font-mono text-xs text-[#4C3FB8] transition-colors duration-150 hover:text-[#3B3096] hover:underline"
-                  title={imageMeta.url}
-                >
-                  {imageMeta.url}
-                </a>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-1.5">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setShowLightbox(true)}
-                  className="h-7 px-2.5 text-[11px]"
-                >
-                  <EyeIcon size={12} />
-                  <span>{locale === 'vi' ? 'Xem ảnh' : 'View'}</span>
-                </Button>
-                <a
-                  href={imageMeta.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[#D9DDE9] bg-[#ECEEF5] text-[#474D66] transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
-                  title={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
-                  aria-label={locale === 'vi' ? 'Mở trong tab mới' : 'Open in new tab'}
-                >
-                  <ExternalLinkIcon size={12} />
-                </a>
-              </div>
-            </div>
-          )}
 
           {/* 2-column Detail Specs Grid */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -274,7 +185,7 @@ export default function ProductDetailModal({
 
             <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
               <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
-                {locale === 'vi' ? 'Giá vốn đơn vị' : 'Unit Cost Price'}
+                {t.productDetail.unitCostPrice}
               </span>
               <span className="font-mono tabular-nums text-sm font-semibold text-[#181B2C]">
                 {formatCurrency(product.price)}
@@ -294,11 +205,16 @@ export default function ProductDetailModal({
               </span>
             </div>
 
-            <div className="sm:col-span-2 flex items-center justify-between rounded-lg border border-[#D9DDE9] bg-[#ECEEF5] px-4 py-3.5">
-              <span className="text-xs font-medium text-[#474D66]">
-                {locale === 'vi' ? 'Tổng giá trị hàng tồn' : 'Total Inventory Valuation'}
-              </span>
-              <strong className="font-mono tabular-nums text-base font-bold text-[#4C3FB8]">
+            <div className="sm:col-span-2 flex items-center justify-between gap-4 rounded-lg border border-[#D9DDE9] bg-[#F7F8FB] px-4 py-3.5">
+              <div>
+                <span className="block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
+                  {t.productDetail.totalValuation}
+                </span>
+                <span className="mt-0.5 block font-mono tabular-nums text-xs text-[#68708A]">
+                  {formatNumber(product.stock)} {product.unit.toLowerCase()} × {formatCurrency(product.price)}
+                </span>
+              </div>
+              <strong className="shrink-0 font-mono tabular-nums text-lg font-bold text-[#181B2C]">
                 {formatCurrency(totalValue)}
               </strong>
             </div>
@@ -307,7 +223,7 @@ export default function ProductDetailModal({
       </Modal>
 
       {/* Lightbox / Fullscreen Image Preview */}
-      {isLightboxVisible && (
+      {isLightboxVisible && imageUrl && (
         <div
           role="dialog"
           aria-modal="true"
@@ -315,24 +231,15 @@ export default function ProductDetailModal({
           className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#181B2C]/45 p-6 backdrop-blur-md"
           onClick={() => setShowLightbox(false)}
         >
-          {/* Top Actions */}
+          {/* Top Action */}
           <div
             className="absolute right-6 top-5 z-[1001] flex items-center gap-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <a
-              href={imageMeta.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#D9DDE9] bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#181B2C] shadow-sm transition-colors duration-150 hover:border-[#C7CCF4] hover:bg-[#EEF0FC] hover:text-[#4C3FB8]"
-            >
-              <ExternalLinkIcon size={14} />
-              <span>{locale === 'vi' ? 'Mở tab mới' : 'Open in tab'}</span>
-            </a>
             <button
               type="button"
               onClick={() => setShowLightbox(false)}
-              aria-label={locale === 'vi' ? 'Đóng' : 'Close'}
+              aria-label={t.common.close}
               className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#D9DDE9] bg-white/95 text-[#474D66] shadow-sm transition-colors duration-150 hover:border-[#BAC1D6] hover:bg-white hover:text-[#181B2C]"
             >
               <CloseIcon size={18} />
@@ -347,7 +254,7 @@ export default function ProductDetailModal({
             <div className="overflow-hidden rounded-lg border border-[#D9DDE9] bg-white p-2 shadow-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={imageMeta.url}
+                src={imageUrl}
                 alt={product.name}
                 className="block max-h-[72vh] max-w-[85vw] rounded-md object-contain"
               />
@@ -357,14 +264,6 @@ export default function ProductDetailModal({
                 {product.sku}
               </span>
               <span className="text-sm font-semibold text-[#181B2C]">{product.name}</span>
-              <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold uppercase">
-                {imageMeta.format}
-              </Badge>
-              {imageMeta.isCdn && (
-                <Badge variant="success" className="px-1.5 py-0 text-[10px] font-bold uppercase">
-                  CDN
-                </Badge>
-              )}
             </div>
           </div>
         </div>

@@ -13,6 +13,7 @@ export interface Dictionary {
     refresh: string;
     search: string;
     cancel: string;
+    close: string;
     confirm: string;
     save: string;
     saving: string;
@@ -122,28 +123,52 @@ export interface Dictionary {
     loadingCatalog: string;
     noProducts: string;
   };
+  pagination: {
+    navAria: string;
+    showingRange: string;
+    emptyRange: string;
+    rowsPerPage: string;
+    pageAria: string;
+    sortBy: string;
+  };
   productsTab: {
     title: string;
     desc: string;
     addBtn: string;
     searchPlaceholder: string;
+    allCategories: string;
     productCount: string;
     createTicket: string;
     empty: string;
     clearFilters: string;
     confirmDelete: string;
   };
+  productDetail: {
+    title: string;
+    unitCostPrice: string;
+    totalValuation: string;
+    clickToEnlarge: string;
+  };
   stockTab: {
     intro: string;
     createBtn: string;
     panelTitle: string;
     panelDesc: string;
+    searchPlaceholder: string;
+    empty: string;
+    clearFilters: string;
   };
   transactionsTab: {
     title: string;
     desc: string;
     empty: string;
     createFirst: string;
+    searchPlaceholder: string;
+    allTypes: string;
+    transactionCount: string;
+    clearFilters: string;
+    noMatch: string;
+    unitLabel: string;
   };
   reportsTab: {
     title: string;
@@ -164,6 +189,33 @@ export interface Dictionary {
     desc: string;
     productsCount: string;
     hint: string;
+    searchPlaceholder: string;
+    categoriesCount: string;
+    addBtn: string;
+    addTitle: string;
+    editTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    nameEnLabel: string;
+    nameEnPlaceholder: string;
+    errNameRequired: string;
+    saveError: string;
+    deleteTitle: string;
+    deleteConfirm: string;
+    deleteBlockedHint: string;
+    deleteError: string;
+    createdSuccess: string;
+    updatedSuccess: string;
+    deletedSuccess: string;
+    totalUnits: string;
+    valuation: string;
+    alertsCount: string;
+    healthy: string;
+    itemsInCategory: string;
+    noProductsInCategory: string;
+    noCategoriesMatch: string;
+    emptyCategories: string;
+    unitCostPrice: string;
   };
   archivedTab: {
     title: string;
@@ -256,6 +308,7 @@ export interface Dictionary {
     actionError: string;
     empty: string;
     totalCount: string;
+    unitLabel: string;
     footnote: string;
   };
   footer: {

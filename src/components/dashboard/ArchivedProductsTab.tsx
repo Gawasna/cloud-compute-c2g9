@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { apiRequest, type ArchivedProduct, type ArchivedResponse } from '@/lib/api/cloudstock';
+import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,11 +15,9 @@ import {
   Button,
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
   EmptyState,
   Input,
+  Pagination,
   ProductImage,
   Table,
   TableBody,
@@ -45,6 +44,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [data, setData] = useState<ArchivedResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -57,7 +57,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     let active = true;
 
     apiRequest<ArchivedResponse>(
-      `/products/archived?page=${page}&limit=20&search=${encodeURIComponent(query)}`
+      `/products/archived?page=${page}&limit=${pageSize}&search=${encodeURIComponent(query)}`
     )
       .then((response) => {
         if (!active) return;
@@ -78,7 +78,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     return () => {
       active = false;
     };
-  }, [page, query, reloadTrigger]);
+  }, [page, pageSize, query, reloadTrigger]);
 
   const confirmRestore = async () => {
     const p = restoreTarget;
@@ -109,7 +109,6 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     setReloadTrigger((v) => v + 1);
   };
 
-  const totalPages = Math.max(1, Math.ceil((data?.total ?? 0) / 20));
   const targetDisplayName = restoreTarget
     ? locale === 'vi'
       ? restoreTarget.name
@@ -118,25 +117,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
 
   return (
     <Card>
-      <CardHeader className="flex flex-col gap-3 border-b border-[#D9DDE9] pb-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <CardTitle>{t.archivedTab.title}</CardTitle>
-          <CardDescription className="mt-1">{t.archivedTab.desc}</CardDescription>
-        </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={handleRefresh}
-          disabled={loading}
-          className="shrink-0"
-        >
-          <RotateCcwIcon size={14} />
-          {t.common.refresh}
-        </Button>
-      </CardHeader>
-
-      <CardContent className="space-y-4 pt-5">
+      <CardContent className="space-y-4 p-4">
         <form
           className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
           onSubmit={(e) => {
@@ -162,6 +143,17 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
           <div className="flex items-center gap-2.5">
             <Button variant="secondary" size="default" type="submit">
               {t.common.search}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleRefresh}
+              disabled={loading}
+              className="h-9 shrink-0"
+            >
+              <RotateCcwIcon size={14} />
+              {t.common.refresh}
             </Button>
             <span className="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-[#D9DDE9] bg-[#ECEEF5] px-3 font-mono text-xs font-medium tabular-nums text-[#474D66]">
               {interpolate(t.archivedTab.archivedCount, {
@@ -293,38 +285,23 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#D9DDE9] pt-4">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loading || page <= 1}
-            onClick={() => {
-              setLoading(true);
-              setPage((p) => Math.max(1, p - 1));
-            }}
-          >
-            {t.common.previous}
-          </Button>
-          <span className="px-2 font-mono text-xs tabular-nums text-[#474D66]">
-            {interpolate(t.common.pageOf, {
-              page: formatNumber(page),
-              total: formatNumber(totalPages),
-            })}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loading || page >= totalPages}
-            onClick={() => {
-              setLoading(true);
-              setPage((p) => p + 1);
-            }}
-          >
-            {t.common.next}
-          </Button>
-        </div>
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={data?.total ?? 0}
+          loading={loading}
+          itemLabel={t.common.products}
+          className="rounded-b-lg border-x border-b border-[#D9DDE9]"
+          onPageChange={(nextPage) => {
+            setLoading(true);
+            setPage(nextPage);
+          }}
+          onPageSizeChange={(nextSize) => {
+            setLoading(true);
+            setPageSize(nextSize);
+            setPage(1);
+          }}
+        />
       </CardContent>
 
       <AlertDialog

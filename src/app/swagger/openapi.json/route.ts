@@ -343,6 +343,10 @@ export async function GET() {
             { name: "page", in: "query", schema: { type: "integer", default: 1 } },
             { name: "limit", in: "query", schema: { type: "integer", default: 20 } },
             { name: "search", in: "query", schema: { type: "string" } },
+            { name: "categoryId", in: "query", schema: { type: "string", format: "uuid" } },
+            { name: "status", in: "query", schema: { type: "string", enum: ["all", "in_stock", "low_stock", "out_of_stock"] } },
+            { name: "sortBy", in: "query", schema: { type: "string", enum: ["name", "sku", "category", "stock", "minimum", "price", "created_at"] } },
+            { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc"] } },
           ],
           responses: {
             "200": { description: "Paginated product list" },
@@ -437,10 +441,15 @@ export async function GET() {
       "/api/movements": {
         get: {
           tags: ["Stock Movements"],
-          summary: "List stock movement history",
+          summary: "List stock movement history with pagination and filtering",
           security: [{ BearerAuth: [] }],
-          parameters: [{ name: "limit", in: "query", schema: { type: "integer", default: 50 } }],
-          responses: { "200": { description: "Movement records" } },
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", default: 1 } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 20 } },
+            { name: "type", in: "query", schema: { type: "string", enum: ["IN", "OUT"] } },
+            { name: "search", in: "query", schema: { type: "string" } },
+          ],
+          responses: { "200": { description: "Paginated movement records ({ items, total, page, limit })" } },
         },
         post: {
           tags: ["Stock Movements"],

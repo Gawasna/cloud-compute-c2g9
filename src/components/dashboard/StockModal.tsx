@@ -28,6 +28,7 @@ export interface StockModalProps {
   }) => Promise<void>;
   products: Product[];
   initialSku?: string;
+  initialProduct?: Product | null;
 }
 
 export default function StockModal({
@@ -36,10 +37,16 @@ export default function StockModal({
   onSave,
   products,
   initialSku = '',
+  initialProduct = null,
 }: StockModalProps) {
   const { t, locale, formatNumber, interpolate } = useI18n();
+  const selectableProducts = useMemo(() => {
+    if (!initialProduct) return products;
+    if (products.some((p) => p.id === initialProduct.id)) return products;
+    return [initialProduct, ...products];
+  }, [products, initialProduct]);
   const [selectedSku, setSelectedSku] = useState(
-    initialSku || products[0]?.sku || ''
+    initialSku || initialProduct?.sku || selectableProducts[0]?.sku || ''
   );
   const [type, setType] = useState<'IN' | 'OUT'>('IN');
   const [quantity, setQuantity] = useState('1');
@@ -48,8 +55,8 @@ export default function StockModal({
   const [saving, setSaving] = useState(false);
 
   const selectedProduct = useMemo(
-    () => products.find((p) => p.sku === selectedSku),
-    [products, selectedSku]
+    () => selectableProducts.find((p) => p.sku === selectedSku),
+    [selectableProducts, selectedSku]
   );
 
   const parsedQty = Number(quantity);
@@ -85,7 +92,7 @@ export default function StockModal({
   const previewLabel = locale === 'vi' ? 'Dự kiến tồn kho sau phiếu' : 'Projected Stock Level';
 
   const handleConfirm = async () => {
-    const product = products.find((p) => p.sku === selectedSku);
+    const product = selectableProducts.find((p) => p.sku === selectedSku);
     const qty = Number(quantity);
 
     if (!product) {
@@ -161,7 +168,7 @@ export default function StockModal({
                 <SelectValue placeholder={t.stockModal.productLabel} />
               </SelectTrigger>
               <SelectContent>
-                {products.map((p) => (
+                {selectableProducts.map((p) => (
                   <SelectItem key={p.id} value={p.sku}>
                     {p.name} ({p.sku}) — {t.common.stock}: {formatNumber(p.stock)} {p.unit}
                   </SelectItem>

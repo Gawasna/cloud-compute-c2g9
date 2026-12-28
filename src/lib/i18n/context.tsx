@@ -58,6 +58,7 @@ const defaultContextValue: I18nContextValue = {
 };
 
 const I18nContext = createContext<I18nContextValue>(defaultContextValue);
+const I18nMountedContext = createContext<boolean>(false);
 
 function getClientInitialLocale(): Locale {
   if (typeof window === 'undefined') return DEFAULT_LOCALE;
@@ -77,7 +78,7 @@ function getClientInitialLocale(): Locale {
   return DEFAULT_LOCALE;
 }
 
-export function I18nProvider({
+function I18nProviderRoot({
   children,
   initialLocale,
 }: {
@@ -136,7 +137,25 @@ export function I18nProvider({
     };
   }, [locale, setLocale, toggleLocale, isMounted]);
 
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+  return (
+    <I18nMountedContext.Provider value={true}>
+      <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+    </I18nMountedContext.Provider>
+  );
+}
+
+export function I18nProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  const isAlreadyMounted = useContext(I18nMountedContext);
+  if (isAlreadyMounted) {
+    return <>{children}</>;
+  }
+  return <I18nProviderRoot initialLocale={initialLocale}>{children}</I18nProviderRoot>;
 }
 
 export function useI18n(): I18nContextValue {

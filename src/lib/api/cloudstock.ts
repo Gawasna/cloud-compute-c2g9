@@ -76,6 +76,16 @@ export interface ArchivedProduct {
   image_url?: string | null;
 }
 
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export type ProductsResponse = PaginatedResponse<ApiProduct>;
+export type MovementsResponse = PaginatedResponse<ApiMovement>;
+
 export interface ArchivedResponse {
   items: ArchivedProduct[];
   total: number;

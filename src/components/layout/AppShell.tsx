@@ -52,11 +52,11 @@ function AppShellInner({
           onLogout={onLogout}
         />
 
-        <div className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 md:px-6 lg:px-8">
+        <div className="w-full flex-1 px-3 py-3.5 md:px-4 md:py-4">
           {children}
         </div>
 
-        <footer className="border-t border-[#D9DDE9] px-4 py-4 text-center text-xs text-[#68708A] md:px-6 lg:px-8">
+        <footer className="border-t border-[#D9DDE9] px-3 py-3 text-center text-xs text-[#68708A] md:px-4">
           {t.footer.copyright}
         </footer>
       </main>

@@ -222,8 +222,8 @@ export default function ProductModal({
       if (processedImage?.blob) {
         setStatusText(
           locale === 'vi'
-            ? 'Đang tải ảnh lên Cloudflare R2...'
-            : 'Uploading image to Cloudflare R2...'
+            ? 'Đang tải ảnh lên...'
+            : 'Uploading image...'
         );
 
         const uploadRes = await uploadProductImage(processedImage.blob);
@@ -231,8 +231,8 @@ export default function ProductModal({
           setError(
             uploadRes.error ||
               (locale === 'vi'
-                ? 'Không thể tải ảnh lên Cloudflare R2.'
-                : 'Failed to upload image to Cloudflare R2.')
+                ? 'Không thể tải ảnh lên.'
+                : 'Failed to upload image.')
           );
           setSaving(false);
           setStatusText('');
@@ -333,13 +333,13 @@ export default function ProductModal({
             <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#C7CCF4] border-t-[#4C3FB8]" />
             <span className="text-[13px] font-semibold text-[#181B2C]">
               {locale === 'vi'
-                ? 'Đang tiền xử lý & tối ưu hoá WebP...'
-                : 'Pre-processing & optimizing WebP image...'}
+                ? 'Đang xử lý ảnh...'
+                : 'Processing image...'}
             </span>
             <span className="text-[11px] text-[#68708A]">
               {locale === 'vi'
-                ? 'Đang nén client-side bằng HTML5 Canvas...'
-                : 'Compressing client-side via HTML5 Canvas...'}
+                ? 'Đang tối ưu kích thước ảnh...'
+                : 'Optimizing image size...'}
             </span>
           </div>
         ) : processedImage ? (
@@ -355,9 +355,6 @@ export default function ProductModal({
                 <span className="text-[13px] font-semibold text-[#181B2C]">
                   {locale === 'vi' ? 'Ảnh đã xử lý' : 'Optimized Image'}
                 </span>
-                <Badge variant="default" className="px-1.5 py-0 text-[10px] font-bold tracking-wide">
-                  WEBP
-                </Badge>
                 <span className="font-mono tabular-nums text-[11px] text-[#68708A]">
                   {processedImage.width} × {processedImage.height}px
                 </span>
@@ -410,8 +407,10 @@ export default function ProductModal({
               <div className="mb-0.5 text-[13px] font-semibold text-[#181B2C]">
                 {locale === 'vi' ? 'Ảnh sản phẩm hiện tại' : 'Current Product Image'}
               </div>
-              <span className="block break-all font-mono text-[11px] text-[#68708A]">
-                {existingImageUrl}
+              <span className="block text-[11px] text-[#68708A]">
+                {locale === 'vi'
+                  ? 'Bấm Đổi ảnh để thay thế hoặc Xóa để gỡ ảnh.'
+                  : 'Click Change to replace or Remove to clear.'}
               </span>
             </div>
             <div className="flex shrink-0 flex-col gap-1.5">

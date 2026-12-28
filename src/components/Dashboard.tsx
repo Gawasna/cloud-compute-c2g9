@@ -8,7 +8,6 @@ import {
   type ApiProduct,
   type ApiCategory,
   type ApiUnit,
-  type ApiMovement,
   type ApiDashboard,
 } from '@/lib/api/cloudstock';
 
@@ -31,9 +30,7 @@ import UserManagement from '@/components/UserManagement';
 
 import {
   type Product,
-  type MovementTx,
   mapProductFromApi,
-  mapMovementFromApi,
 } from './dashboard/types';
 
 import OverviewTab from './dashboard/OverviewTab';
@@ -84,10 +81,10 @@ function DashboardContent({ identity }: DashboardProps) {
     () => rawProducts.map((p) => mapProductFromApi(p, locale)),
     [rawProducts, locale]
   );
-  const [transactions, setTransactions] = useState<MovementTx[]>([]);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
   const [units, setUnits] = useState<ApiUnit[]>([]);
   const [dashboardStats, setDashboardStats] = useState<ApiDashboard | null>(null);
+  const [refreshVersion, setRefreshVersion] = useState(0);
 
   const [loading, setLoading] = useState(true);
   const [dataError, setDataError] = useState('');
@@ -96,6 +93,7 @@ function DashboardContent({ identity }: DashboardProps) {
   const [modalType, setModalType] = useState<'product' | 'stock' | null>(null);
   const [editProduct, setEditProduct] = useState<Product | null>(null);
   const [stockInitialSku, setStockInitialSku] = useState('');
+  const [stockInitialProduct, setStockInitialProduct] = useState<Product | null>(null);
   const [pendingDeleteProduct, setPendingDeleteProduct] = useState<Product | null>(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -110,29 +108,18 @@ function DashboardContent({ identity }: DashboardProps) {
   const refreshData = useCallback(async () => {
     setDataError('');
     try {
-      const [list, cats, measure, stats, moves] = await Promise.all([
+      const [list, cats, measure, stats] = await Promise.all([
         apiRequest<{ items: ApiProduct[]; total: number }>('/products?limit=100'),
         apiRequest<ApiCategory[]>('/categories'),
         apiRequest<ApiUnit[]>('/units'),
         apiRequest<ApiDashboard>('/dashboard'),
-        role === 'viewer'
-          ? Promise.resolve([] as ApiMovement[])
-          : apiRequest<ApiMovement[]>('/movements?limit=100'),
       ]);
 
       setRawProducts(list.items);
       setCategories(cats);
       setUnits(measure);
       setDashboardStats(stats);
-      setTransactions(
-        moves.map((m) => mapMovementFromApi(m, ROLE_DISPLAY_NAMES))
-      );
-
-      if (list.total > list.items.length) {
-        setDataError(
-          `Showing ${list.items.length}/${list.total} products. Add pagination to view full catalog.`
-        );
-      }
+      setRefreshVersion((v) => v + 1);
     } catch (err) {
       try {
         captureLooseError(err, { source: 'dashboard.refreshData' });
@@ -147,7 +134,7 @@ function DashboardContent({ identity }: DashboardProps) {
     } finally {
       setLoading(false);
     }
-  }, [role]);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -156,24 +143,13 @@ function DashboardContent({ identity }: DashboardProps) {
       apiRequest<ApiCategory[]>('/categories'),
       apiRequest<ApiUnit[]>('/units'),
       apiRequest<ApiDashboard>('/dashboard'),
-      role === 'viewer'
-        ? Promise.resolve([] as ApiMovement[])
-        : apiRequest<ApiMovement[]>('/movements?limit=100'),
     ])
-      .then(([list, cats, measure, stats, moves]) => {
+      .then(([list, cats, measure, stats]) => {
         if (!active) return;
         setRawProducts(list.items);
         setCategories(cats);
         setUnits(measure);
         setDashboardStats(stats);
-        setTransactions(
-          moves.map((m) => mapMovementFromApi(m, ROLE_DISPLAY_NAMES))
-        );
-        if (list.total > list.items.length) {
-          setDataError(
-            `Showing ${list.items.length}/${list.total} products. Add pagination to view full catalog.`
-          );
-        }
         setLoading(false);
       })
       .catch((err) => {
@@ -194,7 +170,7 @@ function DashboardContent({ identity }: DashboardProps) {
     return () => {
       active = false;
     };
-  }, [role]);
+  }, []);
 
   const alertItems = useMemo(() => {
     return products
@@ -297,8 +273,9 @@ function DashboardContent({ identity }: DashboardProps) {
   );
 
   // Stock Movement
-  const handleOpenStockTicket = (sku?: string) => {
-    setStockInitialSku(sku || products[0]?.sku || '');
+  const handleOpenStockTicket = (sku?: string, product?: Product) => {
+    setStockInitialSku(sku || product?.sku || products[0]?.sku || '');
+    setStockInitialProduct(product || null);
     setModalType('stock');
   };
 
@@ -373,7 +350,8 @@ function DashboardContent({ identity }: DashboardProps) {
         <SafeBoundary name="ProductsTab">
           <ProductsTab
             role={role}
-            products={products}
+            categories={categories}
+            refreshVersion={refreshVersion}
             onAddProduct={handleOpenAddProduct}
             onEditProduct={handleOpenEditProduct}
             onDeleteProduct={handleDeleteProduct}
@@ -390,15 +368,24 @@ function DashboardContent({ identity }: DashboardProps) {
 
       {page === 'categories' && (
         <SafeBoundary name="CategoriesTab">
-          <CategoriesTab categories={categories} products={products} />
+          <CategoriesTab
+            categories={categories}
+            products={products}
+            role={role}
+            onCategoriesChanged={refreshData}
+            onEditProduct={handleOpenEditProduct}
+            onCreateStockTicket={handleOpenStockTicket}
+            onNotify={showToast}
+          />
         </SafeBoundary>
       )}
 
       {page === 'stock' && (
         <SafeBoundary name="StockMovementTab">
           <StockMovementTab
-            products={products}
-            onCreateTicket={() => handleOpenStockTicket()}
+            categories={categories}
+            refreshVersion={refreshVersion}
+            onCreateTicket={handleOpenStockTicket}
           />
         </SafeBoundary>
       )}
@@ -406,7 +393,8 @@ function DashboardContent({ identity }: DashboardProps) {
       {page === 'transactions' && (
         <SafeBoundary name="TransactionsTab">
           <TransactionsTab
-            transactions={transactions}
+            refreshVersion={refreshVersion}
+            roleDisplayNames={ROLE_DISPLAY_NAMES}
             onCreateTicket={role !== 'viewer' ? () => handleOpenStockTicket() : undefined}
           />
         </SafeBoundary>
@@ -435,12 +423,13 @@ function DashboardContent({ identity }: DashboardProps) {
       />
 
       <StockModal
-        key={modalType === 'stock' ? stockInitialSku || 'default-stock' : 'closed-stock'}
+        key={modalType === 'stock' ? stockInitialProduct?.id || stockInitialSku || 'default-stock' : 'closed-stock'}
         isOpen={modalType === 'stock'}
         onClose={() => setModalType(null)}
         onSave={handleSaveStockTicket}
         products={products}
         initialSku={stockInitialSku}
+        initialProduct={stockInitialProduct}
       />
 
       <AlertDialog

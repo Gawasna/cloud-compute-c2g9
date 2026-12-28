@@ -2,27 +2,63 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { createApiHandler, ApiError, isValidUuid } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
-import { toSearchPattern } from "@/lib/utils/sql";
+import {
+  toSearchPattern,
+  resolveProductOrderBy,
+  normalizeStockStatusFilter,
+} from "@/lib/utils/sql";
 import { normalizeText, normalizeOptionalText, normalizeSku, isValidSku } from "@/lib/utils/normalize";
 import { invalidateInventoryCaches } from "@/lib/cache/redis";
 
 export const GET = createApiHandler(
   async (request, { searchParams }) => {
-    const page = Math.max(1, Number(searchParams.get("page")) || 1);
-    const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 20));
+    const page = Math.max(1, Math.floor(Number(searchParams.get("page")) || 1));
+    const limit = Math.min(100, Math.max(1, Math.floor(Number(searchParams.get("limit")) || 20)));
     const offset = (page - 1) * limit;
 
-    const baseQuery = `from public.products p
-      join public.categories c on c.id = p.category_id
-      join public.units u on u.id = p.unit_id
-      where p.deleted_at is null and (
+    const categoryId = (searchParams.get("categoryId") || "").trim();
+    if (categoryId && categoryId !== "all" && !isValidUuid(categoryId)) {
+      throw new ApiError(400, "Invalid categoryId filter");
+    }
+
+    const status = normalizeStockStatusFilter(searchParams.get("status"));
+    const orderBy = resolveProductOrderBy(
+      searchParams.get("sortBy"),
+      searchParams.get("sortDir")
+    );
+
+    const whereClauses: string[] = [
+      "p.deleted_at is null",
+      `(
         p.name ilike $1 or
         coalesce(p.name_en, '') ilike $1 or
         p.sku ilike $1 or
         c.name ilike $1 or
         coalesce(c.name_en, '') ilike $1
-      )`;
-    const terms = [toSearchPattern(searchParams.get("search"))];
+      )`,
+    ];
+    const params: unknown[] = [toSearchPattern(searchParams.get("search"))];
+
+    if (categoryId && categoryId !== "all") {
+      params.push(categoryId);
+      whereClauses.push(`p.category_id = $${params.length}`);
+    }
+
+    if (status === "out_of_stock") {
+      whereClauses.push("p.stock_quantity = 0");
+    } else if (status === "low_stock") {
+      whereClauses.push("p.stock_quantity > 0 and p.stock_quantity < p.minimum_stock");
+    } else if (status === "in_stock") {
+      whereClauses.push("p.stock_quantity > 0 and p.stock_quantity >= p.minimum_stock");
+    }
+
+    const baseQuery = `from public.products p
+      join public.categories c on c.id = p.category_id
+      join public.units u on u.id = p.unit_id
+      where ${whereClauses.join(" and ")}`;
+
+    const limitIdx = params.length + 1;
+    const offsetIdx = params.length + 2;
 
     const [itemsResult, countResult] = await Promise.all([
       query(
@@ -30,10 +66,10 @@ export const GET = createApiHandler(
           c.name as category_name, c.name_en as category_name_en,
           u.symbol as unit_symbol, u.symbol_en as unit_symbol_en
          ${baseQuery}
-         order by p.created_at desc limit $2 offset $3`,
-        [...terms, limit, offset]
+         order by ${orderBy} limit $${limitIdx} offset $${offsetIdx}`,
+        [...params, limit, offset]
       ),
-      query<{ count: number }>(`select count(*)::int as count ${baseQuery}`, terms),
+      query<{ count: number }>(`select count(*)::int as count ${baseQuery}`, params),
     ]);
 
     return NextResponse.json({

@@ -11,6 +11,7 @@ export interface ModalProps {
   children: ReactNode;
   actions?: ReactNode;
   className?: string;
+  closeOnEscape?: boolean;
 }
 
 export default function Modal({
@@ -21,9 +22,10 @@ export default function Modal({
   children,
   actions,
   className = '',
+  closeOnEscape = true,
 }: ModalProps) {
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !closeOnEscape) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -33,7 +35,7 @@ export default function Modal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, closeOnEscape, onClose]);
 
   if (!isOpen) return null;
 

@@ -26,11 +26,19 @@ import {
   Tv,
   Home,
   Shirt,
+  Headphones,
+  Wifi,
+  PenTool,
   Folder,
   Eye,
   EyeOff,
   Globe,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
   LogOut,
   Image as LucideImage,
   type LucideProps,
@@ -99,6 +107,11 @@ export const EyeIcon = createIcon(Eye);
 export const EyeOffIcon = createIcon(EyeOff);
 export const GlobeIcon = createIcon(Globe);
 export const ChevronDownIcon = createIcon(ChevronDown);
+export const ChevronLeftIcon = createIcon(ChevronLeft);
+export const ChevronRightIcon = createIcon(ChevronRight);
+export const ArrowUpDownIcon = createIcon(ArrowUpDown);
+export const ArrowUpIcon = createIcon(ArrowUp);
+export const ArrowDownIcon = createIcon(ArrowDown);
 export const LogOutIcon = createIcon(LogOut);
 export const ImageIcon = createIcon(LucideImage);
 
@@ -113,6 +126,9 @@ export const FlagIcon = createIcon(Flag);
 export const TvIcon = createIcon(Tv);
 export const HomeIcon = createIcon(Home);
 export const ShirtIcon = createIcon(Shirt);
+export const HeadphonesIcon = createIcon(Headphones);
+export const WifiIcon = createIcon(Wifi);
+export const PenToolIcon = createIcon(PenTool);
 export const FolderIcon = createIcon(Folder);
 
 /**
@@ -123,11 +139,20 @@ export function getCategoryIconComponent(category: string = ''): React.Component
   if (c.includes('electronics') || c.includes('điện tử')) {
     return TvIcon;
   }
-  if (c.includes('home') || c.includes('gia dụng')) {
+  if (c.includes('home') || c.includes('appliance') || c.includes('gia dụng')) {
     return HomeIcon;
   }
   if (c.includes('fashion') || c.includes('thời trang') || c.includes('apparel')) {
     return ShirtIcon;
+  }
+  if (c.includes('accessor') || c.includes('phụ kiện')) {
+    return HeadphonesIcon;
+  }
+  if (c.includes('network') || c.includes('thiết bị mạng') || c.includes('mạng')) {
+    return WifiIcon;
+  }
+  if (c.includes('stationery') || c.includes('văn phòng phẩm') || c.includes('office')) {
+    return PenToolIcon;
   }
   return FolderIcon;
 }
