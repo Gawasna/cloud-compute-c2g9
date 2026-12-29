@@ -15,7 +15,7 @@ const URL_ = process.env.TEST_DATABASE_URL;
 const skip = URL_ ? false : "TEST_DATABASE_URL not set (real-PostgreSQL tests skipped)";
 
 describe("Integration (real PostgreSQL): inventory ledger, concurrency and constraints", { skip }, () => {
-  let admin, withTransaction, getDbPool, applyStockMovement, toSearchPattern;
+  let admin, withTransaction, getDbPool, runWithRlsContext, applyStockMovement, toSearchPattern;
   const USER = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
   let categoryId, unitId;
 
@@ -27,7 +27,9 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
     return r.rows[0].id;
   }
   const move = (productId, type, quantity) =>
-    withTransaction((c) => applyStockMovement(c, { productId, type, quantity, note: null }, USER));
+    runWithRlsContext({ userId: USER, role: "staff" }, () =>
+      withTransaction((c) => applyStockMovement(c, { productId, type, quantity, note: null }, USER))
+    );
 
   before(async () => {
     const dbName = new URL(URL_).pathname.slice(1);
@@ -47,7 +49,7 @@ describe("Integration (real PostgreSQL): inventory ledger, concurrency and const
     process.env.DATABASE_URL = URL_;
     process.env.DATABASE_SSL_CA_PATH = "/nonexistent-ca.crt"; // local test DB has no TLS
     process.env.DATABASE_POOL_SIZE = "30";
-    ({ withTransaction, getDbPool } = await import("../../src/lib/db/client.ts"));
+    ({ withTransaction, getDbPool, runWithRlsContext } = await import("../../src/lib/db/client.ts"));
     ({ applyStockMovement } = await import("../../src/server/services/stock.ts"));
     ({ toSearchPattern } = await import("../../src/lib/utils/sql.ts"));
   });
