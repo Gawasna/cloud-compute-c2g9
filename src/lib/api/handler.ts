@@ -2,6 +2,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { authenticateUser, requireRoles } from "@/lib/auth/guard";
 import type { AuthUser, Role } from "@/lib/auth/types";
+import { runWithRlsContext } from "@/lib/db/rls-context";
 import { handleApiError } from "./errors";
 
 export interface ApiHandlerContext<TParams = Record<string, string>> {
@@ -63,13 +64,23 @@ export function createApiHandler<TParams = Record<string, string>>(
 
       const url = new URL(request.url);
 
-      const response = await fn(request, {
-        user,
-        params: resolvedParams,
-        searchParams: url.searchParams,
-        requestId,
-        req: request,
-      });
+      const response = user
+        ? await runWithRlsContext({ userId: user.id, role: user.role }, () =>
+            fn(request, {
+              user,
+              params: resolvedParams,
+              searchParams: url.searchParams,
+              requestId,
+              req: request,
+            })
+          )
+        : await fn(request, {
+            user,
+            params: resolvedParams,
+            searchParams: url.searchParams,
+            requestId,
+            req: request,
+          });
 
       const elapsed = Math.round(performance.now() - start);
       response.headers.set("x-request-id", requestId);
