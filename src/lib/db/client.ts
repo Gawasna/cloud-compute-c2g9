@@ -2,6 +2,14 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import { Pool, type PoolClient, type QueryResultRow } from "pg";
+import {
+  applyRlsSession,
+  getRlsContext,
+  runWithRlsContext,
+  type RlsContext,
+} from "./rls-context";
+
+export { getRlsContext, runWithRlsContext, type RlsContext };
 
 const globalForDb = globalThis as unknown as { __dbPool: Pool | undefined };
 
@@ -44,9 +52,10 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params: unknown[] = []
 ): Promise<{ rows: T[]; rowCount: number | null }> {
-  const pool = getDbPool();
-  const res = await pool.query<T>(text, params);
-  return { rows: res.rows, rowCount: res.rowCount };
+  return withTransaction(async (client) => {
+    const res = await client.query<T>(text, params);
+    return { rows: res.rows, rowCount: res.rowCount };
+  });
 }
 
 export async function withTransaction<T>(
@@ -56,6 +65,7 @@ export async function withTransaction<T>(
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+    await applyRlsSession(client);
     const result = await callback(client);
     await client.query("COMMIT");
     return result;

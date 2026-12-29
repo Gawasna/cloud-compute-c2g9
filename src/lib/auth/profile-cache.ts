@@ -1,5 +1,6 @@
 import "server-only";
 import { query } from "@/lib/db/client";
+import { runWithRlsContext } from "@/lib/db/rls-context";
 import { ApiError } from "@/lib/api/errors";
 import type { Role, UserProfile } from "./types";
 
@@ -27,9 +28,11 @@ export async function fetchProfileWithDeduping(userId: string): Promise<UserProf
 
   let inFlight = inFlightProfiles.get(userId);
   if (!inFlight) {
-    inFlight = query<UserProfile>(
-      "select role, is_active from public.profiles where id = $1",
-      [userId]
+    inFlight = runWithRlsContext({ userId }, () =>
+      query<UserProfile>(
+        "select role, is_active from public.profiles where id = $1",
+        [userId]
+      )
     )
       .then((res) => res.rows[0] || null)
       .finally(() => {
