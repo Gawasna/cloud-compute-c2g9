@@ -60,6 +60,15 @@ export function normalizeSortDirection(
   return fallback;
 }
 
+/** Orders records <= now() first, pushing future or null timestamps to the end. */
+function buildTimePriorityOrderBy(
+  column: string,
+  dir: SortDirection,
+  tieBreaker: string
+): string {
+  return `case when ${column} <= now() then 0 else 1 end asc, ${column} ${dir}, ${tieBreaker}`;
+}
+
 /** Maps user-supplied sortBy/sortDir strictly through static allowlists for ORDER BY clauses. */
 export function resolveProductOrderBy(
   sortBy?: string | null,
@@ -67,18 +76,21 @@ export function resolveProductOrderBy(
 ): string {
   const key = String(sortBy ?? "").trim();
   if (!Object.prototype.hasOwnProperty.call(PRODUCT_SORT_COLUMNS, key)) {
-    return "p.created_at desc, p.id desc";
+    return buildTimePriorityOrderBy("p.created_at", "desc", "p.id desc");
   }
   const column = PRODUCT_SORT_COLUMNS[key as ProductSortKey];
   const dir: SortDirection =
     String(sortDir ?? "").trim().toLowerCase() === "asc" ? "asc" : "desc";
+  if (key === "updated_at" || key === "created_at") {
+    return buildTimePriorityOrderBy(column, dir, "p.id desc");
+  }
   return `${column} ${dir}, p.id desc`;
 }
 
 /** Resolves ORDER BY clause for append-only stock_movements (created_at only). */
 export function resolveMovementOrderBy(sortDir?: string | null): string {
   const dir = normalizeSortDirection(sortDir, "desc");
-  return `m.created_at ${dir}, m.id ${dir}`;
+  return buildTimePriorityOrderBy("m.created_at", dir, `m.id ${dir}`);
 }
 
 /** Resolves ORDER BY clause for archived products with allowlist and direction aliases. */
@@ -89,9 +101,12 @@ export function resolveArchivedProductOrderBy(
   const key = String(sortBy ?? "").trim();
   const dir = normalizeSortDirection(sortDir, "desc");
   if (!Object.prototype.hasOwnProperty.call(ARCHIVED_PRODUCT_SORT_COLUMNS, key)) {
-    return `p.deleted_at ${dir}, p.id ${dir}`;
+    return buildTimePriorityOrderBy("p.deleted_at", dir, `p.id ${dir}`);
   }
   const column = ARCHIVED_PRODUCT_SORT_COLUMNS[key as ArchivedProductSortKey];
+  if (key === "deleted_at" || key === "updated_at" || key === "created_at") {
+    return buildTimePriorityOrderBy(column, dir, `p.id ${dir}`);
+  }
   return `${column} ${dir}, p.id ${dir}`;
 }
 
@@ -107,6 +122,9 @@ export function resolveCategoryOrderBy(
   const column = CATEGORY_SORT_COLUMNS[key as CategorySortKey];
   const fallbackDir: SortDirection = key === "name" ? "asc" : "desc";
   const dir = normalizeSortDirection(sortDir, fallbackDir);
+  if (key === "updated_at" || key === "created_at") {
+    return buildTimePriorityOrderBy(column, dir, `id ${dir}`);
+  }
   return `${column} ${dir}, id ${dir}`;
 }
 
@@ -118,11 +136,14 @@ export function resolveUserOrderBy(
   const key = String(sortBy ?? "").trim();
   if (!Object.prototype.hasOwnProperty.call(USER_SORT_COLUMNS, key)) {
     const dir = normalizeSortDirection(sortDir, "desc");
-    return `created_at ${dir}, id ${dir}`;
+    return buildTimePriorityOrderBy("created_at", dir, `id ${dir}`);
   }
   const column = USER_SORT_COLUMNS[key as UserSortKey];
   const fallbackDir: SortDirection = key === "display_name" ? "asc" : "desc";
   const dir = normalizeSortDirection(sortDir, fallbackDir);
+  if (key === "created_at" || key === "updated_at") {
+    return buildTimePriorityOrderBy(column, dir, `id ${dir}`);
+  }
   return `${column} ${dir}, id ${dir}`;
 }
 

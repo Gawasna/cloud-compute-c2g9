@@ -13,7 +13,7 @@ import {
   Unlock,
 } from 'lucide-react';
 import { apiRequest } from '@/lib/api/cloudstock';
-import { paginateArray } from '@/lib/utils/pagination';
+import { compareTimestampsNowFirst, paginateArray } from '@/lib/utils/pagination';
 import type { SortDirection } from '@/lib/utils/sql';
 import { useI18n } from '@/lib/i18n';
 import {
@@ -78,10 +78,9 @@ export default function UserManagement({ ownId }: { ownId: string }) {
     list.sort((a, b) => {
       const valA = sortField === 'updated_at' ? a.updated_at || a.created_at : a.created_at;
       const valB = sortField === 'updated_at' ? b.updated_at || b.created_at : b.created_at;
-      const timeA = Date.parse(valA || '') || 0;
-      const timeB = Date.parse(valB || '') || 0;
-      if (timeA !== timeB) {
-        return sortDir === 'desc' ? timeB - timeA : timeA - timeB;
+      const timeCmp = compareTimestampsNowFirst(valA, valB, sortDir);
+      if (timeCmp !== 0) {
+        return timeCmp;
       }
       return a.id.localeCompare(b.id);
     });

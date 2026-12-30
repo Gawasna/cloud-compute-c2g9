@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { apiRequest } from '@/lib/api/cloudstock';
-import { paginateArray } from '@/lib/utils/pagination';
+import { compareTimestampsNowFirst, paginateArray } from '@/lib/utils/pagination';
 import type { SortDirection } from '@/lib/utils/sql';
 import {
   AlertDialog,
@@ -176,10 +176,13 @@ export default function CategoriesTab({
       if (categorySort === 'name') {
         return a.primaryName.localeCompare(b.primaryName, locale);
       }
-      const timeA = Date.parse(a.item.updated_at || a.item.created_at || '') || 0;
-      const timeB = Date.parse(b.item.updated_at || b.item.created_at || '') || 0;
-      if (timeA !== timeB) {
-        return categorySort === 'latest' ? timeB - timeA : timeA - timeB;
+      const timeCmp = compareTimestampsNowFirst(
+        a.item.updated_at || a.item.created_at,
+        b.item.updated_at || b.item.created_at,
+        categorySort === 'latest' ? 'desc' : 'asc'
+      );
+      if (timeCmp !== 0) {
+        return timeCmp;
       }
       return a.primaryName.localeCompare(b.primaryName, locale);
     });
@@ -200,10 +203,13 @@ export default function CategoriesTab({
     if (!activeCategory) return [];
     const items = [...activeCategory.items];
     items.sort((a, b) => {
-      const timeA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
-      const timeB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
-      if (timeA !== timeB) {
-        return itemSortDir === 'desc' ? timeB - timeA : timeA - timeB;
+      const timeCmp = compareTimestampsNowFirst(
+        a.updatedAt || a.createdAt,
+        b.updatedAt || b.createdAt,
+        itemSortDir
+      );
+      if (timeCmp !== 0) {
+        return timeCmp;
       }
       return a.name.localeCompare(b.name, locale);
     });

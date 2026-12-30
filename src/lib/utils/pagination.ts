@@ -91,3 +91,28 @@ export function paginateArray<T>(
     total,
   };
 }
+
+/** Compares ISO timestamps, placing valid values <= nowMs ahead of future or invalid values. */
+export function compareTimestampsNowFirst(
+  rawA?: string | null,
+  rawB?: string | null,
+  dir: 'asc' | 'desc' = 'desc',
+  nowMs: number = Date.now()
+): number {
+  const parsedA = rawA ? Date.parse(rawA) : Number.NaN;
+  const parsedB = rawB ? Date.parse(rawB) : Number.NaN;
+  const validA = Number.isFinite(parsedA);
+  const validB = Number.isFinite(parsedB);
+
+  const rankA = validA && parsedA <= nowMs ? 0 : 1;
+  const rankB = validB && parsedB <= nowMs ? 0 : 1;
+  if (rankA !== rankB) {
+    return rankA - rankB;
+  }
+
+  if (!validA && !validB) return 0;
+  if (!validA) return 1;
+  if (!validB) return -1;
+
+  return dir === 'desc' ? parsedB - parsedA : parsedA - parsedB;
+}
