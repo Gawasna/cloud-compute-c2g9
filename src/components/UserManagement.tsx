@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
   CheckCircle2,
   Lock,
   Plus,
@@ -11,6 +14,7 @@ import {
 } from 'lucide-react';
 import { apiRequest } from '@/lib/api/cloudstock';
 import { paginateArray } from '@/lib/utils/pagination';
+import type { SortDirection } from '@/lib/utils/sql';
 import { useI18n } from '@/lib/i18n';
 import {
   Badge,
@@ -44,6 +48,7 @@ type UserRow = {
   role: Role;
   is_active: boolean;
   created_at: string;
+  updated_at?: string;
 };
 
 const selectClassName =
@@ -52,6 +57,8 @@ const selectClassName =
 export default function UserManagement({ ownId }: { ownId: string }) {
   const { t, formatDate, interpolate } = useI18n();
   const [rows, setRows] = useState<UserRow[]>([]);
+  const [sortField, setSortField] = useState<'updated_at' | 'created_at'>('updated_at');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [loading, setLoading] = useState(true);
@@ -66,7 +73,32 @@ export default function UserManagement({ ownId }: { ownId: string }) {
     role: 'staff' as Role,
   });
 
-  const paginatedUsers = paginateArray(rows, page, pageSize);
+  const sortedRows = useMemo(() => {
+    const list = [...rows];
+    list.sort((a, b) => {
+      const valA = sortField === 'updated_at' ? a.updated_at || a.created_at : a.created_at;
+      const valB = sortField === 'updated_at' ? b.updated_at || b.created_at : b.created_at;
+      const timeA = Date.parse(valA || '') || 0;
+      const timeB = Date.parse(valB || '') || 0;
+      if (timeA !== timeB) {
+        return sortDir === 'desc' ? timeB - timeA : timeA - timeB;
+      }
+      return a.id.localeCompare(b.id);
+    });
+    return list;
+  }, [rows, sortField, sortDir]);
+
+  const paginatedUsers = paginateArray(sortedRows, page, pageSize);
+
+  const handleSortTime = (field: 'updated_at' | 'created_at') => {
+    setPage(1);
+    if (sortField === field) {
+      setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setSortField(field);
+      setSortDir('desc');
+    }
+  };
 
   const roleLabels: Record<Role, string> = {
     admin: t.roles.admin,
@@ -139,19 +171,34 @@ export default function UserManagement({ ownId }: { ownId: string }) {
           )}
         </div>
 
-        <Button
-          type="button"
-          variant="primary"
-          size="sm"
-          onClick={() => {
-            setError('');
-            setMessage('');
-            setShowCreate(true);
-          }}
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>{t.userManagement.addBtn}</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <select
+            value={sortDir === 'desc' ? 'latest' : 'oldest'}
+            onChange={(e) => {
+              setSortDir(e.target.value === 'oldest' ? 'asc' : 'desc');
+              setPage(1);
+            }}
+            aria-label={t.common.sortByTime}
+            className={`${selectClassName} h-8 text-xs`}
+          >
+            <option value="latest">{t.common.sortLatest}</option>
+            <option value="oldest">{t.common.sortOldest}</option>
+          </select>
+
+          <Button
+            type="button"
+            variant="primary"
+            size="sm"
+            onClick={() => {
+              setError('');
+              setMessage('');
+              setShowCreate(true);
+            }}
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>{t.userManagement.addBtn}</span>
+          </Button>
+        </div>
       </div>
 
       <CardContent className="space-y-4 p-4">
@@ -176,7 +223,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
         )}
 
         {loading ? (
-          <TableSkeleton rows={5} cols={5} hasAvatar={false} />
+          <TableSkeleton rows={5} cols={6} hasAvatar={false} />
         ) : (
           <div className="overflow-hidden rounded-md border border-[#D9DDE9]">
             <Table>
@@ -185,7 +232,52 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                   <TableHead>{t.userManagement.memberCol}</TableHead>
                   <TableHead>{t.userManagement.roleCol}</TableHead>
                   <TableHead>{t.userManagement.statusCol}</TableHead>
-                  <TableHead>{t.userManagement.createdAtCol}</TableHead>
+                  <TableHead>
+                    <button
+                      type="button"
+                      onClick={() => handleSortTime('created_at')}
+                      aria-label={interpolate(t.pagination.sortBy, {
+                        column: t.userManagement.createdAtCol,
+                      })}
+                      className={`inline-flex cursor-pointer items-center gap-1 text-left transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] ${
+                        sortField === 'created_at' ? 'text-[#4C3FB8]' : ''
+                      }`}
+                    >
+                      <span>{t.userManagement.createdAtCol}</span>
+                      {sortField === 'created_at' ? (
+                        sortDir === 'desc' ? (
+                          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
+                      )}
+                    </button>
+                  </TableHead>
+                  <TableHead>
+                    <button
+                      type="button"
+                      onClick={() => handleSortTime('updated_at')}
+                      aria-label={interpolate(t.pagination.sortBy, {
+                        column: t.userManagement.updatedAtCol,
+                      })}
+                      className={`inline-flex cursor-pointer items-center gap-1 text-left transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4] ${
+                        sortField === 'updated_at' ? 'text-[#4C3FB8]' : ''
+                      }`}
+                    >
+                      <span>{t.userManagement.updatedAtCol}</span>
+                      {sortField === 'updated_at' ? (
+                        sortDir === 'desc' ? (
+                          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
+                      )}
+                    </button>
+                  </TableHead>
                   <TableHead className="text-right">{t.userManagement.actionCol}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -253,6 +345,9 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                       <TableCell className="font-mono text-xs text-[#474D66] tabular-nums whitespace-nowrap">
                         {formatDate(u.created_at)}
                       </TableCell>
+                      <TableCell className="font-mono text-xs text-[#68708A] tabular-nums whitespace-nowrap">
+                        {formatDate(u.updated_at || u.created_at)}
+                      </TableCell>
                       <TableCell className="text-right">
                         <Button
                           type="button"
@@ -303,7 +398,7 @@ export default function UserManagement({ ownId }: { ownId: string }) {
                 })}
                 {!rows.length && (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={5} className="py-10 text-center text-sm text-[#68708A]">
+                    <TableCell colSpan={6} className="py-10 text-center text-sm text-[#68708A]">
                       {t.userManagement.empty}
                     </TableCell>
                   </TableRow>

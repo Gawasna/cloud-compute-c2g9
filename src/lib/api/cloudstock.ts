@@ -19,12 +19,16 @@ export interface ApiProduct {
   stock_quantity: number;
   minimum_stock: number;
   image_url?: string | null;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface ApiCategory {
   id: string;
   name: string;
   name_en?: string | null;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface ApiUnit {
@@ -72,6 +76,8 @@ export interface ArchivedProduct {
   unit_symbol: string;
   unit_symbol_en: string | null;
   stock_quantity: number;
+  created_at?: string;
+  updated_at?: string;
   deleted_at: string;
   image_url?: string | null;
 }
@@ -168,6 +174,7 @@ export interface LowStockItem {
   minimum_stock: number;
   shortage: number;
   status: 'OUT' | 'LOW';
+  updated_at?: string;
 }
 
 export async function downloadReportCsv(

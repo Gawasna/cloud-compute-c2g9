@@ -30,7 +30,7 @@ export default function ProductDetailModal({
   onEdit,
   onCreateStockTicket,
 }: ProductDetailModalProps) {
-  const { t, formatCurrency, formatNumber } = useI18n();
+  const { t, formatCurrency, formatNumber, formatDate } = useI18n();
   const [showLightbox, setShowLightbox] = useState(false);
 
   // Close lightbox on Escape key press
@@ -217,6 +217,24 @@ export default function ProductDetailModal({
               <strong className="shrink-0 font-mono tabular-nums text-lg font-bold text-[#181B2C]">
                 {formatCurrency(totalValue)}
               </strong>
+            </div>
+
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
+                {t.common.createdAt}
+              </span>
+              <span className="font-mono tabular-nums text-xs font-medium text-[#474D66]">
+                {product.createdAt ? formatDate(product.createdAt) : '—'}
+              </span>
+            </div>
+
+            <div className="rounded-lg border border-[#D9DDE9] bg-white px-3.5 py-3">
+              <span className="mb-1 block text-[11px] font-medium uppercase tracking-[0.04em] text-[#68708A]">
+                {t.common.updatedAt}
+              </span>
+              <span className="font-mono tabular-nums text-xs font-medium text-[#474D66]">
+                {product.updatedAt ? formatDate(product.updatedAt) : '—'}
+              </span>
             </div>
           </div>
         </div>

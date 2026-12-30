@@ -45,6 +45,12 @@ export interface Dictionary {
     inbound: string;
     outbound: string;
     ticketId: string;
+    createdAt: string;
+    updatedAt: string;
+    sortByTime: string;
+    sortLatest: string;
+    sortOldest: string;
+    sortCustom: string;
   };
   navigation: {
     dashboard: string;
@@ -183,6 +189,7 @@ export interface Dictionary {
     shortage: string;
     emptyAlerts: string;
     chartTitle: string;
+    sortPriority: string;
   };
   categoriesTab: {
     title: string;
@@ -216,6 +223,8 @@ export interface Dictionary {
     noCategoriesMatch: string;
     emptyCategories: string;
     unitCostPrice: string;
+    sortByName: string;
+    updatedPrefix: string;
   };
   archivedTab: {
     title: string;
@@ -287,6 +296,7 @@ export interface Dictionary {
     roleCol: string;
     statusCol: string;
     createdAtCol: string;
+    updatedAtCol: string;
     actionCol: string;
     notProvided: string;
     noEmail: string;

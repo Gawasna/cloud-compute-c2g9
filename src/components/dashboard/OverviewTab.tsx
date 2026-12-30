@@ -37,7 +37,7 @@ export default function OverviewTab({
   dashboardStats,
   onNavigateTab,
 }: OverviewTabProps) {
-  const { t, locale, formatNumber, formatWeekday } = useI18n();
+  const { t, locale, formatNumber, formatDate, formatWeekday } = useI18n();
   const [periodDays, setPeriodDays] = useState<7 | 14 | 30>(7);
   const [movementType, setMovementType] = useState<'all' | 'in' | 'out'>('all');
 
@@ -258,11 +258,11 @@ export default function OverviewTab({
 
         {loading ? (
           <div className="p-4">
-            <TableSkeleton rows={4} cols={6} />
+            <TableSkeleton rows={4} cols={7} />
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-[#D9DDE9] bg-[#ECEEF5]">
                   <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
@@ -282,6 +282,9 @@ export default function OverviewTab({
                   </th>
                   <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
                     {t.common.status}
+                  </th>
+                  <th className="px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#68708A]">
+                    {t.common.updatedAt}
                   </th>
                 </tr>
               </thead>
@@ -313,11 +316,14 @@ export default function OverviewTab({
                     <td className="px-4 py-2.5">
                       <StockBadge stock={p.stock} minimum={p.minimum} />
                     </td>
+                    <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-[#68708A] tabular-nums">
+                      {p.updatedAt ? formatDate(p.updatedAt) : '—'}
+                    </td>
                   </tr>
                 ))}
                 {recentProducts.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-[13px] text-[#68708A]">
+                    <td colSpan={7} className="px-4 py-10 text-center text-[13px] text-[#68708A]">
                       {t.overview.noProducts}
                     </td>
                   </tr>

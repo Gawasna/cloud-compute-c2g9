@@ -32,7 +32,7 @@ export const GET = createApiHandler(
           ${productNameExpr} as name,
           ${categoryNameExpr} as category,
           ${unitSymbolExpr} as unit,
-          p.stock_quantity, p.minimum_stock, p.cost_price, (p.stock_quantity * p.cost_price) as inventory_value
+          p.stock_quantity, p.minimum_stock, p.cost_price, (p.stock_quantity * p.cost_price) as inventory_value, p.updated_at
         from public.products p
         join public.categories c on c.id = p.category_id
         join public.units u on u.id = p.unit_id
@@ -48,6 +48,7 @@ export const GET = createApiHandler(
         "Minimum Stock",
         "Cost Price (VND)",
         "Inventory Value (VND)",
+        "Updated At (UTC)",
       ];
       rows = res.rows.map((x) => [
         x.sku,
@@ -58,6 +59,7 @@ export const GET = createApiHandler(
         x.minimum_stock,
         x.cost_price,
         x.inventory_value,
+        x.updated_at ? new Date(x.updated_at).toISOString() : "",
       ]);
     } else if (kind === "low-stock") {
       const res = await query(
@@ -65,7 +67,8 @@ export const GET = createApiHandler(
           ${productNameExpr} as name,
           p.stock_quantity, p.minimum_stock,
           greatest(p.minimum_stock - p.stock_quantity, 0) as shortage,
-          case when p.stock_quantity = 0 then 'Out of Stock' else 'Low Stock' end as status
+          case when p.stock_quantity = 0 then 'Out of Stock' else 'Low Stock' end as status,
+          p.updated_at
         from public.products p
         where p.deleted_at is null and (p.stock_quantity = 0 or p.stock_quantity < p.minimum_stock)
         order by p.stock_quantity, p.sku`
@@ -77,6 +80,7 @@ export const GET = createApiHandler(
         "Minimum Stock",
         "Shortage",
         "Status",
+        "Updated At (UTC)",
       ];
       rows = res.rows.map((x) => [
         x.sku,
@@ -85,6 +89,7 @@ export const GET = createApiHandler(
         x.minimum_stock,
         x.shortage,
         x.status,
+        x.updated_at ? new Date(x.updated_at).toISOString() : "",
       ]);
     } else {
       const res = await query(

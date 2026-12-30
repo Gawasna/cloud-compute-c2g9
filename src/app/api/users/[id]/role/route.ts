@@ -26,8 +26,8 @@ export const PATCH = createApiHandler<{ id: string }>(
       throw new ApiError(400, "Vai trò không hợp lệ");
     }
 
-    const res = await query<{ id: string; role: Role }>(
-      "update public.profiles set role = $1 where id = $2 returning id, role",
+    const res = await query<{ id: string; role: Role; created_at?: string; updated_at?: string }>(
+      "update public.profiles set role = $1 where id = $2 returning *",
       [role, id]
     );
 
@@ -35,8 +35,13 @@ export const PATCH = createApiHandler<{ id: string }>(
       throw new ApiError(404, "Tài khoản không tồn tại");
     }
 
+    const row = res.rows[0];
     profileCache.delete(id); // apply the new role immediately on this instance
-    return NextResponse.json(res.rows[0]);
+    return NextResponse.json({
+      id: row.id,
+      role: row.role,
+      updated_at: row.updated_at ?? row.created_at,
+    });
   },
   { roles: ["admin"] }
 );

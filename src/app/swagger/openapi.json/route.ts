@@ -121,6 +121,8 @@ export async function GET() {
             currentStock: { type: "number", example: 120 },
             minimumStock: { type: "number", example: 20 },
             costPrice: { type: "number", example: 2500000 },
+            created_at: { type: "string", format: "date-time" },
+            updated_at: { type: "string", format: "date-time" },
           },
         },
         MovementInput: {
@@ -345,7 +347,7 @@ export async function GET() {
             { name: "search", in: "query", schema: { type: "string" } },
             { name: "categoryId", in: "query", schema: { type: "string", format: "uuid" } },
             { name: "status", in: "query", schema: { type: "string", enum: ["all", "in_stock", "low_stock", "out_of_stock"] } },
-            { name: "sortBy", in: "query", schema: { type: "string", enum: ["name", "sku", "category", "stock", "minimum", "price", "created_at"] } },
+            { name: "sortBy", in: "query", schema: { type: "string", enum: ["name", "sku", "category", "stock", "minimum", "price", "created_at", "updated_at"] } },
             { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc"] } },
           ],
           responses: {
@@ -366,6 +368,24 @@ export async function GET() {
           },
           responses: {
             "201": { description: "Product created" },
+            "403": { description: "Forbidden - requires Admin role" },
+          },
+        },
+      },
+      "/api/products/archived": {
+        get: {
+          tags: ["Products"],
+          summary: "List soft-deleted archived products (Admin only)",
+          security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "page", in: "query", schema: { type: "integer", default: 1 } },
+            { name: "limit", in: "query", schema: { type: "integer", default: 20 } },
+            { name: "search", in: "query", schema: { type: "string" } },
+            { name: "sortBy", in: "query", schema: { type: "string", enum: ["deleted_at", "updated_at", "created_at", "name", "sku"] } },
+            { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc", "latest", "oldest"] } },
+          ],
+          responses: {
+            "200": { description: "Paginated archived product list" },
             "403": { description: "Forbidden - requires Admin role" },
           },
         },
@@ -409,6 +429,10 @@ export async function GET() {
           tags: ["Categories"],
           summary: "List all product categories",
           security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "sortBy", in: "query", schema: { type: "string", enum: ["name", "updated_at", "created_at"] } },
+            { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc", "latest", "oldest"] } },
+          ],
           responses: { "200": { description: "Category list" } },
         },
         post: {
@@ -448,6 +472,7 @@ export async function GET() {
             { name: "limit", in: "query", schema: { type: "integer", default: 20 } },
             { name: "type", in: "query", schema: { type: "string", enum: ["IN", "OUT"] } },
             { name: "search", in: "query", schema: { type: "string" } },
+            { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc", "latest", "oldest"] } },
           ],
           responses: { "200": { description: "Paginated movement records ({ items, total, page, limit })" } },
         },
@@ -521,6 +546,10 @@ export async function GET() {
           tags: ["Users"],
           summary: "List system users and roles (Admin only)",
           security: [{ BearerAuth: [] }],
+          parameters: [
+            { name: "sortBy", in: "query", schema: { type: "string", enum: ["created_at", "updated_at", "display_name"] } },
+            { name: "sortDir", in: "query", schema: { type: "string", enum: ["asc", "desc", "latest", "oldest"] } },
+          ],
           responses: { "200": { description: "Users list" } },
         },
         post: {

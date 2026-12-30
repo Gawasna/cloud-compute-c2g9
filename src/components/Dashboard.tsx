@@ -109,7 +109,7 @@ function DashboardContent({ identity }: DashboardProps) {
     setDataError('');
     try {
       const [list, cats, measure, stats] = await Promise.all([
-        apiRequest<{ items: ApiProduct[]; total: number }>('/products?limit=100'),
+        apiRequest<{ items: ApiProduct[]; total: number }>('/products?limit=100&sortBy=updated_at&sortDir=desc'),
         apiRequest<ApiCategory[]>('/categories'),
         apiRequest<ApiUnit[]>('/units'),
         apiRequest<ApiDashboard>('/dashboard'),
@@ -139,7 +139,7 @@ function DashboardContent({ identity }: DashboardProps) {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiRequest<{ items: ApiProduct[]; total: number }>('/products?limit=100'),
+      apiRequest<{ items: ApiProduct[]; total: number }>('/products?limit=100&sortBy=updated_at&sortDir=desc'),
       apiRequest<ApiCategory[]>('/categories'),
       apiRequest<ApiUnit[]>('/units'),
       apiRequest<ApiDashboard>('/dashboard'),

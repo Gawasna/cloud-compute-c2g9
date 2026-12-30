@@ -3,10 +3,15 @@ import { NextResponse } from "next/server";
 import { createApiHandler, ApiError } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
 import { normalizeText, normalizeOptionalText } from "@/lib/utils/normalize";
+import { resolveCategoryOrderBy } from "@/lib/utils/sql";
 
 export const GET = createApiHandler(
-  async () => {
-    const res = await query("select * from public.categories order by name");
+  async (_request, { searchParams }) => {
+    const orderBy = resolveCategoryOrderBy(
+      searchParams.get("sortBy"),
+      searchParams.get("sortDir")
+    );
+    const res = await query(`select * from public.categories order by ${orderBy}`);
     return NextResponse.json(res.rows);
   },
   { roles: ["admin", "staff", "viewer"] }

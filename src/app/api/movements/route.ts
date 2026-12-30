@@ -4,7 +4,11 @@ import { createApiHandler } from "@/lib/auth/server";
 import { query, withTransaction } from "@/lib/db/client";
 import { applyStockMovement, parseMovementInput } from "@/server/services/stock";
 import { invalidateInventoryCaches } from "@/lib/cache/redis";
-import { normalizeMovementTypeFilter, toSearchPattern } from "@/lib/utils/sql";
+import {
+  normalizeMovementTypeFilter,
+  resolveMovementOrderBy,
+  toSearchPattern,
+} from "@/lib/utils/sql";
 
 export const GET = createApiHandler(
   async (request, { searchParams }) => {
@@ -14,6 +18,7 @@ export const GET = createApiHandler(
 
     const typeFilter = normalizeMovementTypeFilter(searchParams.get("type"));
     const searchRaw = (searchParams.get("search") || "").trim();
+    const orderBy = resolveMovementOrderBy(searchParams.get("sortDir"));
 
     const whereClauses: string[] = [];
     const params: unknown[] = [];
@@ -49,7 +54,7 @@ export const GET = createApiHandler(
       query(
         `select m.*, p.name as product_name, p.sku, pr.role as actor_role, pr.display_name as actor_name
          ${baseQuery}
-         order by m.created_at desc, m.id desc limit $${limitIdx} offset $${offsetIdx}`,
+         order by ${orderBy} limit $${limitIdx} offset $${offsetIdx}`,
         [...params, limit, offset]
       ),
       query<{ count: number }>(`select count(*)::int as count ${baseQuery}`, params),
