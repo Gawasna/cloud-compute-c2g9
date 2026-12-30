@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import MovementChart from '@/components/MovementChart';
 import { apiRequest, downloadReportCsv, type LowStockItem, type ApiDashboard } from '@/lib/api/cloudstock';
-import { paginateArray } from '@/lib/utils/pagination';
+import { compareTimestampsNowFirst, paginateArray } from '@/lib/utils/pagination';
 import {
   Badge,
   Button,
@@ -97,10 +97,13 @@ export default function InventoryReports() {
     if (alertSort === 'priority') return alerts;
     const list = [...alerts];
     list.sort((a, b) => {
-      const timeA = Date.parse(a.updated_at || '') || 0;
-      const timeB = Date.parse(b.updated_at || '') || 0;
-      if (timeA !== timeB) {
-        return alertSort === 'latest' ? timeB - timeA : timeA - timeB;
+      const timeCmp = compareTimestampsNowFirst(
+        a.updated_at,
+        b.updated_at,
+        alertSort === 'latest' ? 'desc' : 'asc'
+      );
+      if (timeCmp !== 0) {
+        return timeCmp;
       }
       return a.sku.localeCompare(b.sku);
     });

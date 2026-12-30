@@ -11,6 +11,7 @@ import {
   getDisplayRange,
   getPaginationRange,
   paginateArray,
+  compareTimestampsNowFirst,
 } from '../../src/lib/utils/pagination.ts';
 import {
   PRODUCT_SORT_COLUMNS,
@@ -87,15 +88,27 @@ describe('Unit: Pagination Utilities, SQL Sort Allowlist & Grid Contracts', () =
     assert.ok(Object.keys(PRODUCT_SORT_COLUMNS).includes('updated_at'));
     assert.strictEqual(resolveProductOrderBy('name', 'asc'), 'p.name asc, p.id desc');
     assert.strictEqual(resolveProductOrderBy('stock', 'DESC'), 'p.stock_quantity desc, p.id desc');
-    assert.strictEqual(resolveProductOrderBy('updated_at', 'desc'), 'p.updated_at desc, p.id desc');
-    assert.strictEqual(resolveProductOrderBy('updated_at', 'asc'), 'p.updated_at asc, p.id desc');
+    assert.strictEqual(
+      resolveProductOrderBy('updated_at', 'desc'),
+      'case when p.updated_at <= now() then 0 else 1 end asc, p.updated_at desc, p.id desc'
+    );
+    assert.strictEqual(
+      resolveProductOrderBy('updated_at', 'asc'),
+      'case when p.updated_at <= now() then 0 else 1 end asc, p.updated_at asc, p.id desc'
+    );
     assert.strictEqual(resolveProductOrderBy('sku', 'invalid'), 'p.sku desc, p.id desc');
     assert.strictEqual(
       resolveProductOrderBy('name; DROP TABLE products;--', 'asc'),
-      'p.created_at desc, p.id desc'
+      'case when p.created_at <= now() then 0 else 1 end asc, p.created_at desc, p.id desc'
     );
-    assert.strictEqual(resolveProductOrderBy('__proto__', 'asc'), 'p.created_at desc, p.id desc');
-    assert.strictEqual(resolveProductOrderBy(null, null), 'p.created_at desc, p.id desc');
+    assert.strictEqual(
+      resolveProductOrderBy('__proto__', 'asc'),
+      'case when p.created_at <= now() then 0 else 1 end asc, p.created_at desc, p.id desc'
+    );
+    assert.strictEqual(
+      resolveProductOrderBy(null, null),
+      'case when p.created_at <= now() then 0 else 1 end asc, p.created_at desc, p.id desc'
+    );
   });
 
   it('should resolve Latest/Oldest time sorting safely across movements, archived, categories, and users', () => {
@@ -105,29 +118,107 @@ describe('Unit: Pagination Utilities, SQL Sort Allowlist & Grid Contracts', () =
     assert.strictEqual(normalizeSortDirection('ASC'), 'asc');
     assert.strictEqual(normalizeSortDirection('invalid', 'asc'), 'asc');
 
-    assert.strictEqual(resolveMovementOrderBy(null), 'm.created_at desc, m.id desc');
-    assert.strictEqual(resolveMovementOrderBy('oldest'), 'm.created_at asc, m.id asc');
-    assert.strictEqual(resolveMovementOrderBy('latest'), 'm.created_at desc, m.id desc');
-    assert.strictEqual(resolveMovementOrderBy('asc; DROP TABLE stock_movements'), 'm.created_at desc, m.id desc');
+    assert.strictEqual(
+      resolveMovementOrderBy(null),
+      'case when m.created_at <= now() then 0 else 1 end asc, m.created_at desc, m.id desc'
+    );
+    assert.strictEqual(
+      resolveMovementOrderBy('oldest'),
+      'case when m.created_at <= now() then 0 else 1 end asc, m.created_at asc, m.id asc'
+    );
+    assert.strictEqual(
+      resolveMovementOrderBy('latest'),
+      'case when m.created_at <= now() then 0 else 1 end asc, m.created_at desc, m.id desc'
+    );
+    assert.strictEqual(
+      resolveMovementOrderBy('asc; DROP TABLE stock_movements'),
+      'case when m.created_at <= now() then 0 else 1 end asc, m.created_at desc, m.id desc'
+    );
 
     assert.ok(Object.keys(ARCHIVED_PRODUCT_SORT_COLUMNS).includes('updated_at'));
-    assert.strictEqual(resolveArchivedProductOrderBy(null, null), 'p.deleted_at desc, p.id desc');
-    assert.strictEqual(resolveArchivedProductOrderBy(null, 'asc'), 'p.deleted_at asc, p.id asc');
-    assert.strictEqual(resolveArchivedProductOrderBy('updated_at', 'oldest'), 'p.updated_at asc, p.id asc');
-    assert.strictEqual(resolveArchivedProductOrderBy('__proto__', 'asc'), 'p.deleted_at asc, p.id asc');
+    assert.strictEqual(
+      resolveArchivedProductOrderBy(null, null),
+      'case when p.deleted_at <= now() then 0 else 1 end asc, p.deleted_at desc, p.id desc'
+    );
+    assert.strictEqual(
+      resolveArchivedProductOrderBy(null, 'asc'),
+      'case when p.deleted_at <= now() then 0 else 1 end asc, p.deleted_at asc, p.id asc'
+    );
+    assert.strictEqual(
+      resolveArchivedProductOrderBy('updated_at', 'oldest'),
+      'case when p.updated_at <= now() then 0 else 1 end asc, p.updated_at asc, p.id asc'
+    );
+    assert.strictEqual(
+      resolveArchivedProductOrderBy('name', 'asc'),
+      'p.name asc, p.id asc'
+    );
+    assert.strictEqual(
+      resolveArchivedProductOrderBy('__proto__', 'asc'),
+      'case when p.deleted_at <= now() then 0 else 1 end asc, p.deleted_at asc, p.id asc'
+    );
 
     assert.ok(Object.keys(CATEGORY_SORT_COLUMNS).includes('updated_at'));
     assert.strictEqual(resolveCategoryOrderBy(null, null), 'name asc, id asc');
-    assert.strictEqual(resolveCategoryOrderBy('updated_at', 'latest'), 'updated_at desc, id desc');
-    assert.strictEqual(resolveCategoryOrderBy('updated_at', 'oldest'), 'updated_at asc, id asc');
+    assert.strictEqual(
+      resolveCategoryOrderBy('updated_at', 'latest'),
+      'case when updated_at <= now() then 0 else 1 end asc, updated_at desc, id desc'
+    );
+    assert.strictEqual(
+      resolveCategoryOrderBy('updated_at', 'oldest'),
+      'case when updated_at <= now() then 0 else 1 end asc, updated_at asc, id asc'
+    );
     assert.strictEqual(resolveCategoryOrderBy('name; --', 'desc'), 'name asc, id asc');
 
     assert.ok(Object.keys(USER_SORT_COLUMNS).includes('updated_at'));
-    assert.strictEqual(resolveUserOrderBy(null, null), 'created_at desc, id desc');
-    assert.strictEqual(resolveUserOrderBy(null, 'oldest'), 'created_at asc, id asc');
-    assert.strictEqual(resolveUserOrderBy('updated_at', 'desc'), 'updated_at desc, id desc');
+    assert.strictEqual(
+      resolveUserOrderBy(null, null),
+      'case when created_at <= now() then 0 else 1 end asc, created_at desc, id desc'
+    );
+    assert.strictEqual(
+      resolveUserOrderBy(null, 'oldest'),
+      'case when created_at <= now() then 0 else 1 end asc, created_at asc, id asc'
+    );
+    assert.strictEqual(
+      resolveUserOrderBy('updated_at', 'desc'),
+      'case when updated_at <= now() then 0 else 1 end asc, updated_at desc, id desc'
+    );
     assert.strictEqual(resolveUserOrderBy('display_name', null), 'display_name asc, id asc');
-    assert.strictEqual(resolveUserOrderBy('__proto__', 'asc'), 'created_at asc, id asc');
+    assert.strictEqual(
+      resolveUserOrderBy('__proto__', 'asc'),
+      'case when created_at <= now() then 0 else 1 end asc, created_at asc, id asc'
+    );
+  });
+
+  it('should prioritize timestamps <= now ahead of future and invalid timestamps on client sort', () => {
+    const nowMs = Date.parse('2026-12-30T06:00:00.000Z');
+    const samples = [
+      '2027-01-11T17:00:00.000Z',
+      null,
+      '2026-12-20T00:00:00.000Z',
+      '2026-12-30T05:00:00.000Z',
+      'invalid-date',
+      '2027-01-05T00:00:00.000Z',
+    ];
+
+    const descSorted = [...samples].sort((a, b) => compareTimestampsNowFirst(a, b, 'desc', nowMs));
+    assert.deepStrictEqual(descSorted, [
+      '2026-12-30T05:00:00.000Z',
+      '2026-12-20T00:00:00.000Z',
+      '2027-01-11T17:00:00.000Z',
+      '2027-01-05T00:00:00.000Z',
+      null,
+      'invalid-date',
+    ]);
+
+    const ascSorted = [...samples].sort((a, b) => compareTimestampsNowFirst(a, b, 'asc', nowMs));
+    assert.deepStrictEqual(ascSorted, [
+      '2026-12-20T00:00:00.000Z',
+      '2026-12-30T05:00:00.000Z',
+      '2027-01-05T00:00:00.000Z',
+      '2027-01-11T17:00:00.000Z',
+      null,
+      'invalid-date',
+    ]);
   });
 
   it('should verify updated_at migration and route resolver contracts', () => {

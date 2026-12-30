@@ -2,6 +2,7 @@ import "server-only";
 import { createApiHandler, ApiError } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
 import { encodeCsv } from "@/lib/utils/csv";
+import { resolveMovementOrderBy } from "@/lib/utils/sql";
 
 // Bound memory/response size on serverless (Vercel limits execution time and response size).
 const MOVEMENT_EXPORT_LIMIT = 50_000;
@@ -100,7 +101,7 @@ export const GET = createApiHandler(
         from public.stock_movements m
         join public.products p on p.id = m.product_id
         left join public.profiles pr on pr.id = m.performed_by
-        order by m.created_at desc, m.id desc
+        order by ${resolveMovementOrderBy("desc")}
         limit ${MOVEMENT_EXPORT_LIMIT + 1}`
       );
       truncated = res.rows.length > MOVEMENT_EXPORT_LIMIT;
