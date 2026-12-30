@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { apiRequest, type ArchivedProduct, type ArchivedResponse } from '@/lib/api/cloudstock';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
+import type { SortDirection } from '@/lib/utils/sql';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,6 +30,8 @@ import {
 } from '@/components/ui';
 import {
   AlertTriangleIcon,
+  ArrowDownIcon,
+  ArrowUpIcon,
   CheckCircle2Icon,
   RotateCcwIcon,
   SearchIcon,
@@ -43,6 +46,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
   const { t, locale, formatNumber, formatDate, interpolate } = useI18n();
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [data, setData] = useState<ArchivedResponse | null>(null);
@@ -57,7 +61,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     let active = true;
 
     apiRequest<ArchivedResponse>(
-      `/products/archived?page=${page}&limit=${pageSize}&search=${encodeURIComponent(query)}`
+      `/products/archived?page=${page}&limit=${pageSize}&search=${encodeURIComponent(query)}&sortDir=${sortDir}`
     )
       .then((response) => {
         if (!active) return;
@@ -78,7 +82,7 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
     return () => {
       active = false;
     };
-  }, [page, pageSize, query, reloadTrigger]);
+  }, [page, pageSize, query, sortDir, reloadTrigger]);
 
   const confirmRestore = async () => {
     const p = restoreTarget;
@@ -140,7 +144,20 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
               className="pl-9"
             />
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <select
+              value={sortDir === 'desc' ? 'latest' : 'oldest'}
+              onChange={(e) => {
+                setLoading(true);
+                setSortDir(e.target.value === 'oldest' ? 'asc' : 'desc');
+                setPage(1);
+              }}
+              aria-label={t.common.sortByTime}
+              className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+            >
+              <option value="latest">{t.common.sortLatest}</option>
+              <option value="oldest">{t.common.sortOldest}</option>
+            </select>
             <Button variant="secondary" size="default" type="submit">
               {t.common.search}
             </Button>
@@ -194,7 +211,21 @@ export default function ArchivedProductsTab({ onRestored }: ArchivedProductsTabP
                   <TableHead>{t.common.sku}</TableHead>
                   <TableHead>{t.common.category}</TableHead>
                   <TableHead className="text-right">{t.common.stock}</TableHead>
-                  <TableHead>{t.archivedTab.archivedAt}</TableHead>
+                  <TableHead>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoading(true);
+                        setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+                        setPage(1);
+                      }}
+                      aria-label={interpolate(t.pagination.sortBy, { column: t.archivedTab.archivedAt })}
+                      className="inline-flex cursor-pointer items-center gap-1 text-left text-[#4C3FB8] transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+                    >
+                      <span>{t.archivedTab.archivedAt}</span>
+                      {sortDir === 'desc' ? <ArrowDownIcon size={13} /> : <ArrowUpIcon size={13} />}
+                    </button>
+                  </TableHead>
                   <TableHead className="text-right">{t.common.action}</TableHead>
                 </TableRow>
               </TableHeader>

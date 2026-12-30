@@ -2,13 +2,17 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { createApiHandler } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
-import { toSearchPattern } from "@/lib/utils/sql";
+import { resolveArchivedProductOrderBy, toSearchPattern } from "@/lib/utils/sql";
 
 export const GET = createApiHandler(
   async (request, { searchParams }) => {
     const page = Math.max(1, Number(searchParams.get("page")) || 1);
     const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit")) || 20));
     const offset = (page - 1) * limit;
+    const orderBy = resolveArchivedProductOrderBy(
+      searchParams.get("sortBy"),
+      searchParams.get("sortDir")
+    );
 
     const baseQuery = `from public.products p
       join public.categories c on c.id = p.category_id
@@ -24,11 +28,11 @@ export const GET = createApiHandler(
 
     const [itemsResult, countResult] = await Promise.all([
       query(
-        `select p.id, p.name, p.name_en, p.sku, p.stock_quantity, p.deleted_at, p.image_url,
+        `select p.id, p.name, p.name_en, p.sku, p.stock_quantity, p.created_at, p.updated_at, p.deleted_at, p.image_url,
           c.name as category_name, c.name_en as category_name_en,
           u.symbol as unit_symbol, u.symbol_en as unit_symbol_en
          ${baseQuery}
-         order by p.deleted_at desc, p.id desc
+         order by ${orderBy}
          limit $2 offset $3`,
         [...terms, limit, offset]
       ),

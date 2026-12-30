@@ -45,6 +45,12 @@ const en: Dictionary = {
     inbound: 'Inbound',
     outbound: 'Outbound',
     ticketId: 'Ticket ID',
+    createdAt: 'Created At',
+    updatedAt: 'Updated At',
+    sortByTime: 'Sort by time',
+    sortLatest: 'Latest',
+    sortOldest: 'Oldest',
+    sortCustom: 'Column sort',
   },
   navigation: {
     dashboard: 'Overview',
@@ -183,6 +189,7 @@ const en: Dictionary = {
     shortage: 'Shortage',
     emptyAlerts: 'No items need replenishment.',
     chartTitle: 'Movement Trends by Period',
+    sortPriority: 'Replenishment priority',
   },
   categoriesTab: {
     title: 'Product Categories',
@@ -216,6 +223,8 @@ const en: Dictionary = {
     noCategoriesMatch: 'No categories match your search.',
     emptyCategories: 'No categories configured yet.',
     unitCostPrice: 'Unit Cost',
+    sortByName: 'Name (A-Z)',
+    updatedPrefix: 'Updated',
   },
   archivedTab: {
     title: 'Archived Products',
@@ -287,6 +296,7 @@ const en: Dictionary = {
     roleCol: 'Role',
     statusCol: 'Status',
     createdAtCol: 'Created At',
+    updatedAtCol: 'Updated At',
     actionCol: 'Action',
     notProvided: 'Not provided',
     noEmail: 'No email',

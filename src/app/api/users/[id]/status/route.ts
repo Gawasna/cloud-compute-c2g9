@@ -44,12 +44,17 @@ export const PATCH = createApiHandler<{ id: string }>(
     }
 
     try {
-      const result = await query<{ id: string; is_active: boolean }>(
-        "update public.profiles set is_active = $1 where id = $2 returning id, is_active",
+      const result = await query<{ id: string; is_active: boolean; created_at?: string; updated_at?: string }>(
+        "update public.profiles set is_active = $1 where id = $2 returning *",
         [isActive, id]
       );
+      const row = result.rows[0];
       profileCache.delete(id); // lock/unlock takes effect immediately on this instance
-      return NextResponse.json(result.rows[0]);
+      return NextResponse.json({
+        id: row.id,
+        is_active: row.is_active,
+        updated_at: row.updated_at ?? row.created_at,
+      });
     } catch (dbErr) {
       // Best-effort rollback of Supabase Auth ban if DB update fails
       await admin.auth.admin.updateUserById(id, {

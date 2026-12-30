@@ -14,7 +14,15 @@ import {
 } from '../../src/lib/utils/pagination.ts';
 import {
   PRODUCT_SORT_COLUMNS,
+  ARCHIVED_PRODUCT_SORT_COLUMNS,
+  CATEGORY_SORT_COLUMNS,
+  USER_SORT_COLUMNS,
+  normalizeSortDirection,
   resolveProductOrderBy,
+  resolveMovementOrderBy,
+  resolveArchivedProductOrderBy,
+  resolveCategoryOrderBy,
+  resolveUserOrderBy,
   normalizeStockStatusFilter,
   normalizeMovementTypeFilter,
 } from '../../src/lib/utils/sql.ts';
@@ -76,8 +84,11 @@ describe('Unit: Pagination Utilities, SQL Sort Allowlist & Grid Contracts', () =
 
   it('should enforce strict SQL allowlist for product ORDER BY and reject injection', () => {
     assert.ok(Object.keys(PRODUCT_SORT_COLUMNS).includes('name'));
+    assert.ok(Object.keys(PRODUCT_SORT_COLUMNS).includes('updated_at'));
     assert.strictEqual(resolveProductOrderBy('name', 'asc'), 'p.name asc, p.id desc');
     assert.strictEqual(resolveProductOrderBy('stock', 'DESC'), 'p.stock_quantity desc, p.id desc');
+    assert.strictEqual(resolveProductOrderBy('updated_at', 'desc'), 'p.updated_at desc, p.id desc');
+    assert.strictEqual(resolveProductOrderBy('updated_at', 'asc'), 'p.updated_at asc, p.id desc');
     assert.strictEqual(resolveProductOrderBy('sku', 'invalid'), 'p.sku desc, p.id desc');
     assert.strictEqual(
       resolveProductOrderBy('name; DROP TABLE products;--', 'asc'),
@@ -85,6 +96,61 @@ describe('Unit: Pagination Utilities, SQL Sort Allowlist & Grid Contracts', () =
     );
     assert.strictEqual(resolveProductOrderBy('__proto__', 'asc'), 'p.created_at desc, p.id desc');
     assert.strictEqual(resolveProductOrderBy(null, null), 'p.created_at desc, p.id desc');
+  });
+
+  it('should resolve Latest/Oldest time sorting safely across movements, archived, categories, and users', () => {
+    assert.strictEqual(normalizeSortDirection('latest'), 'desc');
+    assert.strictEqual(normalizeSortDirection('DESC'), 'desc');
+    assert.strictEqual(normalizeSortDirection('oldest'), 'asc');
+    assert.strictEqual(normalizeSortDirection('ASC'), 'asc');
+    assert.strictEqual(normalizeSortDirection('invalid', 'asc'), 'asc');
+
+    assert.strictEqual(resolveMovementOrderBy(null), 'm.created_at desc, m.id desc');
+    assert.strictEqual(resolveMovementOrderBy('oldest'), 'm.created_at asc, m.id asc');
+    assert.strictEqual(resolveMovementOrderBy('latest'), 'm.created_at desc, m.id desc');
+    assert.strictEqual(resolveMovementOrderBy('asc; DROP TABLE stock_movements'), 'm.created_at desc, m.id desc');
+
+    assert.ok(Object.keys(ARCHIVED_PRODUCT_SORT_COLUMNS).includes('updated_at'));
+    assert.strictEqual(resolveArchivedProductOrderBy(null, null), 'p.deleted_at desc, p.id desc');
+    assert.strictEqual(resolveArchivedProductOrderBy(null, 'asc'), 'p.deleted_at asc, p.id asc');
+    assert.strictEqual(resolveArchivedProductOrderBy('updated_at', 'oldest'), 'p.updated_at asc, p.id asc');
+    assert.strictEqual(resolveArchivedProductOrderBy('__proto__', 'asc'), 'p.deleted_at asc, p.id asc');
+
+    assert.ok(Object.keys(CATEGORY_SORT_COLUMNS).includes('updated_at'));
+    assert.strictEqual(resolveCategoryOrderBy(null, null), 'name asc, id asc');
+    assert.strictEqual(resolveCategoryOrderBy('updated_at', 'latest'), 'updated_at desc, id desc');
+    assert.strictEqual(resolveCategoryOrderBy('updated_at', 'oldest'), 'updated_at asc, id asc');
+    assert.strictEqual(resolveCategoryOrderBy('name; --', 'desc'), 'name asc, id asc');
+
+    assert.ok(Object.keys(USER_SORT_COLUMNS).includes('updated_at'));
+    assert.strictEqual(resolveUserOrderBy(null, null), 'created_at desc, id desc');
+    assert.strictEqual(resolveUserOrderBy(null, 'oldest'), 'created_at asc, id asc');
+    assert.strictEqual(resolveUserOrderBy('updated_at', 'desc'), 'updated_at desc, id desc');
+    assert.strictEqual(resolveUserOrderBy('display_name', null), 'display_name asc, id asc');
+    assert.strictEqual(resolveUserOrderBy('__proto__', 'asc'), 'created_at asc, id asc');
+  });
+
+  it('should verify updated_at migration and route resolver contracts', () => {
+    const migPath = resolve(cwd, 'supabase/migrations/20261230000000_add_updated_at_and_time_sort_indexes.sql');
+    assert.strictEqual(existsSync(migPath), true, 'updated_at migration file must exist');
+    const migSql = readFileSync(migPath, 'utf8');
+    assert.strictEqual(migSql.includes('set_categories_updated_at'), true);
+    assert.strictEqual(migSql.includes('set_profiles_updated_at'), true);
+    assert.strictEqual(migSql.includes('products_active_updated_at_idx'), true);
+
+    const archivedRoute = readFileSync(resolve(cwd, 'src/app/api/products/archived/route.ts'), 'utf8');
+    assert.strictEqual(archivedRoute.includes('resolveArchivedProductOrderBy'), true);
+    assert.strictEqual(archivedRoute.includes('p.updated_at'), true);
+
+    const movementsRoute = readFileSync(resolve(cwd, 'src/app/api/movements/route.ts'), 'utf8');
+    assert.strictEqual(movementsRoute.includes('resolveMovementOrderBy'), true);
+
+    const categoriesRoute = readFileSync(resolve(cwd, 'src/app/api/categories/route.ts'), 'utf8');
+    assert.strictEqual(categoriesRoute.includes('resolveCategoryOrderBy'), true);
+
+    const usersRoute = readFileSync(resolve(cwd, 'src/app/api/users/route.ts'), 'utf8');
+    assert.strictEqual(usersRoute.includes('resolveUserOrderBy'), true);
+    assert.strictEqual(usersRoute.includes('row.updated_at ?? row.created_at'), true);
   });
 
   it('should normalize stock status and movement type filters safely', () => {

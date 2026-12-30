@@ -8,7 +8,7 @@ import {
   type ProductsResponse,
 } from '@/lib/api/cloudstock';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
-import type { StockStatusFilter } from '@/lib/utils/sql';
+import type { SortDirection, StockStatusFilter } from '@/lib/utils/sql';
 import {
   Badge,
   Button,
@@ -30,7 +30,13 @@ import {
   TableRow,
   TableSkeleton,
 } from '@/components/ui';
-import { AlertTriangleIcon, PlusIcon, SearchIcon } from '@/components/ui/Icons';
+import {
+  AlertTriangleIcon,
+  ArrowDownIcon,
+  ArrowUpIcon,
+  PlusIcon,
+  SearchIcon,
+} from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 import { mapProductFromApi, type Product } from './types';
 
@@ -45,11 +51,12 @@ export default function StockMovementTab({
   refreshVersion,
   onCreateTicket,
 }: StockMovementTabProps) {
-  const { t, locale, formatNumber, interpolate } = useI18n();
+  const { t, locale, formatNumber, formatDate, interpolate } = useI18n();
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState<StockStatusFilter>('all');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
@@ -74,6 +81,8 @@ export default function StockMovementTab({
     if (debouncedSearch) params.set('search', debouncedSearch);
     if (categoryFilter !== 'all') params.set('categoryId', categoryFilter);
     if (statusFilter !== 'all') params.set('status', statusFilter);
+    params.set('sortBy', 'updated_at');
+    params.set('sortDir', sortDir);
 
     apiRequest<ProductsResponse>(`/products?${params.toString()}`)
       .then((response) => {
@@ -96,7 +105,7 @@ export default function StockMovementTab({
     return () => {
       active = false;
     };
-  }, [page, pageSize, debouncedSearch, categoryFilter, statusFilter, refreshVersion]);
+  }, [page, pageSize, debouncedSearch, categoryFilter, statusFilter, sortDir, refreshVersion]);
 
   const products = useMemo(
     () => rawItems.map((p) => mapProductFromApi(p, locale)),
@@ -180,6 +189,20 @@ export default function StockMovementTab({
             <option value="out_of_stock">{t.common.outOfStock}</option>
           </select>
 
+          <select
+            value={sortDir === 'desc' ? 'latest' : 'oldest'}
+            onChange={(e) => {
+              setLoading(true);
+              setSortDir(e.target.value === 'oldest' ? 'asc' : 'desc');
+              setPage(1);
+            }}
+            aria-label={t.common.sortByTime}
+            className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+          >
+            <option value="latest">{t.common.sortLatest}</option>
+            <option value="oldest">{t.common.sortOldest}</option>
+          </select>
+
           <Badge
             variant="secondary"
             className="ml-auto font-mono tabular-nums text-[11px] font-medium text-[#474D66]"
@@ -207,14 +230,29 @@ export default function StockMovementTab({
                 <TableHead>{t.common.category}</TableHead>
                 <TableHead className="text-right">{t.common.stock}</TableHead>
                 <TableHead className="text-right">{t.common.threshold}</TableHead>
+                <TableHead>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLoading(true);
+                      setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+                      setPage(1);
+                    }}
+                    aria-label={interpolate(t.pagination.sortBy, { column: t.common.updatedAt })}
+                    className="inline-flex cursor-pointer items-center gap-1 text-left text-[#4C3FB8] transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+                  >
+                    <span>{t.common.updatedAt}</span>
+                    {sortDir === 'desc' ? <ArrowDownIcon size={13} /> : <ArrowUpIcon size={13} />}
+                  </button>
+                </TableHead>
                 <TableHead className="text-right">{t.common.status}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading && products.length === 0 ? (
                 <TableRow className="hover:bg-transparent">
-                  <TableCell colSpan={6} className="p-0">
-                    <TableSkeleton rows={6} cols={6} hasAvatar />
+                  <TableCell colSpan={7} className="p-0">
+                    <TableSkeleton rows={6} cols={7} hasAvatar />
                   </TableCell>
                 </TableRow>
               ) : (
@@ -259,6 +297,9 @@ export default function StockMovementTab({
                     <TableCell className="whitespace-nowrap text-right font-mono tabular-nums text-[#68708A]">
                       {formatNumber(p.minimum)}
                     </TableCell>
+                    <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#68708A]">
+                      {p.updatedAt ? formatDate(p.updatedAt) : '—'}
+                    </TableCell>
                     <TableCell className="whitespace-nowrap text-right">
                       <StockBadge stock={p.stock} minimum={p.minimum} />
                     </TableCell>
@@ -267,7 +308,7 @@ export default function StockMovementTab({
               )}
               {!loading && products.length === 0 && (
                 <TableRow className="hover:bg-transparent">
-                  <TableCell colSpan={6} className="py-10">
+                  <TableCell colSpan={7} className="py-10">
                     <EmptyState
                       message={t.stockTab.empty}
                       actionText={hasActiveFilters ? t.stockTab.clearFilters : undefined}

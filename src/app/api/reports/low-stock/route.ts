@@ -6,7 +6,7 @@ import { query } from "@/lib/db/client";
 export const GET = createApiHandler(
   async () => {
     const res = await query(`
-      select id, name, name_en, sku, stock_quantity, minimum_stock,
+      select id, name, name_en, sku, stock_quantity, minimum_stock, updated_at,
         greatest(minimum_stock - stock_quantity, 0) as shortage,
         case when stock_quantity = 0 then 'OUT' else 'LOW' end as status
       from public.products

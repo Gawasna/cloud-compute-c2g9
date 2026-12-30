@@ -45,6 +45,12 @@ const vi: Dictionary = {
     inbound: 'Nhập kho',
     outbound: 'Xuất kho',
     ticketId: 'Mã phiếu',
+    createdAt: 'Ngày tạo',
+    updatedAt: 'Cập nhật lúc',
+    sortByTime: 'Sắp xếp theo thời gian',
+    sortLatest: 'Mới nhất',
+    sortOldest: 'Cũ nhất',
+    sortCustom: 'Theo cột đang chọn',
   },
   navigation: {
     dashboard: 'Tổng quan',
@@ -183,6 +189,7 @@ const vi: Dictionary = {
     shortage: 'Số lượng thiếu',
     emptyAlerts: 'Không có mặt hàng cần bổ sung.',
     chartTitle: 'Xu hướng biến động theo thời kỳ',
+    sortPriority: 'Ưu tiên bổ sung',
   },
   categoriesTab: {
     title: 'Danh mục sản phẩm',
@@ -216,6 +223,8 @@ const vi: Dictionary = {
     noCategoriesMatch: 'Không tìm thấy danh mục phù hợp.',
     emptyCategories: 'Chưa có danh mục nào.',
     unitCostPrice: 'Đơn giá vốn',
+    sortByName: 'Tên (A-Z)',
+    updatedPrefix: 'Cập nhật',
   },
   archivedTab: {
     title: 'Kho lưu trữ sản phẩm',
@@ -287,6 +296,7 @@ const vi: Dictionary = {
     roleCol: 'Vai trò',
     statusCol: 'Trạng thái',
     createdAtCol: 'Ngày tạo',
+    updatedAtCol: 'Cập nhật lúc',
     actionCol: 'Thao tác',
     notProvided: 'Chưa cung cấp',
     noEmail: 'Chưa có email',

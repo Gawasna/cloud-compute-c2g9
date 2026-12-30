@@ -7,6 +7,7 @@ import {
   type Role,
 } from "@/lib/auth/server";
 import { query } from "@/lib/db/client";
+import { resolveUserOrderBy } from "@/lib/utils/sql";
 
 // Safe, non-backtracking email regex avoiding Polynomial ReDoS
 const SAFE_EMAIL_REGEX = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
@@ -21,14 +22,19 @@ function isValidEmail(email: string): boolean {
 }
 
 export const GET = createApiHandler(
-  async () => {
+  async (_request, { searchParams }) => {
+    const orderBy = resolveUserOrderBy(
+      searchParams.get("sortBy"),
+      searchParams.get("sortDir")
+    );
     const rowsRes = await query<{
       id: string;
       display_name: string;
       role: Role;
       is_active: boolean;
       created_at: string;
-    }>("select id, display_name, role, is_active, created_at from public.profiles order by created_at desc");
+      updated_at?: string;
+    }>(`select * from public.profiles order by ${orderBy}`);
 
     const admin = getSupabaseAdminClient();
     const emails = new Map<string, string>();
@@ -48,7 +54,12 @@ export const GET = createApiHandler(
     }
 
     const result = rowsRes.rows.map((row) => ({
-      ...row,
+      id: row.id,
+      display_name: row.display_name,
+      role: row.role,
+      is_active: row.is_active,
+      created_at: row.created_at,
+      updated_at: row.updated_at ?? row.created_at,
       email: emails.get(row.id) || "",
     }));
 
@@ -89,11 +100,13 @@ export const POST = createApiHandler(
       throw new ApiError(400, error?.message || "Không thể tạo tài khoản");
     }
 
+    let profile: { created_at?: string; updated_at?: string } | undefined;
     try {
-      await query(
-        "insert into public.profiles(id, display_name, role, is_active) values($1, $2, $3, true)",
+      const profileRes = await query<{ created_at?: string; updated_at?: string }>(
+        "insert into public.profiles(id, display_name, role, is_active) values($1, $2, $3, true) returning *",
         [data.user.id, name, role]
       );
+      profile = profileRes.rows[0];
     } catch (e) {
       // Rollback Supabase Auth user if profile insertion fails
       await admin.auth.admin.deleteUser(data.user.id);
@@ -107,6 +120,8 @@ export const POST = createApiHandler(
         display_name: name,
         role,
         is_active: true,
+        created_at: profile?.created_at,
+        updated_at: profile?.updated_at ?? profile?.created_at,
       },
       { status: 201 }
     );

@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { apiRequest } from '@/lib/api/cloudstock';
 import { paginateArray } from '@/lib/utils/pagination';
+import type { SortDirection } from '@/lib/utils/sql';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,7 +32,9 @@ import {
 } from '@/components/ui';
 import {
   AlertTriangleIcon,
+  ArrowDownIcon,
   ArrowLeftRightIcon,
+  ArrowUpIcon,
   EditIcon,
   PlusIcon,
   SearchIcon,
@@ -75,10 +78,12 @@ export default function CategoriesTab({
   onCreateStockTicket,
   onNotify,
 }: CategoriesTabProps) {
-  const { t, locale, formatNumber, formatCurrency, interpolate } = useI18n();
+  const { t, locale, formatNumber, formatCurrency, formatDate, interpolate } = useI18n();
 
   const [search, setSearch] = useState('');
+  const [categorySort, setCategorySort] = useState<'latest' | 'oldest' | 'name'>('latest');
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [itemSortDir, setItemSortDir] = useState<SortDirection>('desc');
   const [itemPage, setItemPage] = useState(1);
   const [itemPageSize, setItemPageSize] = useState(10);
   const [detailProductId, setDetailProductId] = useState<string | null>(null);
@@ -160,12 +165,27 @@ export default function CategoriesTab({
 
   const filteredCategories = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return enrichedCategories;
-    return enrichedCategories.filter((entry) => {
-      const haystack = `${entry.item.name} ${entry.item.name_en || ''}`.toLowerCase();
-      return haystack.includes(q);
+    const list = !q
+      ? [...enrichedCategories]
+      : enrichedCategories.filter((entry) => {
+          const haystack = `${entry.item.name} ${entry.item.name_en || ''}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+    list.sort((a, b) => {
+      if (categorySort === 'name') {
+        return a.primaryName.localeCompare(b.primaryName, locale);
+      }
+      const timeA = Date.parse(a.item.updated_at || a.item.created_at || '') || 0;
+      const timeB = Date.parse(b.item.updated_at || b.item.created_at || '') || 0;
+      if (timeA !== timeB) {
+        return categorySort === 'latest' ? timeB - timeA : timeA - timeB;
+      }
+      return a.primaryName.localeCompare(b.primaryName, locale);
     });
-  }, [enrichedCategories, search]);
+
+    return list;
+  }, [enrichedCategories, search, categorySort, locale]);
 
   const activeCategory = useMemo(() => {
     if (filteredCategories.length === 0) return null;
@@ -175,6 +195,20 @@ export default function CategoriesTab({
     }
     return filteredCategories[0];
   }, [filteredCategories, selectedCategoryId]);
+
+  const sortedActiveItems = useMemo(() => {
+    if (!activeCategory) return [];
+    const items = [...activeCategory.items];
+    items.sort((a, b) => {
+      const timeA = Date.parse(a.updatedAt || a.createdAt || '') || 0;
+      const timeB = Date.parse(b.updatedAt || b.createdAt || '') || 0;
+      if (timeA !== timeB) {
+        return itemSortDir === 'desc' ? timeB - timeA : timeA - timeB;
+      }
+      return a.name.localeCompare(b.name, locale);
+    });
+    return items;
+  }, [activeCategory, itemSortDir, locale]);
 
   const detailProduct = useMemo(
     () => (detailProductId ? products.find((p) => p.id === detailProductId) ?? null : null),
@@ -286,7 +320,17 @@ export default function CategoriesTab({
             />
           </div>
 
-          <div className="ml-auto flex items-center gap-2.5">
+          <div className="ml-auto flex flex-wrap items-center gap-2.5">
+            <select
+              value={categorySort}
+              onChange={(e) => setCategorySort(e.target.value as 'latest' | 'oldest' | 'name')}
+              aria-label={t.common.sortByTime}
+              className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+            >
+              <option value="latest">{t.common.sortLatest}</option>
+              <option value="oldest">{t.common.sortOldest}</option>
+              <option value="name">{t.categoriesTab.sortByName}</option>
+            </select>
             <Badge
               variant="secondary"
               className="font-mono tabular-nums text-[11px] font-medium text-[#474D66]"
@@ -466,6 +510,13 @@ export default function CategoriesTab({
                         {entry.valueSharePct}%
                       </span>
                     </div>
+
+                    {(entry.item.updated_at || entry.item.created_at) && (
+                      <div className="mt-1.5 truncate font-mono text-[10px] tabular-nums text-[#68708A]">
+                        {t.categoriesTab.updatedPrefix}:{' '}
+                        {formatDate(entry.item.updated_at || entry.item.created_at || '')}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -511,6 +562,18 @@ export default function CategoriesTab({
                   {formatCurrency(activeCategory.valuation)}
                 </strong>
               </span>
+              <select
+                value={itemSortDir === 'desc' ? 'latest' : 'oldest'}
+                onChange={(e) => {
+                  setItemSortDir(e.target.value === 'oldest' ? 'asc' : 'desc');
+                  setItemPage(1);
+                }}
+                aria-label={t.common.sortByTime}
+                className="h-8 rounded-md border border-[#D9DDE9] bg-white px-2.5 font-sans text-xs text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+              >
+                <option value="latest">{t.common.sortLatest}</option>
+                <option value="oldest">{t.common.sortOldest}</option>
+              </select>
             </div>
           </div>
 
@@ -525,13 +588,27 @@ export default function CategoriesTab({
                     {t.common.stock} / {t.common.threshold}
                   </TableHead>
                   <TableHead>{t.common.status}</TableHead>
+                  <TableHead>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setItemSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+                        setItemPage(1);
+                      }}
+                      aria-label={interpolate(t.pagination.sortBy, { column: t.common.updatedAt })}
+                      className="inline-flex cursor-pointer items-center gap-1 text-left text-[#4C3FB8] transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+                    >
+                      <span>{t.common.updatedAt}</span>
+                      {itemSortDir === 'desc' ? <ArrowDownIcon size={13} /> : <ArrowUpIcon size={13} />}
+                    </button>
+                  </TableHead>
                   {showActionCol && (
                     <TableHead className="text-right">{t.common.action}</TableHead>
                   )}
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {paginateArray(activeCategory.items, itemPage, itemPageSize).items.map((p) => (
+                {paginateArray(sortedActiveItems, itemPage, itemPageSize).items.map((p) => (
                   <TableRow
                     key={p.id}
                     onClick={() => setDetailProductId(p.id)}
@@ -576,6 +653,9 @@ export default function CategoriesTab({
                     <TableCell>
                       <StockBadge stock={p.stock} minimum={p.minimum} />
                     </TableCell>
+                    <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#68708A]">
+                      {p.updatedAt ? formatDate(p.updatedAt) : '—'}
+                    </TableCell>
                     {showActionCol && (
                       <TableCell className="text-right">
                         <div className="inline-flex items-center justify-end gap-1.5">
@@ -615,9 +695,9 @@ export default function CategoriesTab({
                     )}
                   </TableRow>
                 ))}
-                {activeCategory.items.length === 0 && (
+                {sortedActiveItems.length === 0 && (
                   <TableRow className="hover:bg-transparent">
-                    <TableCell colSpan={showActionCol ? 6 : 5} className="py-8">
+                    <TableCell colSpan={showActionCol ? 7 : 6} className="py-8">
                       <EmptyState message={t.categoriesTab.noProductsInCategory} />
                     </TableCell>
                   </TableRow>
@@ -626,9 +706,9 @@ export default function CategoriesTab({
             </Table>
 
             <Pagination
-              page={paginateArray(activeCategory.items, itemPage, itemPageSize).page}
+              page={paginateArray(sortedActiveItems, itemPage, itemPageSize).page}
               pageSize={itemPageSize}
-              total={activeCategory.items.length}
+              total={sortedActiveItems.length}
               itemLabel={t.common.products}
               onPageChange={setItemPage}
               onPageSizeChange={(nextSize) => {

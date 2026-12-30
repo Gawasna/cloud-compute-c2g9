@@ -62,13 +62,13 @@ export default function ProductsTab({
   onDeleteProduct,
   onCreateStockTicket,
 }: ProductsTabProps) {
-  const { t, locale, formatNumber, interpolate } = useI18n();
+  const { t, locale, formatNumber, formatDate, interpolate } = useI18n();
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StockStatusFilter>('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  const [sortBy, setSortBy] = useState<ProductSortKey | null>(null);
-  const [sortDir, setSortDir] = useState<SortDirection>('asc');
+  const [sortBy, setSortBy] = useState<ProductSortKey>('updated_at');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
@@ -94,10 +94,8 @@ export default function ProductsTab({
     if (debouncedSearch) params.set('search', debouncedSearch);
     if (categoryFilter !== 'all') params.set('categoryId', categoryFilter);
     if (statusFilter !== 'all') params.set('status', statusFilter);
-    if (sortBy) {
-      params.set('sortBy', sortBy);
-      params.set('sortDir', sortDir);
-    }
+    params.set('sortBy', sortBy);
+    params.set('sortDir', sortDir);
 
     apiRequest<ProductsResponse>(`/products?${params.toString()}`)
       .then((response) => {
@@ -138,16 +136,28 @@ export default function ProductsTab({
   const handleSort = (column: ProductSortKey) => {
     setLoading(true);
     setPage(1);
+    if (column === 'updated_at') {
+      if (sortBy !== 'updated_at') {
+        setSortBy('updated_at');
+        setSortDir('desc');
+      } else {
+        setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+      }
+      return;
+    }
     if (sortBy !== column) {
       setSortBy(column);
       setSortDir('asc');
     } else if (sortDir === 'asc') {
       setSortDir('desc');
     } else {
-      setSortBy(null);
-      setSortDir('asc');
+      setSortBy('updated_at');
+      setSortDir('desc');
     }
   };
+
+  const timeSortValue =
+    sortBy === 'updated_at' ? (sortDir === 'desc' ? 'latest' : 'oldest') : 'custom';
 
   const renderSortHeader = (
     column: ProductSortKey,
@@ -241,6 +251,28 @@ export default function ProductsTab({
             <option value="out_of_stock">{t.common.outOfStock}</option>
           </select>
 
+          <select
+            value={timeSortValue}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value !== 'latest' && value !== 'oldest') return;
+              setLoading(true);
+              setSortBy('updated_at');
+              setSortDir(value === 'latest' ? 'desc' : 'asc');
+              setPage(1);
+            }}
+            aria-label={t.common.sortByTime}
+            className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+          >
+            <option value="latest">{t.common.sortLatest}</option>
+            <option value="oldest">{t.common.sortOldest}</option>
+            {timeSortValue === 'custom' && (
+              <option value="custom" disabled>
+                {t.common.sortCustom}
+              </option>
+            )}
+          </select>
+
           <div className="ml-auto flex items-center gap-2.5">
             <Badge
               variant="secondary"
@@ -282,14 +314,15 @@ export default function ProductsTab({
               {renderSortHeader('stock', t.common.stock, true)}
               {renderSortHeader('minimum', t.common.threshold, true)}
               <TableHead>{t.common.status}</TableHead>
+              {renderSortHeader('updated_at', t.common.updatedAt)}
               {role !== 'viewer' && <TableHead className="text-right">{t.common.action}</TableHead>}
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading && products.length === 0 ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={role !== 'viewer' ? 7 : 6} className="p-0">
-                  <TableSkeleton rows={6} cols={role !== 'viewer' ? 7 : 6} hasAvatar />
+                <TableCell colSpan={role !== 'viewer' ? 8 : 7} className="p-0">
+                  <TableSkeleton rows={6} cols={role !== 'viewer' ? 8 : 7} hasAvatar />
                 </TableCell>
               </TableRow>
             ) : (
@@ -339,6 +372,9 @@ export default function ProductsTab({
                   </TableCell>
                   <TableCell>
                     <StockBadge stock={p.stock} minimum={p.minimum} />
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap font-mono text-xs tabular-nums text-[#68708A]">
+                    {p.updatedAt ? formatDate(p.updatedAt) : '—'}
                   </TableCell>
                   {role !== 'viewer' && (
                     <TableCell className="text-right">
@@ -399,7 +435,7 @@ export default function ProductsTab({
             )}
             {!loading && products.length === 0 && (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={role !== 'viewer' ? 7 : 6} className="py-10">
+                <TableCell colSpan={role !== 'viewer' ? 8 : 7} className="py-10">
                   <EmptyState
                     message={t.productsTab.empty}
                     actionText={hasActiveFilters ? t.productsTab.clearFilters : undefined}

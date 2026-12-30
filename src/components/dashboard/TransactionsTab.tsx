@@ -7,6 +7,7 @@ import {
   type MovementsResponse,
 } from '@/lib/api/cloudstock';
 import { DEFAULT_PAGE_SIZE } from '@/lib/utils/pagination';
+import type { SortDirection } from '@/lib/utils/sql';
 import {
   Badge,
   Card,
@@ -22,7 +23,12 @@ import {
   TableRow,
   TableSkeleton,
 } from '@/components/ui';
-import { AlertTriangleIcon, SearchIcon } from '@/components/ui/Icons';
+import {
+  AlertTriangleIcon,
+  ArrowDownIcon,
+  ArrowUpIcon,
+  SearchIcon,
+} from '@/components/ui/Icons';
 import { useI18n } from '@/lib/i18n';
 import { mapMovementFromApi } from './types';
 
@@ -41,6 +47,7 @@ export default function TransactionsTab({
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<'all' | 'IN' | 'OUT'>('all');
+  const [sortDir, setSortDir] = useState<SortDirection>('desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
 
@@ -61,6 +68,7 @@ export default function TransactionsTab({
     const params = new URLSearchParams({
       page: String(page),
       limit: String(pageSize),
+      sortDir,
     });
     if (debouncedSearch) params.set('search', debouncedSearch);
     if (typeFilter !== 'all') params.set('type', typeFilter);
@@ -86,7 +94,7 @@ export default function TransactionsTab({
     return () => {
       active = false;
     };
-  }, [page, pageSize, debouncedSearch, typeFilter, refreshVersion]);
+  }, [page, pageSize, debouncedSearch, typeFilter, sortDir, refreshVersion]);
 
   const transactions = useMemo(
     () => rawItems.map((m) => mapMovementFromApi(m, roleDisplayNames)),
@@ -136,6 +144,20 @@ export default function TransactionsTab({
             <option value="OUT">{t.common.outbound}</option>
           </select>
 
+          <select
+            value={sortDir === 'desc' ? 'latest' : 'oldest'}
+            onChange={(e) => {
+              setLoading(true);
+              setSortDir(e.target.value === 'oldest' ? 'asc' : 'desc');
+              setPage(1);
+            }}
+            aria-label={t.common.sortByTime}
+            className="h-9 rounded-md border border-[#D9DDE9] bg-white px-3 text-sm text-[#181B2C] transition-colors duration-150 hover:border-[#BAC1D6] focus-visible:border-[#6358D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+          >
+            <option value="latest">{t.common.sortLatest}</option>
+            <option value="oldest">{t.common.sortOldest}</option>
+          </select>
+
           <Badge
             variant="secondary"
             className="ml-auto font-mono tabular-nums text-[11px] font-medium text-[#474D66]"
@@ -159,7 +181,21 @@ export default function TransactionsTab({
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-[#ECEEF5]">
-              <TableHead>{t.common.timestamp}</TableHead>
+              <TableHead>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoading(true);
+                    setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+                    setPage(1);
+                  }}
+                  aria-label={interpolate(t.pagination.sortBy, { column: t.common.timestamp })}
+                  className="inline-flex cursor-pointer items-center gap-1 text-left text-[#4C3FB8] transition-colors duration-150 hover:text-[#181B2C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6358D4]"
+                >
+                  <span>{t.common.timestamp}</span>
+                  {sortDir === 'desc' ? <ArrowDownIcon size={13} /> : <ArrowUpIcon size={13} />}
+                </button>
+              </TableHead>
               <TableHead>{t.common.ticketId}</TableHead>
               <TableHead>{t.common.type}</TableHead>
               <TableHead>{t.common.sku}</TableHead>

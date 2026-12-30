@@ -16,6 +16,8 @@ export interface Product {
   stock: number;
   minimum: number;
   imageUrl?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface MovementTx {
@@ -62,6 +64,8 @@ export const mapProductFromApi = (p: ApiProduct, locale: Locale = 'vi'): Product
     stock: Number(p.stock_quantity),
     minimum: Number(p.minimum_stock),
     imageUrl: p.image_url || null,
+    createdAt: p.created_at,
+    updatedAt: p.updated_at,
   };
 };
 
